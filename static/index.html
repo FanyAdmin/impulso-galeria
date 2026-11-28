@@ -609,7 +609,7 @@ tr:hover .ent-edit{opacity:1}
 .ts-linea{font-size:14px;color:#2C2C2A;margin-top:4px}
 .ts-linea b{color:#6E4157}
 .ts-pedw{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.ts-ped{background:#FBE7A1;color:#5A3A0A;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
+.ts-ped{background:#F3E9EE;color:#6E4157;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
 .ts-cnts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .ts-cnt{flex:1;min-width:92px;border-radius:11px;padding:8px 12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .ts-cnt:hover{transform:translateY(-2px)}
@@ -670,7 +670,7 @@ tr:hover .ent-edit{opacity:1}
 .ts-col.cur .ts-a1{font-size:14px}
 .ts-a2{font-size:12.5px;color:#444441;margin-top:1px}
 .ts-a3{font-size:12px;color:#A32D2D;font-weight:600;margin-top:2px}
-.ts-z{font-size:11px;border-radius:4px;padding:1px 6px;background:#FBE7A1;color:#5A3A0A;margin-left:6px;font-weight:600;vertical-align:1px}
+.ts-z{font-size:11px;border-radius:4px;padding:0 6px;background:#F1F2F4;color:#444441;border:1px solid #D3D1C7;margin-left:6px;font-weight:600;vertical-align:1px}
 .ts-act{padding:9px 12px;background:#FBF7F9;border-bottom:1px solid #F1F2F4;animation:ts-in .2s ease both}
 .ts-ai{font-size:12.5px;color:#444441;margin-bottom:6px}
 .ts-ab{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -1358,7 +1358,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 27-nov · tablero por semanas + pecera</div>
+    <div class="sb-ver">versión 28-nov · tablero sin amarillo</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -8416,11 +8416,11 @@ function pintaAvisoTerceros(){
   var E=ptEstado();
   if(E.total<=0.5){c.innerHTML='';return;}
   var d=ptDias(E.pend[0].fecha);
-  c.innerHTML='<div onclick="ptIr()" style="cursor:pointer;background:var(--mant-l);border:1px solid #F3DC8A;border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
+  c.innerHTML='<div onclick="ptIr()" style="cursor:pointer;background:#FAECE7;border:1px solid #F0C4B3;border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
     '<div style="font-size:22px">🔁</div><div style="flex:1;min-width:220px">'+
-    '<div style="font-size:14px;font-weight:800;color:var(--mant-d)">Tienes '+fmt(E.total)+' de terceros en tu banco</div>'+
+    '<div style="font-size:14px;font-weight:800;color:#993C1D">Tienes '+fmt(E.total)+' de terceros en tu banco</div>'+
     '<div style="font-size:12px;color:var(--text2);margin-top:2px">'+E.pend.length+' cobro(s) por devolver · el más viejo es de hace '+d+' día'+(d===1?'':'s')+' · pica para devolver</div>'+
-    '</div><div style="font-size:20px;color:var(--mant-d)">›</div></div>';
+    '</div><div style="font-size:20px;color:#993C1D">›</div></div>';
 }
 
 
@@ -11687,7 +11687,7 @@ function rTabViejo(){
 // La pecera se ensucia con notas rojas y con días sin mover notas; a los 3 días
 // sin seguimiento el pez se muere y solo revive dejando en cero las rojas.
 var TS_OK=false,TS_SEG={lf:{},pez:{}},TS_ZREC={},TS_L=[],TS_OFF=0,TS_SEL=null,TS_FILT=null,TS_POP=null,TS_ENT={},TS_ALL=false,TS_PRIMERA=true;
-var TS_COL={pedir:['#FCEBEB','#A32D2D'],prov:['#FAEEDA','#854F0B'],taller:['#F3E9EE','#6E4157'],lista:['#EAF3DE','#27500A'],zpor:['#EAF3DE','#27500A'],zen:['#EAF3DE','#27500A'],ent:['#F1F2F4','#5F5E5A']};
+var TS_COL={pedir:['#FCEBEB','#A32D2D'],prov:['#E6F1FB','#185FA5'],taller:['#F3E9EE','#6E4157'],lista:['#EAF3DE','#27500A'],zpor:['#EAF3DE','#27500A'],zen:['#EAF3DE','#27500A'],ent:['#F1F2F4','#5F5E5A']};
 var TS_ORD={pedir:0,prov:1,taller:2,lista:3,zpor:3,zen:4,ent:9};
 function tsCargar(){
   return Promise.all([cfgGet('tb_seg',{}),cfgGet('tb_zrec',{})]).then(function(r){
@@ -11781,7 +11781,7 @@ function tsPezSVG(st,w){
 function tsPezTxt(f){
   if(f.st==='muerto')return {t:f.nom+' se murió',c:'#5F5E5A',r:f.sin+' días sin seguimiento. Revive dejando en cero las notas rojas'+(f.rojas?' (faltan '+f.rojas+')':'')+'.'};
   var t=f.st==='clara'?f.nom+' está feliz':f.st==='turbia'?'El agua se está ensuciando':'El agua está muy sucia';
-  var c=f.st==='clara'?'#185FA5':f.st==='turbia'?'#3B6D11':'#854F0B',r=[];
+  var c=f.st==='clara'?'#185FA5':f.st==='turbia'?'#3B6D11':'#5F6B3A',r=[];
   if(f.rojas)r.push(f.rojas+' nota'+(f.rojas===1?'':'s')+' en rojo');
   if(f.sin)r.push(f.sin+' día'+(f.sin===1?'':'s')+' sin mover notas'+(f.sin===2?' · mañana se muere':''));
   return {t:t,c:c,r:r.length?r.join(' · '):'Agua limpia: todo al día'};
@@ -11842,7 +11842,7 @@ function rTab(){
   var fechaL=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
   var pedHTML='';
   if(nPedir&&yo!=='Z')pedHTML=toca?'<span class="ts-ped">Hoy toca pedido · '+nPedir+' nota'+(nPedir===1?'':'s')+' sin pedir</span><button class="btn btn-p btn-sm" onclick="go(\'ord\')">Armar el pedido de hoy</button>':
-    '<span class="ts-ped" style="background:#F1F2F4;color:#444441">Próximo pedido: '+['lunes','miércoles','miércoles','viernes','viernes','lunes','lunes'][dia]+' · '+nPedir+' nota'+(nPedir===1?'':'s')+' esperando</span>';
+    '<span class="ts-ped">Próximo pedido: '+['lunes','miércoles','miércoles','viernes','viernes','lunes','lunes'][dia]+' · '+nPedir+' nota'+(nPedir===1?'':'s')+' esperando</span>';
   // contadores (se tocan para filtrar las semanas)
   var cnt=function(k,t,col,n){return '<div class="ts-cnt'+(TS_FILT===k?' on':'')+'" style="background:'+col[0]+';color:'+col[1]+'" onclick="tsFiltrar(\''+k+'\')"><b data-n="'+n+'">'+n+'</b><span>'+t+'</span></div>';};
   var nE=function(f){return abiertas.filter(f).length;};
@@ -11869,8 +11869,8 @@ function rTab(){
         return '<div class="ts-al" style="animation-delay:'+(i*50)+'ms" onclick="tsIr('+x.p.id+')"><span class="ts-fo" style="background:#FCEBEB;color:#A32D2D">'+ptEsc(x.p.folio)+'</span><span class="ts-alt">'+ptEsc(x.p.cli||'')+' · '+x.razon+'</span><span class="ts-alw">sem '+tsNumSem(x.p.fecha)+' · '+quien+'</span></div>';}).join('')+
       (rojas.length>5?'<a href="#" class="ts-alm" onclick="TS_ALL=!TS_ALL;rTab();return false">'+(TS_ALL?'Ver menos':'Ver las '+rojas.length)+'</a>':'')+'</div>';
   }
-  document.getElementById('tab-hola').innerHTML=hola+tres+al;
-  c.innerHTML='<div id="ts-sem"></div>'+limpTab()+revTabDueña()+revTabSuc()+cieTabHTML()+cotTabHTML();
+  document.getElementById('tab-hola').innerHTML=hola+tres+limpTab()+al;
+  c.innerHTML='<div id="ts-sem"></div>'+revTabDueña()+revTabSuc()+cieTabHTML()+cotTabHTML();
   tsPintaSem();
   document.querySelectorAll('#tab-hola [data-n]').forEach(tbContar);
   TS_PRIMERA=false;
