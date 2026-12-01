@@ -1358,7 +1358,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 28-nov · tablero sin amarillo</div>
+    <div class="sb-ver">versión 1-dic · ya tiene factura</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -10207,6 +10207,19 @@ function fzCuenta(p){var mes=todayStr().slice(0,7),P=fzPagos(p),byM={},cov={};
 // (el saldo se factura cuando paguen); "ppd" = todo lo pendiente, con complementos.
 function fzFactSel(c){return (FZ.modo!=='ppd'&&!c.facs.length&&c.rest>0.5)?Math.min(c.fact,c.este):c.fact;}
 function fzMesNom(k){return fzMesTxt(k).split(' ')[0];}
+// La nota ya tiene su factura en Aspel: se le escribe el número y pasa al aviso de
+// "facturas sin registrar", donde se revisan fecha y monto y se registra. Al quedar
+// registrada sale de la factura global del mes.
+function fzYaTiene(fo){
+  var p=(pedidos||[]).find(function(x){return x.folio===fo&&!x.factura_num;});if(!p)return;
+  var n=prompt('Número de la factura de la nota '+fo+' ('+(p.cli||'')+'), como viene en Aspel:','');
+  if(n===null)return;n=String(n).trim();if(!n){alert('Escribe el número de factura.');return;}
+  p.factura_num=n;FZ.verSR=true;
+  fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({factura_num:n})})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);logActivity('Número de factura en nota','Nota '+fo+' → factura '+n);
+      fzPinta();fzToast('Ahora revisa fecha y monto arriba y dale Registrar');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}})
+    .catch(function(e){delete p.factura_num;alert('⚠️ No se guardó ('+e.message+')');fzPinta();});
+}
 function fzNoFact(fo){var p=(pedidos||[]).find(function(x){return x.folio===fo&&x.tipo_venta==='factura'&&!x.factura_num;});if(!p)return;
   if(!confirm('La nota '+fo+' se pagó completa en meses anteriores, así que ya entró en la factura global de esos meses.\n\n¿La paso a "venta en general" para que deje de salir aquí?'))return;
   p.tipo_venta='general';delete FZ.chk[fo];fzPinta();
@@ -10232,8 +10245,9 @@ function fzPF(){
     W.map(function(x){var p=x.p,on=!!FZ.chk[p.folio];return '<label style="display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #F3EDF0;cursor:pointer;font-size:12.5px;'+(on?'background:#F4ECF1':'')+'"><input type="checkbox" '+(on?'checked':'')+' onchange="FZ.modo=\'ppd\';fzToggle(\''+fzK(p.folio)+'\')" style="width:16px;height:16px;margin:0"><div style="min-width:0"><b class="mono">'+ptEsc(p.folio)+'</b> '+ptEsc(p.cli||'')+'<div style="font-size:11.5px;color:var(--text3)">'+ptFec(p.fecha)+' · '+ptEsc(p.suc||'')+'</div></div><span style="font-size:12px;color:#854F0B;white-space:nowrap">debe '+fmt(x.c.rest)+'</span></label>';}).join('');}
   if(Cp.length){izq+='<div style="padding:9px 14px;background:#FAF7F8;border-top:1px solid #F3EDF0;border-bottom:1px solid #F3EDF0"><b style="font-size:12.5px">Facturadas en parte · '+Cp.length+'</b> <span style="font-size:11.5px;color:var(--text3)">el saldo se factura cuando paguen; aquí aparecerá solo</span></div>'+
     Cp.map(function(x){return '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #F3EDF0;font-size:12.5px"><div style="min-width:0"><b class="mono">'+ptEsc(x.p.folio)+'</b> '+ptEsc(x.p.cli||'')+'<div style="font-size:11.5px;color:var(--text3)">Factura '+ptEsc(x.c.facs.map(function(f){return f.num+' ('+fmt(fzParte(f,x.p))+')';}).join(', '))+' · total nota '+fmt(x.c.tot)+'</div></div><span style="font-size:12px;color:#854F0B;white-space:nowrap">debe '+fmt(x.c.rest)+'</span></div>';}).join('');}
-  if(B.length){izq+='<details style="border-top:1px solid #F3EDF0"><summary style="cursor:pointer;padding:9px 14px;font-size:12px;color:var(--text2);background:#FAF7F8">'+B.length+' nota'+(B.length===1?'':'s')+' que ya no se facturan (se pagaron antes de '+mN+')</summary>'+
-    B.map(function(x){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #F3EDF0;font-size:12.5px"><span><b class="mono">'+ptEsc(x.p.folio)+'</b> '+ptEsc(x.p.cli||'')+' <span style="color:var(--text3);font-size:11.5px">· '+fmt(x.c.tot)+' cobrado antes de '+mN+'</span></span><button onclick="fzNoFact(\''+fzK(x.p.folio)+'\')" style="background:#fff;border:1px solid #D8CDD3;border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap">Quitar</button></div>';}).join('')+'</details>';}
+  var fzGracia=+todayStr().slice(8,10)<=2;   // los días 1 y 2 todavía se puede facturar el mes anterior
+  if(B.length){izq+='<details'+(fzGracia?' open':'')+' style="border-top:1px solid #F3EDF0"><summary style="cursor:pointer;padding:9px 14px;font-size:12px;'+(fzGracia?'color:#6E4157;font-weight:700;background:#F3E9EE':'color:var(--text2);background:#FAF7F8')+'">'+B.length+' nota'+(B.length===1?'':'s')+(fzGracia?' del mes pasado sin factura · todavía se pueden facturar hasta el día 2':' que ya no se facturan (se pagaron antes de '+mN+')')+'</summary>'+
+    B.map(function(x){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #F3EDF0;font-size:12.5px"><span><b class="mono">'+ptEsc(x.p.folio)+'</b> '+ptEsc(x.p.cli||'')+' <span style="color:var(--text3);font-size:11.5px">· '+fmt(x.c.tot)+' cobrado antes de '+mN+'</span></span><span style="display:flex;gap:6px"><button onclick="fzYaTiene(\''+fzK(x.p.folio)+'\')" style="background:#6E4157;color:#fff;border:1px solid #6E4157;border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap;font-weight:600">Ya tiene factura</button><button onclick="fzNoFact(\''+fzK(x.p.folio)+'\')" style="background:#fff;border:1px solid #D8CDD3;border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap">Venta en general</button></span></div>';}).join('')+'</details>';}
   var S=fzSelPeds(),C=S.map(fzCuenta),tot=C.reduce(function(a,c){return a+c.tot;},0),antes=C.reduce(function(a,c){return a+c.antes;},0),rest=C.reduce(function(a,c){return a+c.rest;},0),fact=C.reduce(function(a,c){return a+fzFactSel(c);},0);
   var hayOpc=C.some(function(c){return !c.facs.length&&c.rest>0.5;}),esPPD=hayOpc&&FZ.modo==='ppd';
   FZ._fact=Math.round(fact*100)/100;
