@@ -883,6 +883,21 @@ tr:hover .ent-edit{opacity:1}
 .hi-l em{font-style:normal;color:#444441;text-align:right}
 @media(max-width:900px){.sg-wrap{grid-template-columns:1fr}.pz-card{width:100%}.pz-card.chica{width:100%}}
 
+
+/* ── Pedidos en el celular ── */
+.pz-back{display:none}
+@media(max-width:820px){
+  #pz2 .pz-grid{grid-template-columns:minmax(0,1fr)!important}
+  #pz2 .pz-grid .pz-der{display:none}
+  #pz2 .pz-grid.con-sel .pz-izq{display:none}
+  #pz2 .pz-grid.con-sel .pz-der{display:block}
+  #pz2 .pz-izq{border-right:0!important}
+  #pz2 .pz-back{display:block;padding:12px 16px;font-size:14px;font-weight:700;color:#2346B8;text-decoration:none;border-bottom:1px solid #EEF1F7;background:#F5F7FC}
+  #pz2 .pz-row{grid-template-columns:58px minmax(0,1fr) auto!important;gap:6px 10px!important;padding:12px 14px!important}
+  #pz2 .pz-row > span:nth-child(3),#pz2 .pz-row > div:nth-child(5){display:none}
+  #pz2 .pz-row > div:nth-child(4){font-size:13px}
+}
+
 /* ── Mi tablero ── */
 .tb-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.tb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1562,7 +1577,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · nota antigua</div>
+    <div class="sb-ver">versión 2-dic · galería: tuyo y suyo</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -3483,6 +3498,7 @@ function qtPinta(){
   h+='<div><div style="background:'+QT_C+';border-radius:12px;padding:14px;color:#fff"><div style="font-size:11px;opacity:.8">Total'+(COT_GAL?' cliente':'')+'</div>'+
     '<div class="mono" style="font-size:23px;font-weight:800;color:#FBE7A1;letter-spacing:-.02em">'+fmt(t.cli)+'</div>'+
     '<div style="border-top:1px solid rgba(255,255,255,.25);margin-top:8px;padding-top:6px;font-size:11.5px;line-height:1.65"><div style="display:flex;justify-content:space-between"><span style="opacity:.8">Subtotal</span><span class="mono">'+fmt(t.sub*t.f)+'</span></div><div style="display:flex;justify-content:space-between"><span style="opacity:.8">'+(COT_SINIVA?'Sin IVA':'IVA 16%')+'</span><span class="mono">'+fmt(t.iva*t.f)+'</span></div><div style="display:flex;justify-content:space-between"><span style="opacity:.8">Anticipo 50%</span><span class="mono">'+fmt(t.cli/2)+'</span></div></div>'+
+    (COT_GAL?'<div style="margin-top:9px;background:rgba(255,255,255,.12);border-radius:9px;padding:8px 9px;font-size:12px;line-height:1.7"><div style="display:flex;justify-content:space-between"><span>Tuyo</span><b class="mono">'+fmt(t.tot)+'</b></div><div style="display:flex;justify-content:space-between;color:#CECBF6"><span>Galería '+COT_GAL_PCT+'%</span><b class="mono">'+fmt(t.cli-t.tot)+'</b></div></div>':'')+
     '<button onclick="openModPed()" style="'+btn+';margin-top:10px;width:100%;background:#fff;color:'+QT_C+';padding:8px 0;font-weight:800">✓ Convertir a pedido</button></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px"><button onclick="genPDF()" title="PDF" style="'+btn+';flex:1;padding:7px 0;background:#F1F3F5">🖨 PDF</button><button onclick="qtWA()" title="WhatsApp" style="'+btn+';flex:1;padding:7px 0;background:#F1F3F5">💬</button><button onclick="cotGuardarAbrir()" title="Guardar" style="'+btn+';flex:1;padding:7px 0;background:#F1F3F5">💾</button></div>'+
     (cart.length?'<button onclick="if(confirm(\'¿Vaciar la cotización?\')){clrCart();qtLog(\'Se vació\');}" style="'+btn+';margin-top:6px;width:100%;background:none;color:#ADB5BD;font-size:11.5px">vaciar</button>':'')+
@@ -3540,7 +3556,8 @@ function qtPinta(){
     (cotDesc?'<div style="display:flex;justify-content:space-between;padding:3px 0;color:#868E96"><span>Antes del descuento</span><span class="mono">'+fmt(t.subRaw*cotIvaF()*t.f)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 0;color:#C0392B"><span>Descuento '+cotDesc+'%</span><span class="mono">−'+fmt(t.desc*cotIvaF()*t.f)+'</span></div>':'')+
     '<div style="display:flex;justify-content:space-between;padding:3px 0;color:#868E96"><span>Subtotal</span><span class="mono">'+fmt(t.sub*t.f)+'</span></div>'+
     (COT_SINIVA?'<div style="display:flex;justify-content:space-between;padding:3px 0;color:#868E96"><span>Sin IVA</span><span class="mono">—</span></div>':'<div style="display:flex;justify-content:space-between;padding:3px 0;color:#868E96"><span>IVA 16%</span><span class="mono">'+fmt(t.iva*t.f)+'</span></div>')+
-    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid '+QT_C+';font-size:16px;font-weight:800;color:'+QT_C+'"><span>Total</span><span class="mono">'+fmt(t.cli)+'</span></div></div></div>';
+    '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid '+QT_C+';font-size:16px;font-weight:800;color:'+QT_C+'"><span>Total'+(COT_GAL?' cliente':'')+'</span><span class="mono">'+fmt(t.cli)+'</span></div>'+
+    (COT_GAL?'<div style="background:#F5F5F7;border-radius:10px;padding:9px 12px;margin-top:6px;font-size:13px;line-height:1.8"><div style="display:flex;justify-content:space-between;gap:14px;color:'+QT_C+'"><span>Te corresponde a ti</span><b class="mono">'+fmt(t.tot)+'</b></div><div style="display:flex;justify-content:space-between;gap:14px;color:#534AB7"><span>A la Galería ('+COT_GAL_PCT+'%)</span><b class="mono">'+fmt(t.cli-t.tot)+'</b></div></div>':'')+'</div></div>';
   h+='</div></div>';
   box.innerHTML=h;
   var s1=document.getElementById('qt-arm-slot');if(s1&&arm)s1.appendChild(arm);
@@ -10777,7 +10794,7 @@ function pzFila(p){
   else der=(+p.rest||0)>0.5?'<span style="color:#A32D2D;font-weight:600">debe '+fmt(+p.rest)+'</span>':'<span style="color:#0F6E56">pagado</span>';
   var sub=pzEntregado(p)?'entregada '+ptFec(p.entrega_real||'').slice(0,5):td?'<span style="color:#A32D2D">'+td+' día'+(td===1?'':'s')+' tarde</span>':(p.entrega?'promesa '+ptFec(p.entrega).slice(0,5):'');
   var bE=pzCanc(p)?'<span style="font-size:11.5px;color:var(--text3)">Cancelada</span>':pzEntregado(p)?'<span style="font-size:11.5px;color:#0F6E56;font-weight:600">✓ Entregada</span>':(!pzEntregado(p)&&!pzCanc(p))?(pzLista(p)?'<span style="display:inline-block;font-size:10.5px;font-weight:700;color:#085041;background:#E1F5EE;border-radius:8px;padding:0 6px;margin-right:4px">lista</span>':'')+'<button onclick="event.stopPropagation();pzEntregar('+p.id+')" title="Marcar entregada con fecha de hoy" style="border:1px solid #BFD0F2;background:#fff;color:'+PZ_AZ+';border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap">Marcar entregada</button>':'';
-  return '<div onclick="pzSel('+p.id+')" style="cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) 78px 104px 136px;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #EEF1F7;'+(on?'background:'+PZ_AZL+';':'')+'">'+
+  return '<div class="pz-row" onclick="pzSel('+p.id+')" style="cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) 78px 104px 136px;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #EEF1F7;'+(on?'background:'+PZ_AZL+';':'')+'">'+
     '<b class="mono" style="font-size:13px">'+ptEsc(p.folio)+'</b>'+
     '<div style="min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+ptEsc(p.cli||'')+'</div><div style="font-size:11.5px;color:var(--text2)">'+pzTel(p,false)+'</div></div>'+
     '<span>'+pzSucPill(p.suc)+'</span>'+
@@ -10866,7 +10883,8 @@ function pzPinta(){
   var L=PZ.q?pzBuscar():PZ.tab==='li'?S.li:PZ.tab==='en'?S.en:PZ.tab==='pe'?S.pe:S.to;
   var nPag=Math.max(1,Math.ceil(L.length/PZ_PP));if(PZ.pag>nPag-1)PZ.pag=nPag-1;if(PZ.pag<0)PZ.pag=0;
   var vis=L.slice(PZ.pag*PZ_PP,(PZ.pag+1)*PZ_PP);
-  if(!PZ.sel||!vis.some(function(p){return p.id===PZ.sel;}))PZ.sel=vis.length?vis[0].id:null;
+  // En el celular no se abre sola la primera nota: se ve la lista y se toca la que quieras
+  if(!PZ.sel||!vis.some(function(p){return p.id===PZ.sel;}))PZ.sel=(vis.length&&window.innerWidth>820)?vis[0].id:null;
   var fl='border:1px solid #CBD3E6;background:#fff;border-radius:7px;width:30px;height:28px;font-size:15px;cursor:pointer;color:'+PZ_AZ;
   var pager=function(){return '<div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px;font-size:12.5px;color:var(--text2)">'+
     (L.length?((PZ.pag*PZ_PP+1)+'–'+Math.min(L.length,(PZ.pag+1)*PZ_PP)+' de '+L.length):'')+
@@ -10885,8 +10903,8 @@ function pzPinta(){
     (adm?'<span style="margin-left:auto;display:flex;gap:2px">'+sb('','Todas')+sb('Jardines','Jardines')+sb('Zibata','Zibata')+'</span>':'')+'</div>';
   var izq=vis.length?vis.map(pzFila).join(''):'<div class="tbl-empty" style="padding:34px 12px">'+(PZ.q?'Ninguna nota coincide.':PZ.tab==='li'?'No hay trabajos listos esperando.':'Nada por aquí.')+'</div>';
   var sel=(pedidos||[]).find(function(p){return p.id===PZ.sel;});
-  h+='<div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid #E3E8F3;border-radius:12px;overflow:hidden;background:var(--surface)">'+
-    '<div style="border-right:1px solid #E3E8F3">'+pager()+'<div style="border-top:1px solid #EEF1F7">'+izq+'</div>'+(vis.length>8?pager():'')+'</div><div><div style="position:sticky;top:0">'+pzPanel(sel)+'</div></div></div>'+
+  h+='<div class="pz-grid'+(sel?' con-sel':'')+'" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid #E3E8F3;border-radius:12px;overflow:hidden;background:var(--surface)">'+
+    '<div class="pz-izq" style="border-right:1px solid #E3E8F3">'+pager()+'<div style="border-top:1px solid #EEF1F7">'+izq+'</div>'+(vis.length>8?pager():'')+'</div><div class="pz-der"><div style="position:sticky;top:0"><a href="#" class="pz-back" onclick="PZ.sel=null;pzPinta();return false">← Volver a la lista</a>'+pzPanel(sel)+'</div></div></div>'+
     '<div style="text-align:right;margin-top:6px"><a href="#" onclick="pzVieja(true);return false" style="font-size:11.5px;color:var(--text3)">vista anterior con filtros</a></div>';
   var nRp=adm?(pedidos||[]).filter(function(p){return p.pagado_ok===false;}).length:0;
   if(nRp)h='<div style="font-size:12.5px;margin-bottom:8px;color:#791F1F">'+nRp+' nota'+(nRp===1?'':'s')+' con cobros que no se sumaron a su pagado · <a href="#" onclick="openRevPagado();return false" style="color:#791F1F;font-weight:600">revisar</a></div>'+h;
