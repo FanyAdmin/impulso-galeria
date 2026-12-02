@@ -785,6 +785,48 @@ tr:hover .ent-edit{opacity:1}
 #fz2 .fg-pie{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid #E5E7EB;font-size:13px}
 #fz2 .fg-pie a{color:#6E4157;font-weight:600}
 #fz2 .fg-volver{display:inline-block;font-size:13px;color:#6E4157;font-weight:600;margin:0 0 10px}
+#fz2 .fg-tabs{display:flex;gap:4px;background:#6E4157;border-radius:12px;padding:5px;margin-bottom:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+#fz2 .fg-tab{color:#fff;background:transparent;border:none;padding:8px 16px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer}
+#fz2 .fg-tab:hover{background:#ffffff1f}
+#fz2 .fg-tab.on{background:#fff;color:#6E4157}
+#fz2 .fg-tab em{font-style:normal;background:#A32D2D;color:#fff;border-radius:9px;padding:0 7px;margin-left:7px;font-size:11.5px}
+#fz2 .fg-tab em.g{background:#ffffff40}
+#fz2 .fg-tab.on em.g{background:#F3ECEF;color:#6E4157}
+#fz2 .fg-chs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#fz2 .fg-ch{background:#fff;border-radius:7px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+#fz2 .fg-ch2{background:#ffffff26;color:#fff;border-radius:7px;padding:3px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+#fz2 .fg-hero .fg-ht{margin-top:2px}
+#fz2 .fg-ls{background:#fff;border:1px solid #E5E7EB;border-radius:13px;padding:2px 15px}
+#fz2 .fg-rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F1F2F4;font-size:13.5px;color:#1F1F1F;flex-wrap:wrap}
+#fz2 .fg-rw:last-child{border-bottom:none}
+#fz2 .fg-rw b{font-weight:700}
+#fz2 .fg-rw.lk{cursor:pointer}#fz2 .fg-rw.lk:hover{background:#FAF7F8}
+#fz2 .fg-rw .fg-bb{margin-top:0}
+#fz2 .fg-rs{font-size:12.5px;color:#5F5E5A;margin-top:2px}
+#fz2 .fg-mo2{font-family:var(--mono,monospace);font-weight:700;font-size:14px;white-space:nowrap}
+#fz2 .fg-hn{font-size:12.5px;font-weight:500;color:#5F5E5A}
+#fz2 .fg-cz{background:#fff;border:2px solid #6E4157;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+#fz2 .fg-cz1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+#fz2 .fg-cz1 b{font-size:16px;color:#1F1F1F}
+#fz2 .fg-czb{height:8px;border-radius:4px;background:#EEE9EC;overflow:hidden;margin:10px 0 6px}
+#fz2 .fg-czb div{height:100%;background:#6E4157;transition:width .8s ease}
+#fz2 .fg-czr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F1F2F4;font-size:13.5px;color:#1F1F1F;flex-wrap:wrap}
+#fz2 .fg-czr i{font-style:normal}
+#fz2 .fg-czr.lk{cursor:pointer}#fz2 .fg-czr.lk:hover{background:#FAF7F8}
+#fz2 .fg-czf{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:12.5px;color:#5F5E5A}
+#fz2 .fg-cz-ok{background:#EAF3DE;color:#27500A;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;margin-bottom:12px}
+#fz2 .fg-cq{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#fz2 .fg-cq input{flex:1;height:40px;font-size:14px;padding:0 12px;border:1px solid #C9CCD2;border-radius:9px}
+#fz2 .fg-cq a{color:#6E4157;font-weight:600;font-size:13px}
+#fz2 .fg-cl{background:#fff;border:1px solid #E5E7EB;border-radius:13px;padding:13px 15px;margin-bottom:12px}
+#fz2 .fg-cl1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:#444441}
+#fz2 .fg-cl1>b{font-size:16px;color:#1F1F1F}
+#fz2 .fg-clt{display:grid;grid-template-columns:70px 70px 110px 110px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #F1F2F4;font-size:13px;color:#1F1F1F}
+#fz2 .fg-clt:last-child{border-bottom:none}
+#fz2 .fg-clt a{color:#6E4157;text-decoration:none}
+#fz2 .fg-clh{color:#5F5E5A;font-size:12px;padding-top:4px}
+#fz2 .fg-chp{display:inline-block;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600}
+@media(max-width:700px){#fz2 .fg-clt{grid-template-columns:56px minmax(0,1fr) 96px}#fz2 .fg-clt>:nth-child(2),#fz2 .fg-clt>:nth-child(4){display:none}#fz2 .fg-clt>:nth-child(5){grid-column:1/-1}#fz2 .fg-clh>:nth-child(5){display:none}#fz2 .fg-tab{padding:7px 10px;font-size:12.5px}}
 @media(max-width:900px){#fz2 .fg-kp{grid-template-columns:1fr}#fz2 .fg-cd{grid-template-columns:42px minmax(0,1fr)}#fz2 .fg-cr{grid-column:1/-1;text-align:left}#fz2 .fg-fm{grid-template-columns:1fr 1fr}}
 
 
@@ -1577,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · galería: tuyo y suyo</div>
+    <div class="sb-ver">versión 2-dic · facturación: plan del día y cierre</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -9451,10 +9493,14 @@ function candadoFolio(suc,folio){
   // apagaba el candado para siempre).
   var mias=(pedidos||[]).filter(function(p){return String(p.suc||'').toLowerCase()===String(suc).toLowerCase();});
   var todos={};mias.forEach(function(p){var x=parseInt(p.folio,10);if(!isNaN(x))todos[x]=1;});
-  var rec=mias.slice().sort(function(a,b){return (+b.id||0)-(+a.id||0);}).slice(0,30)
+  // Las notas antiguas que agrega Estefania (folios viejos) no cuentan como "recientes"
+  var esAnt=function(p){return /capturada por Estefania el/i.test(String(p.obs||''))||(p.items&&p.items[0]&&p.items[0].mol==='Nota antigua');};
+  var rec=mias.filter(function(p){return !esAnt(p);}).sort(function(a,b){return (+b.id||0)-(+a.id||0);}).slice(0,30)
     .map(function(p){return parseInt(p.folio,10);}).filter(function(x){return !isNaN(x)&&x<n;});
   if(!rec.length)return false;
-  var max=Math.max.apply(null,rec),min=Math.min.apply(null,rec);
+  var max=Math.max.apply(null,rec);
+  rec=rec.filter(function(x){return x>=max-150;});   // un folio viejo suelto no abre cientos de "huecos"
+  var min=Math.min.apply(null,rec);
   if(n<=min)return false;                          // está llenando un hueco viejo
   // Huecos entre las notas recientes y la que se quiere guardar (también los que
   // quedaron atrás, por ejemplo si ya se saltaron la 2940 y la 2941)
@@ -10465,7 +10511,7 @@ function fzRfcDe(cli){
   var n=normNom(cli);if(!n)return '';
   for(var i=0;i<FACTURAS.length;i++){var f=FACTURAS[i];if(!f.rfc)continue;var fol=f.folios||[];
     for(var j=0;j<fol.length;j++){var p=(pedidos||[]).find(function(x){return x.folio===fol[j];});if(p&&normNom(p.cli)===n)return f.rfc;}}
-  return '';
+  return (typeof FG!=='undefined'&&FG&&FG.vistos&&FG.vistos['rfcv|'+n])||'';
 }
 // ── contadores ──
 function fzKpis(){
@@ -10587,6 +10633,7 @@ function fzRegistrar(){
   var num=(document.getElementById('fz-num').value||'').trim(),rfc=(document.getElementById('fz-rfc').value||'').trim().toUpperCase(),fecha=document.getElementById('fz-fecha').value,metodo=document.getElementById('fz-met').value||'PUE';
   if(!num||!rfc||!fecha){alert('Falta el No. de factura, el RFC o la fecha.');return;}
   if(FACTURAS.some(function(f){return normNom(f.num)===normNom(num);})&&!confirm('Ya existe una factura '+num+'. ¿Registrarla de todos modos?'))return;
+  var _t=S.reduce(function(a,p){return a+fzFactSel(fzCuenta(p));},0);if(!fgDupOk(S.map(function(p){return p.folio;}),Math.round(_t*100)/100,num)||!fgCierreOk(fecha))return;
   var folios=[],total=0,cubre={};
   S.forEach(function(p){var c=fzCuenta(p),v=fzFactSel(c);folios.push(p.folio);cubre[p.folio]=v;total+=v;
     var fn=p.factura_num?(String(p.factura_num).split(/\s*,\s*/).indexOf(num)>=0?p.factura_num:p.factura_num+', '+num):num;p.factura_num=fn;
@@ -10688,6 +10735,7 @@ function fzRegSinReg(i){
   var L=fzSinRegistro(),g=L[i];if(!g)return;
   var fe=document.getElementById('fz-sr-f'+i).value,mo=Math.round((parseFloat(document.getElementById('fz-sr-m'+i).value)||0)*100)/100,me=document.getElementById('fz-sr-t'+i).value||'PUE';
   if(!fe||mo<=0){alert('Pon la fecha y el monto que tiene la factura en Aspel.');return;}
+  if(!fgDupOk(g.peds.map(function(p){return p.folio;}),mo,g.num)||!fgCierreOk(fe))return;
   var tot=g.peds.reduce(function(a,p){return a+(+p.total||0);},0),cubre={};g.peds.forEach(function(p){cubre[p.folio]=tot?Math.round(mo*(+p.total||0)/tot*100)/100:mo;});
   var reg={num:g.num,rfc:fzRfcDe(g.peds[0].cli)||'',fecha:fe,folios:g.peds.map(function(p){return p.folio;}),total:mo,metodo:me,comp:{_cubre:cubre}};
   fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(reg)})
@@ -10743,15 +10791,21 @@ function fzPinta(){
   var el=document.getElementById('fz2');if(!el)return;var pg=document.getElementById('page-fac');
   if(!fzEsAdm()){el.style.display='none';if(pg)pg.classList.remove('fz-on');return;}
   el.style.display='';if(pg)pg.classList.add('fz-on');
-  var h;
-  if(FZ.tab==='hoy')h=fgPinta();
-  else{var nom={pf:'Factura de varias notas',pc:'Facturas por cobrar',co:'Complementos de pago',gl:'Factura global',em:'Facturas emitidas'}[FZ.tab]||'';
-    h='<a href="#" class="fg-volver" onclick="fgVer(\'hoy\');return false">← Volver a Facturación</a>'+
-      '<div style="background:#6E4157;color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:10px;font-size:15px;font-weight:700">'+nom+'</div>'+
-      (FZ.tab==='pc'?fzPC():FZ.tab==='co'?fzCO():FZ.tab==='gl'?fzGL():FZ.tab==='em'?fzEM():fzPF());}
+  var H=[],P={n:0};try{H=fgHallazgos();}catch(e){}try{P=fgPlan();}catch(e){console.error(e);}
+  FG._H=H;FG._P=P;
+  var h=fgTabsHtml(P,H.length);
+  if(FZ.tab==='hoy')h+=fgPinta();
+  else if(FZ.tab==='em')h+=fzEM();
+  else if(FZ.tab==='cl')h+=fgClPinta();
+  else if(FZ.tab==='rv')h+=fgRvPinta(H);
+  else{var nom={pf:'Factura de varias notas',pc:'Facturas por cobrar',co:'Complementos de pago',gl:'Factura global'}[FZ.tab]||'';
+    h+='<a href="#" class="fg-volver" onclick="fgVer(\'hoy\');return false">← Volver a Por facturar</a>'+
+      '<div style="background:#F3ECEF;color:#6E4157;border-radius:12px;padding:10px 16px;margin-bottom:10px;font-size:15px;font-weight:700">'+nom+'</div>'+
+      (FZ.tab==='pc'?fzPC():FZ.tab==='co'?fzCO():FZ.tab==='gl'?fzGL():fzPF());}
+  FG._H=null;FG._P=null;
   var foco=document.activeElement&&document.activeElement.id;
   el.innerHTML=h;
-  if(foco==='fz-q'){var q=document.getElementById('fz-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
+  if(foco==='fz-q'||foco==='fg-cq'){var q=document.getElementById(foco);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
 }
 function rFac2(){
   if(!fzEsAdm()){initFacMes();rFac();return;}
@@ -10820,7 +10874,7 @@ function pzPanel(p){
     '<div style="background:#F4F6FB;border-radius:8px;padding:6px">Total<br><b class="mono" style="font-size:13.5px">'+fmt(+p.total||0)+'</b></div>'+
     '<div style="background:#F4F6FB;border-radius:8px;padding:6px">Pagado<br><b class="mono" style="font-size:13.5px">'+fmt(+p.ant||0)+'</b></div>'+
     '<div style="background:'+(debe>0.5?'#FCEBEB;color:#791F1F':'#E1F5EE;color:#085041')+';border-radius:8px;padding:6px">'+(debe>0.5?'Debe':'Pagado ✓')+'<br><b class="mono" style="font-size:13.5px">'+fmt(debe)+'</b></div></div>';
-  h+='<div style="font-size:12px;color:var(--text2);margin-bottom:12px">'+ptEsc(p.met||'—')+' · '+(p.tipo_venta==='factura'?'Factura'+(p.factura_num?' '+ptEsc(p.factura_num):' (por facturar)'):'Venta en general')+'</div>';
+  h+='<div style="font-size:12px;color:var(--text2);margin-bottom:12px">'+ptEsc(p.met||'—')+' · '+fgFacTxtPed(p)+'</div>';
   var b='display:inline-block;border:1px solid #CBD3E6;border-radius:7px;padding:5px 11px;font-size:12px;background:#fff;cursor:pointer;color:var(--text)';
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">';
   if(!ent&&!canc)h+='<button onclick="openEnt('+idx+')" style="background:'+PZ_AZ+';color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer">Entregar y cobrar</button>';
@@ -12561,10 +12615,16 @@ function fgTermo(m){
   return T;}
 // La investigadora
 function fgHallazgos(){
-  var H=[],V=FG.vistos||{},hoy=todayStr();
+  var H=[],V=FG.vistos||{},hoy=todayStr(),DUP={};
+  // 0) La misma factura registrada dos o más veces
+  try{fgDuplicadas().forEach(function(L){var k='dup|'+L.map(function(f){return f.num;}).sort().join('-');L.forEach(function(f){DUP[f.num]=1;});if(V[k])return;
+    var p=(pedidos||[]).find(function(x){return x.folio===L[0].folios[0];});
+    H.push({k:k,n:0,ic:'👯',bg:'#A32D2D',t:'La nota '+L[0].folios[0]+' tiene '+L.length+' facturas iguales de '+fmt(+L[0].total||0)+' ('+L.map(function(f){return f.num;}).join(', ')+').',
+      s:(p?p.cli+' · ':'')+'Parece la misma factura registrada varias veces. Revisa en Aspel cuáles existen y borra las que sobran en Emitidas.',
+      b:'<button class="fg-b" onclick="FZ.q=\''+fzK(L[0].folios[0])+'\';fgVer(\'em\')">Ver en Emitidas</button><button class="fg-b fg-b2" onclick="fgVisto(\''+fzK(k)+'\')">Sí son distintas</button>'});});}catch(e){}
   // 1) Facturas por más de lo que se había cobrado cuando se hicieron
   FACTURAS.forEach(function(f,i){
-    if(facMetodo(f)==='PPD'||(f.folios||[]).length!==1)return;
+    if(facMetodo(f)==='PPD'||(f.folios||[]).length!==1||DUP[f.num])return;
     try{if(facSaldo(f)>0.5)return;}catch(e){}   // por cobrar: facturar el total y cobrar después es normal
     var p=(pedidos||[]).find(function(x){return x.folio===f.folios[0];});if(!p)return;
     var parte=fzParte(f,p),fm=String(f.fecha||'').slice(0,7);if(!fm)return;
@@ -12612,6 +12672,7 @@ function fgRegSinReg(i){
   var mo=prompt('Factura '+g.num+' · nota '+g.peds.map(function(p){return p.folio;}).join(', ')+'\n\nMonto como viene en Aspel:',g.monto.toFixed(2));if(mo===null)return;
   var fe=prompt('Fecha de la factura (AAAA-MM-DD). Si ampara un pago de otro mes, deja la del pago:',g.fecha);if(fe===null)return;
   mo=Math.round((parseFloat(String(mo).replace(/[^0-9.]/g,''))||0)*100)/100;if(mo<=0||!/^\d{4}-\d{2}-\d{2}$/.test(fe)){alert('Revisa el monto y la fecha.');return;}
+  if(!fgDupOk(g.peds.map(function(p){return p.folio;}),mo,g.num)||!fgCierreOk(fe))return;
   var tot=g.peds.reduce(function(a,p){return a+(+p.total||0);},0),cubre={};g.peds.forEach(function(p){cubre[p.folio]=tot?Math.round(mo*(+p.total||0)/tot*100)/100:mo;});
   var reg={num:g.num,rfc:fzRfcDe(g.peds[0].cli)||'',fecha:fe,folios:g.peds.map(function(p){return p.folio;}),total:mo,metodo:'PUE',comp:{_cubre:cubre}};
   fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(reg)})
@@ -12644,6 +12705,8 @@ function fgGuardar(fo){
   var mo=Math.round((parseFloat(String(document.getElementById('fg-mon').value).replace(/[^0-9.]/g,''))||0)*100)/100;
   if(!num){alert('Escribe el número de factura de Aspel.');return;}if(!fe||mo<=0){alert('Revisa la fecha y el monto.');return;}
   if(FACTURAS.some(function(f){return normNom(f.num)===normNom(num);})&&!confirm('Ya existe una factura '+num+'. ¿Registrarla de todos modos?'))return;
+  if(!fgDupOk([p.folio],mo,num)||!fgCierreOk(fe))return;
+  if(rfc&&!fzRfcDe(p.cli)){FG.vistos=FG.vistos||{};FG.vistos['rfcv|'+normNom(p.cli)]=rfc;fgGuardaV();}
   var cub={};cub[p.folio]=mo;var reg={num:num,rfc:rfc,fecha:fe,folios:[p.folio],total:mo,metodo:'PUE',comp:{_cubre:cub}};
   var fn=p.factura_num?(String(p.factura_num).split(/\s*,\s*/).indexOf(num)>=0?p.factura_num:p.factura_num+', '+num):num;
   fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(reg)})
@@ -12654,7 +12717,7 @@ function fgGuardar(fo){
     .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');});
 }
 function fgVer(t){FZ.tab=t;FG.abierta=null;fzPinta();try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}}
-function fgPinta(){
+function fgPintaV1(){
   var hoy=todayStr(),cur=hoy.slice(0,7),prevM=fzMesAnt(),gr=fgGracia(),HM=gr?prevM:cur,T=fgTermo(HM);
   var R=fgPorFacturar(),totF=R.reduce(function(a,r){return a+r.monto;},0);
   var C=fzPorCobrar(),totC=C.reduce(function(a,r){return a+r.saldo;},0),K=fzComps(),kv=K.filter(function(r){return r.dd<0;}).length;
@@ -12813,6 +12876,257 @@ function naGuardar(){
       alert('✓ Nota '+folio+' agregada: '+cli+' · total '+fmt(tot)+' · debe '+fmt(Math.max(0,tot-ab)));})
     .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');});
 }
+
+// ═══ FACTURACIÓN v3 ═════════════════════════════════════════════════════════
+// Pestañas fijas (Por facturar · Emitidas · Por cliente · Revisar), plan del día
+// por acción, datos fiscales antes de que falten, notas en espera, global, freno
+// a duplicados y cierre de mes con paquete para el contador.
+var FG_TABS=[['hoy','Por facturar'],['em','Emitidas'],['cl','Por cliente'],['rv','Revisar']];
+function fgDia(){return +todayStr().slice(8,10);}
+function fgSigMes(M){var y=+M.slice(0,4),m=+M.slice(5,7)+1;if(m>12){m=1;y++;}return y+'-'+String(m).padStart(2,'0');}
+function fgGuardaV(){return tdcGuardar('fz_vistos',FG.vistos||{}).catch(function(){});}
+function fgTel(t){t=String(t||'').replace(/\D/g,'');if(t.length===10)t='52'+t;return t;}
+function fgNumsDe(F){return F.map(function(f){return f.num;}).join(', ');}
+// Estado de factura de una nota, con lo registrado en Facturación (no solo lo escrito en la nota)
+function fgEstNota(p){
+  var F=fzFacsDe(p),tot=+p.total||0,fac=0;F.forEach(function(f){fac+=fzParte(f,p);});fac=Math.round(fac*100)/100;
+  var ppd=F.some(function(f){return facMetodo(f)==='PPD';});
+  if(F.length&&(fac>=tot-0.5||ppd))return {k:'ok',t:'F. '+fgNumsDe(F)+(ppd?' · PPD':' · completa'),bg:'#EAF3DE',c:'#27500A',fac:fac,falta:0,F:F};
+  if(F.length)return {k:'par',t:'F. '+fgNumsDe(F)+' · parcial · falta '+fmt(tot-fac),bg:'#E6F1FB',c:'#0C447C',fac:fac,falta:Math.max(0,tot-fac),F:F};
+  var fn=String(p.factura_num||'').trim();
+  if(fn&&!/^no/i.test(fn))return {k:'sr',t:'F. '+fn+' · sin registrar',bg:'#FAEEDA',c:'#633806',fac:0,falta:p.tipo_venta==='factura'?tot:0,F:[]};
+  if(p.tipo_venta==='factura')return {k:'pf',t:'Por facturar',bg:'#FCEBEB',c:'#791F1F',fac:0,falta:tot,F:[]};
+  return {k:'vg',t:'Venta en general',bg:'#F1F2F4',c:'#444441',fac:0,falta:0,F:[]};
+}
+// Texto para el detalle de la nota en Pedidos
+function fgFacTxtPed(p){
+  var e=fgEstNota(p);
+  if(e.k==='vg')return 'Venta en general';
+  var col={ok:'#27500A',par:'#0C447C',sr:'#854F0B',pf:'#A32D2D'}[e.k];
+  return 'Factura · <b style="color:'+col+'">'+ptEsc(e.k==='pf'?'por facturar':e.t)+'</b>';
+}
+// ── freno a duplicados y aviso de mes cerrado ──
+function fgDupOk(folios,monto,num){
+  var f=FACTURAS.find(function(g){return normNom(g.num)!==normNom(num)&&Math.abs((+g.total||0)-monto)<=1&&(g.folios||[]).some(function(x){return folios.indexOf(x)>=0;});});
+  if(!f)return true;
+  return confirm('Ojo: la nota '+(f.folios||[]).join(', ')+' ya tiene la factura '+f.num+' por '+fmt(+f.total||0)+' del '+ptFec(f.fecha)+'.\n\n¿La factura '+num+' es otra distinta (no la misma registrada dos veces)?');
+}
+function fgCerrado(M){var c=(FG.vistos||{})['cierre|'+M];return c&&typeof c==='object'?c:null;}
+function fgCierreOk(fecha){
+  var M=String(fecha||'').slice(0,7),c=fgCerrado(M);if(!c)return true;
+  return confirm(fgCap(fzMesTxt(M))+' ya está cerrado (se mandó a tu contador el '+ptFec(c.f)+').\n\nSi registras esto, avísale a tu contador del cambio. ¿Seguir?');
+}
+// ── datos fiscales: pedirlos antes de que falten ──
+function fgPideDatos(R){
+  var V=FG.vistos||{},desde=dateStrLocal(new Date(Date.now()-90*864e5)),G={},ord=[];
+  (pedidos||[]).forEach(function(p){
+    if(p.tipo_venta!=='factura'||pzCanc(p))return;
+    var r=R.find(function(x){return x.p===p;}),debe=(+p.rest||0)>0.5;
+    if(!r&&!(debe&&String(p.fecha||'')>=desde))return;
+    var n=normNom(p.cli);if(n.length<3||fzRfcDe(p.cli))return;
+    if(!G[n]){G[n]={n:n,cli:p.cli,tel:'',peds:[],monto:0,falta:false,pedido:V['rfcp|'+n]||''};ord.push(G[n]);}
+    var g=G[n];g.peds.push(p);if(!g.tel&&p.tel)g.tel=p.tel;if(r){g.falta=true;g.monto+=r.monto;}
+  });
+  return ord.sort(function(a,b){return (b.falta-a.falta)||(b.monto-a.monto);});
+}
+function fgPedirRfc(i){
+  var g=(FG._pd||[])[i];if(!g)return;
+  var msg='Hola '+String(g.cli||'').trim()+', le escribimos de Impulso Galería. Para hacer la factura de su nota '+g.peds.map(function(p){return p.folio;}).join(', ')+', ¿nos puede compartir su Constancia de Situación Fiscal? (o su RFC, razón social, código postal, régimen fiscal y uso de CFDI). ¡Muchas gracias!';
+  window.open('https://wa.me/'+fgTel(g.tel)+'?text='+encodeURIComponent(msg),'_blank');
+  FG.vistos=FG.vistos||{};FG.vistos['rfcp|'+g.n]=todayStr();fgGuardaV();logActivity('Pidió datos fiscales',g.cli);fzPinta();
+}
+function fgTengoRfc(i){
+  var g=(FG._pd||[])[i];if(!g)return;
+  var v=prompt('RFC de '+g.cli+':','');if(v===null)return;v=String(v).trim().toUpperCase().replace(/\s+/g,'');
+  if(!/^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(v)){alert('Ese RFC no tiene el formato correcto (12 o 13 caracteres).');return;}
+  FG.vistos=FG.vistos||{};FG.vistos['rfcv|'+g.n]=v;fgGuardaV();fzToast('✓ RFC de '+g.cli+' guardado');fzPinta();
+}
+// ── notas que piden factura y todavía deben ──
+function fgEspera(R){
+  var L=[];(pedidos||[]).forEach(function(p){
+    if(p.tipo_venta!=='factura'||pzCanc(p)||(+p.rest||0)<=0.5)return;if(R.some(function(x){return x.p===p;}))return;
+    var F=fzFacsDe(p),ppd=F.filter(function(f){return facMetodo(f)==='PPD';});
+    var t=ppd.length?'F. '+fgNumsDe(ppd)+' PPD · al pagar va complemento':F.length?'F. '+fgNumsDe(F)+' · se factura lo que pague':'sin factura · se factura al pagar';
+    L.push({p:p,debe:+p.rest||0,t:t,ppd:!!ppd.length});});
+  return L.sort(function(a,b){return b.debe-a.debe;});
+}
+// ── el plan del día ──
+function fgPlan(){
+  var hoy=todayStr(),dia=fgDia(),gr=fgGracia(),prevM=fzMesAnt();
+  var d0=new Date(),ultimo=d0.getDate()===new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate();
+  var R=fgPorFacturar(),PD=fgPideDatos(R),K=fzComps(),E=fgEspera(R);
+  var V=FG.vistos||{},recien=function(f){return f&&(Date.now()-new Date(f+'T12:00:00'))<7*864e5;};
+  var PDh=PD.filter(function(g){return !recien(g.pedido);});
+  var G=fzGlobalDatos(prevM),gPend=dia<=5&&!(FAC_GLOBAL[prevM]&&FAC_GLOBAL[prevM].folio)&&(G.tot>0.5||G.sin.length>0);
+  var Kh=K.filter(function(r){return r.dd<=5;});
+  var vh=R.filter(function(r){return (r.prev&&dia===2)||(!r.prev&&ultimo);}).length+K.filter(function(r){return r.dd===0;}).length+(gPend&&dia===2?1:0);
+  var n=R.length+PDh.length+Kh.length+(gPend?1:0);
+  return {R:R,PD:PD,PDh:PDh,K:K,Kh:Kh,E:E,G:G,gPend:gPend,n:n,vh:vh,prevM:prevM,gr:gr,dia:dia,hoy:hoy};
+}
+// ── cierre de mes ──
+function fgCierreDatos(M,H){
+  var C=[];try{C=czCobros().filter(function(c){return c.fecha.slice(0,7)===M;});}catch(e){}
+  var conF=C.filter(function(c){return c.fac&&c.fac!=='pend';}),sum=function(L,k){return L.reduce(function(a,x){return a+(k?k(x):x.monto);},0);};
+  var falta=[];(pedidos||[]).forEach(function(p){if(p.tipo_venta!=='factura'||pzCanc(p))return;fgPagos(p).forEach(function(x){if(x.f.slice(0,7)===M&&!x.fac)falta.push({p:p,x:x});});});
+  var abierto=M===fzMesAnt()&&fgGracia(),glob=FAC_GLOBAL[M],G=fzGlobalDatos(M);
+  var comps=fzComps().filter(function(r){return String(r.it.ab.fecha).slice(0,7)<=M;});
+  var Hr=(H||[]).filter(function(x){return x.k!=='pc'&&x.k!=='co';});
+  var V=FG.vistos||{},asi=FACTURAS.filter(function(f){return V['exc|'+f.num]&&String(f.fecha||'').slice(0,7)===M;});
+  var fm=sum(falta,function(z){return z.x.m;}),lim2=fgSigMes(M)+'-02';
+  var S=[
+    {ok:true,t:'Pagos con factura propia',d:conF.length+' pago'+(conF.length===1?'':'s')+' · '+fmt(sum(conF))},
+    {ok:!abierto||!falta.length,t:abierto?'Falta facturar':'Pagos de notas con factura',d:!falta.length?'ninguno pendiente':abierto?falta.length+' pago'+(falta.length===1?'':'s')+' · '+fmt(fm)+' · '+(fgDia()===2?'hoy':'mañana'):falta.length+' se fueron a la global · '+fmt(fm),lim:lim2},
+    {ok:!!(glob&&glob.folio)||(G.tot<0.5&&!G.sin.length),t:'Global de '+fgMesTxt(M),d:glob&&glob.folio?'folio '+glob.folio+' · '+fmt(+glob.monto||G.tot):fmt(G.tot)+' · registrar folio',lim:lim2,go:"FZ.gm='"+M+"';fgVer('gl')"},
+    {ok:!comps.length,t:'Complementos',d:comps.length?comps.length+' pendiente'+(comps.length===1?'':'s')+' · antes del '+fgFC(comps[0].lim):'al día',lim:comps.length?comps[0].lim:'',go:"fgVer('co')"},
+    {ok:!Hr.length,t:'Revisar en cero',d:Hr.length?Hr.length+' por revisar':asi.length?asi.length+' marcada'+(asi.length===1?'':'s')+' "así salió"':'todo cuadra',go:"fgVer('rv')"}
+  ];
+  return {M:M,S:S,ok:S.filter(function(s){return s.ok;}).length,conF:conF,falta:falta,glob:glob,G:G,comps:comps,asi:asi,cobrado:sum(C)};
+}
+function fgCierreHtml(H){
+  var M=fzMesAnt(),c=fgCerrado(M),dia=fgDia();
+  if(c)return dia<=5?'<div class="fg-cz-ok">✓ '+fgCap(fzMesTxt(M))+' cerrado · se mandó a tu contador el '+fgFC(c.f)+(c.u?' · '+ptEsc(c.u):'')+'</div>':'';
+  var D=fgCierreDatos(M,H),falt=5-D.ok,lim='';
+  D.S.forEach(function(s){if(!s.ok&&s.lim&&(!lim||s.lim<lim))lim=s.lim;});
+  var dd=lim?facDiasHasta(lim):null,vt=dd===null?'':dd<0?'ya venció':dd===0?'vence hoy':dd===1?'vence mañana':'vence en '+dd+' días';
+  var h='<div class="fg-cz"><div class="fg-cz1"><b>📆 Cierre de '+fzMesTxt(M).split(' ')[0]+'</b><span style="color:'+(falt?(dd!==null&&dd<=0?'#A32D2D':'#854F0B'):'#3B6D11')+'">'+D.ok+' de 5'+(falt?' · faltan '+falt+(vt?' · '+vt:''):' · listo para mandar')+'</span></div>'+
+    '<div class="fg-czb"><div style="width:'+(D.ok/5*100)+'%"></div></div>';
+  D.S.forEach(function(s){h+='<div class="fg-czr'+(s.go&&!s.ok?' lk':'')+'"'+(s.go&&!s.ok?' onclick="'+s.go+'"':'')+'><span>'+(s.ok?'<i style="color:#3B6D11">●</i> ':'<i style="color:#A32D2D">○</i> ')+ptEsc(s.t)+'</span><span style="color:'+(s.ok?'#5F5E5A':'#A32D2D')+'">'+ptEsc(s.d)+(s.go&&!s.ok?' →':'')+'</span></div>';});
+  h+='<div class="fg-czf"><button class="fg-b'+(falt?' fg-b2':'')+'" onclick="fgPaquete(\''+M+'\')">📦 Mandar paquete al contador</button><span>'+(falt?'faltan '+falt+' paso'+(falt===1?'':'s')+' para que esté completo':'Se descarga el Excel, se abre WhatsApp y el mes queda cerrado')+'</span></div></div>';
+  return h;
+}
+function fgPaquete(M){
+  var D=fgCierreDatos(M,fgHallazgos()),falt=5-D.ok,mes=fzMesTxt(M),V=FG.vistos=FG.vistos||{};
+  if(falt&&!confirm('Todavía faltan '+falt+' paso'+(falt===1?'':'s')+' del cierre de '+mes+'.\n\n¿Mandar el paquete así?'))return;
+  if(!confirm('Se descarga el Excel del cierre, se abre WhatsApp con el resumen para tu contador y '+mes+' queda marcado como cerrado.\n\n¿Seguir?'))return;
+  var tel=V.contador_tel;
+  if(tel===undefined){var t=prompt('WhatsApp de tu contador (10 dígitos). Se guarda para la próxima vez; déjalo vacío para elegir el contacto en WhatsApp:','');if(t===null)return;tel=String(t).replace(/\D/g,'');V.contador_tel=tel;}
+  var F=FACTURAS.filter(function(f){return String(f.fecha||'').slice(0,7)===M;}).sort(function(a,b){return String(a.fecha).localeCompare(String(b.fecha));});
+  var totF=F.reduce(function(a,f){return a+(+f.total||0);},0),ppd=F.filter(function(f){return facMetodo(f)==='PPD';});
+  var CP=[];FACTURAS.forEach(function(f){if(facMetodo(f)!=='PPD'||!f.comp)return;facPagosPPD(f).forEach(function(pg){var c=f.comp[pg.key];if(String(pg.ab.fecha||'').slice(0,7)===M||(c&&String(c.fecha||'').slice(0,7)===M))CP.push({f:f,pg:pg,c:c});});});
+  var g=D.glob,fm=D.falta.reduce(function(a,z){return a+z.x.m;},0);
+  if(typeof XLSX==='undefined'){alert('La librería de Excel está cargando, intenta en un momento.');return;}
+  var wb=XLSX.utils.book_new(),hoja=function(n,rows){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),n);};
+  hoja('Resumen',[['Impulso Galería · cierre de facturación',mes],[],['Cobrado en el mes',Math.round(D.cobrado*100)/100],['Facturas emitidas',F.length,Math.round(totF*100)/100],['  de ellas PPD',ppd.length],
+    ['Factura global',g&&g.folio?g.folio:'sin registrar',g&&g.folio?(+g.monto||0):Math.round(D.G.tot*100)/100,g&&g.fecha?g.fecha:''],
+    ['Pagos de notas con factura que se fueron a la global',D.falta.length,Math.round(fm*100)/100],['Complementos del mes',CP.filter(function(x){return x.c&&x.c.folio;}).length],['Complementos pendientes',D.comps.length],
+    ['Facturas marcadas "así salió" (PUE por más de lo cobrado)',D.asi.length],[],['Pasos del cierre'],].concat(D.S.map(function(s){return [s.t,s.ok?'listo':'pendiente',s.d];})));
+  hoja('Facturas',[['No. factura','Fecha','RFC','Cliente','Notas','Método','Total','Por cobrar']].concat(F.map(function(f){return [f.num,f.fecha,f.rfc||'',facCliente(f).replace(/<[^>]+>/g,''),(f.folios||[]).join(', '),facMetodo(f),+f.total||0,Math.round(facSaldo(f)*100)/100];})));
+  hoja('Complementos',[['Factura','Cliente','Fecha del pago','Monto del pago','Complemento','Fecha complemento']].concat(CP.map(function(x){return [x.f.num,facCliente(x.f).replace(/<[^>]+>/g,''),x.pg.ab.fecha,+x.pg.ab.monto||0,x.c&&x.c.folio?x.c.folio:'PENDIENTE',x.c&&x.c.fecha?x.c.fecha:''];})));
+  hoja('Revisar',[['Factura','Fecha','Notas','Cliente','Total','Nota']].concat(D.asi.map(function(f){var p=(pedidos||[]).find(function(x){return x.folio===(f.folios||[])[0];});return [f.num,f.fecha,(f.folios||[]).join(', '),p?p.cli:'',+f.total||0,'PUE por más de lo cobrado al emitirla (así salió en Aspel)'];})));
+  XLSX.writeFile(wb,'Cierre_facturacion_'+M+'.xlsx');
+  var L=['Hola, te comparto el cierre de facturación de '+mes+' de Impulso Galería:','','• Facturas emitidas: '+F.length+' por '+fmt(totF)+(ppd.length?' ('+ppd.length+' PPD)':''),
+    '• Factura global: '+(g&&g.folio?'folio '+g.folio+' por '+fmt(+g.monto||0):'pendiente ('+fmt(D.G.tot)+')'),'• Complementos del mes: '+CP.filter(function(x){return x.c&&x.c.folio;}).length+(D.comps.length?' · pendientes: '+D.comps.length:''),
+    D.asi.length?'• '+D.asi.length+' factura'+(D.asi.length===1?'':'s')+' PUE por más de lo cobrado al emitirse (te las marco en el Excel)':'','','Te adjunto el Excel con el detalle.'].filter(function(x,i,a){return x!==''||(a[i-1]!=='');});
+  window.open('https://wa.me/'+fgTel(tel)+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+  var u=_u()||{};V['cierre|'+M]={f:todayStr(),u:u.name||u.nombre||''};fgGuardaV();
+  logActivity('Cerró facturación del mes',mes+' · paquete al contador');fzToast('✓ '+fgCap(mes)+' cerrado · adjunta el Excel en WhatsApp');fzPinta();
+}
+function fgReabrir(M){if(!confirm('¿Reabrir '+fzMesTxt(M)+'?'))return;delete FG.vistos['cierre|'+M];fgGuardaV();fzPinta();}
+// ── facturas iguales registradas dos veces ──
+function fgDuplicadas(){
+  var G={},R=[];FACTURAS.forEach(function(f){if((f.folios||[]).length!==1)return;var k=f.folios[0]+'|'+Math.round(+f.total||0);(G[k]=G[k]||[]).push(f);});
+  Object.keys(G).forEach(function(k){if(G[k].length>=2)R.push(G[k]);});
+  return R;
+}
+// ── pestañas ──
+function fgTabsHtml(P,nH){
+  return '<div class="fg-tabs">'+FG_TABS.map(function(t){var on=FZ.tab===t[0],b=t[0]==='hoy'?P.n:t[0]==='rv'?nH:0;
+    return '<button class="fg-tab'+(on?' on':'')+'" onclick="fgVer(\''+t[0]+'\')">'+t[1]+(b?'<em'+(t[0]==='rv'?' class="g"':'')+'>'+b+'</em>':'')+'</button>';}).join('')+'</div>';
+}
+// ── POR FACTURAR: el plan del día ──
+function fgPinta(){
+  var P=FG._P||fgPlan(),H=FG._H||fgHallazgos(),hoy=P.hoy,cur=hoy.slice(0,7),prevM=P.prevM,gr=P.gr,HM=gr?prevM:cur,T=fgTermo(HM),R=P.R,dia=P.dia;
+  var C=fzPorCobrar(),totC=C.reduce(function(a,r){return a+r.saldo;},0);
+  var nomD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][new Date().getDay()];
+  var h='<div class="fg">'+fgCierreHtml(H);
+  // héroe: el plan
+  var tit=P.n?P.n+' cosa'+(P.n===1?'':'s')+' hoy'+(P.vh?' · '+P.vh+' vence'+(P.vh===1?'':'n')+' hoy':''):'Todo al día ✓';
+  var ch=function(t,c,go){return '<span class="fg-ch" style="color:'+c+'"'+(go?' onclick="'+go+'"':'')+'>'+t+'</span>';};
+  var pc=function(v){return T.tot?Math.max(v>0?1.2:0,v/T.tot*100):0;};
+  h+='<div class="fg-hero"><div class="fg-hs">'+fgCap(nomD)+' '+fgFC(hoy)+' · tu plan de facturación</div><div class="fg-ht">'+tit+'</div>'+
+    '<div class="fg-chs">'+(R.length?ch(R.length+' facturar','#A32D2D',"fgIr('fg-s1')"):'')+(P.PDh.length?ch(P.PDh.length+' pedir datos','#854F0B',"fgIr('fg-s2')"):'')+(P.Kh.length?ch(P.Kh.length+' complemento'+(P.Kh.length===1?'':'s'),'#185FA5',"fgIr('fg-s3')"):'')+
+      (P.gPend?ch('global de '+fgMesTxt(prevM),'#6E4157',"fgIr('fg-s4')"):'')+(P.E.length?'<span class="fg-ch2" onclick="fgIr(\'fg-s5\')">'+P.E.length+' en espera</span>':'')+(C.length?'<span class="fg-ch2" onclick="fgVer(\'pc\')">por cobrar '+fmt(totC)+'</span>':'')+'</div>'+
+    '<div class="fg-hl">De <b>'+fmt(T.tot)+'</b> que cobraste en '+fgMesTxt(HM)+':</div>'+
+    '<div class="fg-bar"><div style="width:'+pc(T.fact)+'%;background:#97C459"></div><div style="width:'+pc(T.falta)+'%;background:#fff"></div><div style="width:'+pc(T.glob)+'%;background:#B98AA0"></div></div>'+
+    '<div class="fg-lg"><span><i style="background:#97C459"></i>Facturado aparte '+fmt(T.fact)+(T.tot?' · '+Math.round(T.fact/T.tot*100)+'%':'')+'</span><span><i style="background:#fff"></i>Falta facturar '+fmt(T.falta)+'</span><span><i style="background:#B98AA0"></i>Va a la global '+fmt(T.glob)+'</span></div></div>';
+  // 1) factura hoy
+  h+='<div class="fg-h" id="fg-s1" style="color:#A32D2D">🧾 Factura '+(gr&&R.some(function(r){return r.prev;})?'hoy':'este mes')+' · ya pagaron</div>';
+  if(!R.length)h+='<div class="fg-vac">Todos los pagos de notas con factura ya están facturados. ✓</div>';
+  R.forEach(function(r){var p=r.p,ab=FG.abierta===p.folio,mets={};r.F.forEach(function(x){var mm=fgMet(x.met);mets[mm.t]=mm;});
+    var tl=r.P.map(function(x,j){var col=x.est==='fact'?'#3B6D11':x.est==='falta'?'#A32D2D':'#B4B2A9';
+      return (j?'<span class="fg-ln"></span>':'')+'<span class="fg-dt" style="background:'+col+'"></span><span class="fg-tt">'+x.t+' '+fgFC(x.f)+' '+fmt(x.m)+(x.est==='fact'?' · f.'+ptEsc(x.fac):x.est==='global'?' · en la global':'')+'</span>';}).join('')+
+      (r.debe>0.5?'<span class="fg-ln"></span><span class="fg-dt" style="background:#fff;border:2px solid #B4B2A9"></span><span class="fg-tt">saldo '+fmt(r.debe)+' · se factura cuando pague</span>':'');
+    var fe=r.prev?r.F[r.F.length-1].f:hoy,limT=r.prev?'último día '+(dia===2?'hoy':'mañana'):'';
+    h+='<div class="fg-cd'+(ab?' on':'')+'"><div class="fg-av" style="background:'+fgColor(p.cli)+'">'+ptEsc(fgIni(p.cli))+'</div>'+
+      '<div class="fg-cm"><div class="fg-c1"><b>'+ptEsc(p.cli||'')+'</b> · nota '+ptEsc(p.folio)+Object.keys(mets).map(function(k){var mm=mets[k];return '<span class="fg-pl" style="background:'+mm.bg+';color:'+mm.c+'">'+ptEsc(mm.t)+'</span>';}).join('')+
+        (limT?'<span class="fg-pl" style="background:#A32D2D;color:#fff">del mes pasado · '+limT+'</span>':'')+
+        '<span class="fg-pl" style="background:#F1F2F4;color:#444441">PUE'+(r.debe>0.5?' · solo lo cobrado':'')+'</span>'+(r.rfc?'<span class="fg-pl" style="background:#EAF3DE;color:#27500A">RFC '+ptEsc(r.rfc)+'</span>':'<span class="fg-pl" style="background:#FCEBEB;color:#A32D2D">sin RFC · pídelo abajo</span>')+'</div>'+
+        '<div class="fg-tl">'+tl+'</div></div>'+
+      '<div class="fg-cr"><div class="fg-mo">'+fmt(r.monto)+'</div><div class="fg-bb"><button class="fg-b fg-b2" onclick="fgCopiar(\''+fzK(p.folio)+'\')">Copiar para Aspel</button><button class="fg-b" onclick="fgAbrir(\''+fzK(p.folio)+'\')">Ya la hice</button></div></div>'+
+      (ab?'<div class="fg-fm"><div><label>No. de factura</label><input id="fg-num" placeholder="ej. 3674"></div><div><label>Fecha</label><input type="date" id="fg-fec" value="'+fe+'"></div><div><label>Monto</label><input id="fg-mon" value="'+r.monto.toFixed(2)+'"></div><div><label>RFC</label><input id="fg-rfc" value="'+ptEsc(r.rfc)+'" placeholder="RFC del cliente"></div><button class="fg-b" onclick="fgGuardar(\''+fzK(p.folio)+'\')">Guardar</button>'+
+        (r.prev?'<div class="fg-fn">Va con la fecha del pago para que la plataforma sepa que ampara ese pago de '+fgMesTxt(r.F[0].f.slice(0,7))+' y no lo meta en la global.</div>':'')+'</div>':'')+'</div>';});
+  // 2) datos fiscales
+  FG._pd=P.PD;
+  if(P.PD.length){h+='<div class="fg-h" id="fg-s2" style="color:#854F0B">🪪 Pide sus datos fiscales antes de que te falten</div><div class="fg-ls">';
+    P.PD.forEach(function(g,i){var fol=g.peds.map(function(p){return p.folio;}).join(', ');
+      h+='<div class="fg-rw"><div><b>'+ptEsc(g.cli)+'</b> · nota '+ptEsc(fol)+' · <span style="color:#A32D2D">sin RFC</span><div class="fg-rs">'+(g.falta?'Ya pagó '+fmt(g.monto)+': sin RFC no puedes hacer su factura.':'Debe y pide factura: pídelo antes de que pague.')+(g.pedido?' · se lo pediste el '+fgFC(g.pedido):'')+(g.tel?'':' · sin teléfono en la nota')+'</div></div>'+
+        '<div class="fg-bb"><button class="fg-b'+(g.pedido?' fg-b2':'')+'" onclick="fgPedirRfc('+i+')">💬 '+(g.pedido?'Volver a pedir':'Pedir constancia')+'</button><button class="fg-b fg-b2" onclick="fgTengoRfc('+i+')">Ya tengo el RFC</button></div></div>';});
+    h+='</div>';}
+  // 3) complementos
+  if(P.K.length){h+='<div class="fg-h" id="fg-s3" style="color:#185FA5">🧾 Complementos de pago</div><div class="fg-ls">';
+    P.K.slice(0,8).forEach(function(r){var cli=facCliente(r.f).replace(/<[^>]+>/g,''),v=r.dd<0?'<span style="color:#A32D2D">venció el '+fgFC(r.lim)+'</span>':r.dd===0?'<span style="color:#A32D2D">vence hoy</span>':'antes del '+fgFC(r.lim);
+      h+='<div class="fg-rw"><div><b>'+ptEsc(cli)+'</b> · pagó '+fmt(+r.it.ab.monto||0)+' el '+fgFC(r.it.ab.fecha)+' de la F. '+ptEsc(r.f.num)+' PPD<div class="fg-rs">'+v+'</div></div><div class="fg-bb"><button class="fg-b fg-b2" onclick="fgVer(\'co\')">Capturar</button></div></div>';});
+    if(P.K.length>8)h+='<div class="fg-rw"><a href="#" onclick="fgVer(\'co\');return false" style="color:#6E4157;font-weight:600">Ver los '+P.K.length+' complementos →</a></div>';
+    h+='</div>';}
+  // 4) global
+  if(P.gPend){var lg=cur+'-02';h+='<div class="fg-h" id="fg-s4" style="color:#6E4157">🌐 Global de '+fgMesTxt(prevM)+'</div><div class="fg-ls"><div class="fg-rw"><div><b>'+fmt(P.G.tot)+'</b> en ventas sin factura propia · ya calculada'+
+    '<div class="fg-rs">'+(dia<=2?'tienes hasta el '+fgFC(lg)+(dia===2?' (hoy)':''):'<span style="color:#A32D2D">la fecha era el '+fgFC(lg)+'</span>')+(P.G.sin.length?' · '+P.G.sin.length+' cobro'+(P.G.sin.length===1?'':'s')+' sin conciliar ('+fmt(P.G.totSin)+')':'')+'</div></div>'+
+    '<div class="fg-bb"><button class="fg-b" onclick="FZ.gm=\''+prevM+'\';fgVer(\'gl\')">Registrar folio</button></div></div></div>';}
+  // 5) en espera
+  if(P.E.length){var tE=P.E.reduce(function(a,x){return a+x.debe;},0);
+    h+='<div class="fg-h" id="fg-s5" style="color:#5F5E5A">⏳ En espera · piden factura y deben <span class="fg-hn">'+P.E.length+' notas · '+fmt(tE)+' · al pagar suben solas</span></div><div class="fg-ls">';
+    (FG.verE?P.E:P.E.slice(0,6)).forEach(function(x){var p=x.p;
+      h+='<div class="fg-rw fg-rw2"><div><b>'+ptEsc(p.cli||'')+'</b> · nota '+ptEsc(p.folio)+' · '+fgFC(p.fecha)+'<div class="fg-rs">'+ptEsc(x.t)+'</div></div><div class="fg-mo2">debe '+fmt(x.debe)+'</div></div>';});
+    if(P.E.length>6)h+='<div class="fg-rw"><a href="#" onclick="FG.verE=!FG.verE;fzPinta();return false" style="color:#6E4157;font-weight:600">'+(FG.verE?'Ver menos':'Ver las '+P.E.length)+'</a></div>';
+    h+='</div>';}
+  h+='<div class="fg-pie"><a href="#" onclick="fgVer(\'pf\');return false">Factura de varias notas</a><a href="#" onclick="fgVer(\'pc\');return false">Facturas por cobrar</a><a href="#" onclick="FZ.gm=\'\';fgVer(\'gl\');return false">Global</a><a href="#" onclick="fgVer(\'co\');return false">Complementos</a>'+
+    (fgCerrado(prevM)?'<a href="#" onclick="fgReabrir(\''+prevM+'\');return false">Reabrir '+fgMesTxt(prevM)+'</a>':'')+'</div></div>';
+  return h;
+}
+function fgIr(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+// ── REVISAR ──
+function fgRvPinta(H){
+  var h='<div class="fg"><div class="fg-h">🔍 Lo que encontré revisando tus facturas</div>';
+  if(!H.length)h+='<div class="fg-vac">Revisé facturas, pagos y clientes: todo cuadra. ✓</div>';
+  H.forEach(function(x){h+='<div class="fg-ha"><div class="fg-ic" style="background:'+x.bg+'">'+x.ic+'</div><div><b>'+ptEsc(x.t)+'</b><div class="fg-hs2">'+ptEsc(x.s)+'</div></div><div class="fg-bb">'+x.b+'</div></div>';});
+  return h+'</div>';
+}
+// ── POR CLIENTE ──
+function fgClPinta(){
+  var q=normNom(FZ.cq||''),G={},ord=[];
+  (pedidos||[]).forEach(function(p){if(pzCanc(p))return;var n=normNom(p.cli);if(n.length<2)return;if(q&&n.indexOf(q)<0)return;
+    if(!G[n]){G[n]={cli:p.cli,peds:[],nf:0,tot:0,fac:0,falta:0};ord.push(G[n]);}var g=G[n],e=fgEstNota(p);g.peds.push({p:p,e:e});
+    if(p.tipo_venta==='factura'||e.F.length){g.nf++;g.tot+=+p.total||0;g.fac+=e.fac;g.falta+=e.falta;}});
+  ord=ord.filter(function(g){return g.nf>0;});
+  var h='<div class="fg"><div class="fg-cq"><input id="fg-cq" placeholder="🔍 Escribe el nombre del cliente" value="'+ptEsc(FZ.cq||'')+'" oninput="FZ.cq=this.value;fzPinta()">'+(FZ.cq?'<a href="#" onclick="FZ.cq=\'\';fzPinta();return false">limpiar</a>':'')+'</div>';
+  if(!q){ord.sort(function(a,b){return b.falta-a.falta||b.tot-a.tot;});
+    h+='<div class="fg-rs" style="margin:2px 2px 8px">Clientes con notas que piden factura · los que más tienen por facturar primero</div><div class="fg-ls">';
+    ord.slice(0,40).forEach(function(g){h+='<div class="fg-rw lk" onclick="FZ.cq=\''+fzK(g.cli)+'\';fzPinta()"><div><b>'+ptEsc(g.cli)+'</b><div class="fg-rs">'+g.nf+' nota'+(g.nf===1?'':'s')+' con factura · facturado '+fmt(g.fac)+'</div></div><div class="fg-mo2" style="color:'+(g.falta>0.5?'#A32D2D':'#3B6D11')+'">'+(g.falta>0.5?'falta '+fmt(g.falta):'todo facturado ✓')+'</div></div>';});
+    if(!ord.length)h+='<div class="fg-rw">Sin clientes con factura.</div>';
+    return h+'</div></div>';}
+  if(!ord.length)return h+'<div class="fg-vac" style="color:#5F5E5A">Ningún cliente con notas de factura coincide.</div></div>';
+  ord.slice(0,8).forEach(function(g){var pf=g.tot?Math.min(100,g.fac/g.tot*100):0;
+    g.peds.sort(function(a,b){return String(b.p.fecha||'').localeCompare(String(a.p.fecha||''));});
+    h+='<div class="fg-cl"><div class="fg-cl1"><b>'+ptEsc(g.cli)+'</b><span>Facturado <b style="color:#3B6D11">'+fmt(g.fac)+'</b> · Falta facturar <b style="color:'+(g.falta>0.5?'#A32D2D':'#3B6D11')+'">'+fmt(g.falta)+'</b></span></div>'+
+      '<div class="fg-czb" style="background:#F7C1C1"><div style="width:'+pf+'%;background:#3B6D11"></div></div>'+
+      '<div class="fg-clt fg-clh"><span>Nota</span><span>Fecha</span><span style="text-align:right">Total</span><span style="text-align:right">Debe</span><span>Factura</span></div>';
+    g.peds.slice(0,40).forEach(function(x){var p=x.p,e=x.e,d=+p.rest||0;
+      h+='<div class="fg-clt"><a href="#" onclick="fgAbrePed('+(+p.id||0)+',\''+fzK(p.folio)+'\');return false"><b>'+ptEsc(p.folio)+'</b></a><span>'+fgFC(p.fecha)+'</span><span class="mono" style="text-align:right">'+fmt(+p.total||0)+'</span><span class="mono" style="text-align:right;color:'+(d>0.5?'#A32D2D':'#5F5E5A')+'">'+(d>0.5?fmt(d):'—')+'</span>'+
+        '<span><span class="fg-chp" style="background:'+e.bg+';color:'+e.c+(e.F.length?';cursor:pointer" onclick="FZ.q=\''+fzK(e.F[0].num)+'\';fgVer(\'em\')"':'"')+'>'+ptEsc(e.t)+'</span></span></div>';});
+    h+='</div>';});
+  return h+'</div>';
+}
+function fgAbrePed(id,fo){try{go('ped');PZ.tab='to';PZ.q=fo;PZ.pag=0;PZ.sel=id||null;pzPinta();}catch(e){}}
 
 // ═══ MOLDURAS TOMADAS DE STOCK ════════════════════════════════════════════════
 // Si una moldura de una nota ya la teníamos, se marca "de stock": sale de pendientes
