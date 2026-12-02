@@ -1562,7 +1562,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · molduras en dólares</div>
+    <div class="sb-ver">versión 2-dic · nota antigua</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -10879,7 +10879,7 @@ function pzPinta(){
   var h='<div style="background:'+PZ_AZ+';color:#fff;border-radius:12px 12px 0 0;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
     '<b style="font-size:15px">Pedidos</b>'+
     '<input id="pz-q" value="'+ptEsc(PZ.q)+'" oninput="PZ.q=this.value;PZ.sel=null;PZ.pag=0;pzPinta()" placeholder="Buscar folio, cliente o teléfono" style="flex:0 1 280px;background:#ffffff26;color:#fff;border:none;border-radius:7px;padding:6px 10px;font-size:12.5px;outline:none">'+
-    '<span style="margin-left:auto;display:flex;gap:6px"><button onclick="expPedXlsx()" style="background:#ffffff26;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer">Excel</button><button onclick="expPedPDF()" style="background:#ffffff26;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer">PDF</button></span></div>'+
+    '<span style="margin-left:auto;display:flex;gap:6px">'+(esOwnerCU()?'<button onclick="naAbrir()" style="background:#fff;color:'+PZ_AZ+';border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer">＋ Nota antigua</button>':'')+'<button onclick="expPedXlsx()" style="background:#ffffff26;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer">Excel</button><button onclick="expPedPDF()" style="background:#ffffff26;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer">PDF</button></span></div>'+
     '<div style="display:flex;gap:4px;padding:10px 4px 8px;flex-wrap:wrap;align-items:center">'+tab('to','Todas',S.to.length)+tab('pe','Por entregar',S.pe.length)+tab('li','Listos',S.li.length)+tab('en','Entregados',null)+
     (PZ.q?'<span style="padding:6px 12px;border-radius:8px;font-size:12.5px;background:'+PZ_AZL+';color:'+PZ_AZ+';font-weight:700">Resultados · '+L.length+'</span>':'')+
     (adm?'<span style="margin-left:auto;display:flex;gap:2px">'+sb('','Todas')+sb('Jardines','Jardines')+sb('Zibata','Zibata')+'</span>':'')+'</div>';
@@ -12737,6 +12737,63 @@ function rcImpacto(id){
     if(!falta.length)L.push('<div class="rc-i ok">La nota '+ptEsc(fl)+' ya tiene todo: <b>pasa a taller ✓</b></div>');
     else L.push('<div class="rc-i es">La nota '+ptEsc(fl)+' todavía espera '+falta.map(function(m){return '<b>'+ptEsc(m.mol)+'</b>'+(m.prov?' de '+ptEsc(m.prov):'')+(m.est==='pedir'?' (sin pedir)':' ('+ptEsc(m.oc)+')');}).join(', ')+'. Sigue en "con proveedor".</div>');});
   box.innerHTML=L.length?'<div class="rc-imp">'+L.join('')+'</div>':'';
+}
+
+
+// ═══ NOTA ANTIGUA (solo Estefania) ═══════════════════════════════════════════
+// Para pasar notas viejas del Excel (folios que nunca se capturaron): con su
+// fecha real, su total y lo que ya abonaron. No pasa por el cotizador ni por el
+// candado de folios.
+function naAbrir(prefCli){
+  if(!esOwnerCU()){alert('Solo Estefania puede agregar notas antiguas.');return;}
+  var d=document.getElementById('na-mod');if(d)d.remove();
+  var clis={};(pedidos||[]).forEach(function(p){if(p.cli)clis[p.cli]=p.tel||clis[p.cli]||'';});
+  d=document.createElement('div');d.id='na-mod';
+  d.style.cssText='position:fixed;inset:0;background:rgba(20,24,31,.45);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px';
+  var f=function(lb,html){return '<div><label style="display:block;font-size:12px;color:#444441;margin-bottom:3px">'+lb+'</label>'+html+'</div>';};
+  d.innerHTML='<div style="background:#fff;border-radius:14px;width:100%;max-width:560px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)">'+
+    '<div style="background:'+PZ_AZ+';color:#fff;padding:13px 18px;display:flex;align-items:center"><b style="font-size:15px">Nota antigua</b><span style="font-size:12.5px;opacity:.85;margin-left:10px">folios viejos del Excel</span><a href="#" onclick="document.getElementById(\'na-mod\').remove();return false" style="margin-left:auto;color:#fff;text-decoration:none;font-size:18px">✕</a></div>'+
+    '<div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+      f('Folio','<input id="na-f" placeholder="ej. 0488" style="width:100%">')+
+      f('Sucursal','<select id="na-s" style="width:100%"><option>Jardines</option><option>Zibata</option></select>')+
+      f('Fecha de la nota','<input id="na-d" type="date" style="width:100%">')+
+      f('Tipo de venta','<select id="na-tv" style="width:100%"><option value="general">Venta en general</option><option value="factura">Con factura</option></select>')+
+      '<div style="grid-column:1/3">'+f('Cliente','<input id="na-c" list="na-cl" value="'+ptEsc(prefCli||'')+'" placeholder="Nombre del cliente" style="width:100%" oninput="naTel()"><datalist id="na-cl">'+Object.keys(clis).sort().map(function(c){return '<option value="'+ptEsc(c)+'">';}).join('')+'</datalist>')+'</div>'+
+      f('Teléfono','<input id="na-t" style="width:100%">')+
+      f('No. de factura (si tiene)','<input id="na-fac" placeholder="opcional" style="width:100%">')+
+      '<div style="grid-column:1/3">'+f('Trabajo','<input id="na-tr" placeholder="ej. (2) Marco 80×100 SIENA-06" style="width:100%">')+'</div>'+
+      f('Total de la nota (con IVA)','<input id="na-tot" type="number" step="0.01" style="width:100%" oninput="naCalc()">')+
+      f('Ya abonado','<input id="na-ab" type="number" step="0.01" value="0" style="width:100%" oninput="naCalc()">')+
+      f('Estado','<select id="na-e" style="width:100%"><option value="Entregado">Ya se entregó</option><option value="Pendiente">Todavía no se entrega</option></select>')+
+      '<div id="na-calc" style="align-self:end;font-size:13px;color:#444441;padding-bottom:6px"></div>'+
+      '<div style="grid-column:1/3"><label style="display:block;font-size:12px;color:#444441;margin-bottom:3px">Observaciones</label><input id="na-o" value="Nota pasada del Excel" style="width:100%"></div>'+
+    '</div><div style="padding:0 18px 16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-s" onclick="document.getElementById(\'na-mod\').remove()">Cancelar</button><button class="btn btn-p" style="background:'+PZ_AZ+';border-color:'+PZ_AZ+'" onclick="naGuardar()">Guardar nota</button></div></div>';
+  document.body.appendChild(d);window._naCli=clis;naTel();naCalc();setTimeout(function(){document.getElementById('na-f').focus();},50);
+}
+function naTel(){var c=document.getElementById('na-c'),t=document.getElementById('na-t');if(c&&t&&!t.value&&window._naCli&&window._naCli[c.value])t.value=window._naCli[c.value];}
+function naCalc(){var t=parseFloat(document.getElementById('na-tot').value)||0,a=parseFloat(document.getElementById('na-ab').value)||0,el=document.getElementById('na-calc');
+  if(el)el.innerHTML=t?'Debe <b style="color:'+(t-a>0.5?'#A32D2D':'#3B6D11')+'">'+fmt(Math.max(0,t-a))+'</b>':'';}
+function naGuardar(){
+  var g=function(id){return (document.getElementById(id).value||'').trim();};
+  var folio=g('na-f'),suc=g('na-s'),fecha=g('na-d'),cli=g('na-c'),tel=g('na-t'),tr=g('na-tr'),tv=g('na-tv'),est=g('na-e'),fac=g('na-fac'),obs=g('na-o');
+  var tot=Math.round((parseFloat(g('na-tot'))||0)*100)/100,ab=Math.round((parseFloat(g('na-ab'))||0)*100)/100;
+  if(!folio||!fecha||!cli||!(tot>0)){alert('Falta el folio, la fecha, el cliente o el total.');return;}
+  if(ab>tot+0.5){alert('Lo abonado es mayor que el total.');return;}
+  var ya=(pedidos||[]).find(function(p){return String(p.folio).replace(/^0+/,'')===folio.replace(/^0+/,'')&&p.suc===suc;});
+  if(ya&&!confirm('Ya existe la nota '+ya.folio+' en '+suc+' ('+(ya.cli||'')+', '+fmt(+ya.total||0)+').\n\n¿Agregarla de todos modos?'))return;
+  var sub=Math.round(tot/1.16*100)/100;
+  var np={folio:folio,tipo_venta:tv,tipo_prod:'marcos',cli:cli,tel:tel,suc:suc,vend:'',fecha:fecha,mes:parseInt(fecha.slice(5,7),10)-1,
+    items:[{mol:tr||'Nota antigua',q:1,sub:sub,subIva:tot,esServicio:true,en:[]}],sub:sub,total:tot,met:'',ant:ab,ant_ini:ab,rest:Math.max(0,tot-ab),
+    obs:obs+' · capturada por Estefania el '+todayStr(),est:est,entrega:fecha};
+  fetch('/api/pedidos',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(np)})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){var p=Object.assign({},np,d||{});p.pagado_ok=true;
+      var extra={};if(est==='Entregado'){extra.entrega_real=fecha;p.entrega_real=fecha;}if(fac){extra.factura_num=fac;p.factura_num=fac;}
+      if(p.id&&Object.keys(extra).length)fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(extra)});
+      pedidos.unshift(p);logActivity('Agregó nota antigua','Nota '+folio+' · '+suc+' · '+cli+' · '+fmt(tot)+' · abonado '+fmt(ab));
+      document.getElementById('na-mod').remove();try{pzPinta();}catch(e){}try{rCxC();}catch(e){}
+      alert('✓ Nota '+folio+' agregada: '+cli+' · total '+fmt(tot)+' · debe '+fmt(Math.max(0,tot-ab)));})
+    .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');});
 }
 
 // ═══ MOLDURAS TOMADAS DE STOCK ════════════════════════════════════════════════
