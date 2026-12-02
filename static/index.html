@@ -1349,7 +1349,10 @@ tr:hover .ent-edit{opacity:1}
   <div class="modal-body">
     <div class="field"><label>Nombre</label><input id="mm-n" placeholder="Nombre de la moldura"></div>
     <div class="g2">
-      <div class="field"><label>Precio lista ($/ml)</label><input type="number" id="mm-p" step="0.0001"></div>
+      <div class="field"><label>Moneda del proveedor</label><select id="mm-mon" onchange="monCalcModal()"><option>MXN</option><option>USD</option><option>EUR</option></select></div>
+      <div class="field"><label>Precio del proveedor (en su moneda, por ml)</label><input type="number" id="mm-pp" step="0.0001" oninput="monCalcModal()" placeholder="ej. 25.08"></div>
+      <div id="mm-calc" style="font-size:12.5px;color:#444441;margin:-4px 0 10px"></div>
+      <div class="field"><label>Precio lista ($/ml, en pesos)</label><input type="number" id="mm-p" step="0.0001"></div>
       <div class="field"><label>Proveedor</label><select id="mm-pv"><option value="PROPIO">Propio</option><option value="SM">SM (Servimarco)</option><option value="MM">MM (Mexicana)</option><option value="MX">MX</option><option value="MARCOS LEON">Marcos León</option></select></div>
     </div>
     <div class="field"><label>Estatus</label><select id="mm-e"><option value="activa">Activa</option><option value="agotada">Agotada</option><option value="descontinuada">Descontinuada</option></select></div>
@@ -1559,7 +1562,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · cotizar sin IVA y descuentos</div>
+    <div class="sb-ver">versión 2-dic · molduras en dólares</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -2728,9 +2731,58 @@ function loadERCats(){
 
 // Molduras sample with correct prices
 let MOLS=(typeof _MD!=="undefined")?_MD.map(function(m){return {id:m[0],nombre:m[1],precio_lista:m[2],desp_cm:m[3],proveedor:m[4],estatus:m[5]};}):[];
+
+// ═══ MOLDURAS POR MONEDA ══════════════════════════════════════════════════════
+// Cada moldura puede guardar la moneda y el precio de la lista del proveedor.
+// El precio lista en pesos se calcula: precio proveedor × tipo de cambio × factor
+// (como en el Excel). Al cambiar el dólar o el euro, se actualizan todas solas.
+var MON={cfg:{usd:22,eur:25,factor:2.45},m:{}};
+function monK(n){return String(n||'').trim().toUpperCase();}
+function monTC(mon){return mon==='USD'?+MON.cfg.usd:mon==='EUR'?+MON.cfg.eur:1;}
+function monPrecio(e){return Math.round((+e.pp||0)*monTC(e.mon)*(+MON.cfg.factor||1)*10000)/10000;}
+function monAplicar(){(MOLS||[]).forEach(function(m){var e=MON.m[monK(m.nombre)];if(e&&+e.pp>0){m.precio_lista=monPrecio(e);m._mon=e.mon;m._pp=+e.pp;}else{delete m._mon;delete m._pp;}});}
+function monGuardar(){return fetch('/api/config/mol_mon',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({valor:MON})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);});}
+var MON_XXXII=[['XXXII-03',33.75],['XXXII-04',33.75],['XXXII-05',24.16],['XXXII-06',24.16],['XXXII-07',18.34],['XXXII-10',43.18],['XXXII-16',33.75],['XXXII-18',18.34],['XXXII-23',33.75],['XXXII-27',37.67],['XXXII-29',37.67],['XXXII-30',54.18],['XXXII-37',23.18],['XXXII-44',25.08],['XXXII-50',13.26],['XXXII-52',21.18]];
+function monCargar(){
+  return cfgGet('mol_mon',null).then(function(v){
+    if(v&&typeof v==='object'){MON.cfg=Object.assign({usd:22,eur:25,factor:2.45},v.cfg||{});MON.m=v.m||{};MON.sem=v.sem||{};}else MON.sem={};
+    // Una sola vez: las XXXII de Servimarco estaban en dólares como si fueran pesos
+    var u=_u()||{};
+    if(!MON.sem.xxxii&&(u.role==='owner'||u.role==='admin')){MON_XXXII.forEach(function(x){if(!MON.m[x[0]])MON.m[x[0]]={mon:'USD',pp:x[1]};});MON.sem.xxxii=todayStr();monGuardar().catch(function(){});}
+    monAplicar();try{if(document.querySelector('#page-cat.active'))rCat();}catch(e){}
+  });
+}
+function monCelda(m){
+  if(!m._mon)return '$'+(+m.precio_lista||0).toFixed(4);
+  var col=m._mon==='USD'?'#185FA5':m._mon==='EUR'?'#534AB7':'#27500A';
+  return '$'+(+m.precio_lista).toFixed(2)+'<div style="font-size:11px;color:'+col+';font-family:var(--ui)">'+m._pp+' '+m._mon+(m._mon!=='MXN'?' × '+monTC(m._mon):'')+' × '+MON.cfg.factor+'</div>';
+}
+function monBarra(){
+  var u=_u()||{};if(u.role!=='owner'&&u.role!=='admin')return '';
+  return '<div id="cat-mon" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:10px 14px;margin-bottom:.875rem;font-size:13px">'+
+    '<b>Tipo de cambio</b><label style="display:flex;align-items:center;gap:5px">USD <input id="mon-usd" type="number" step="0.01" value="'+MON.cfg.usd+'" style="width:80px;text-align:right"></label>'+
+    '<label style="display:flex;align-items:center;gap:5px">EUR <input id="mon-eur" type="number" step="0.01" value="'+MON.cfg.eur+'" style="width:80px;text-align:right"></label>'+
+    '<span style="width:1px;height:22px;background:#E5E7EB"></span><b>Factor de venta</b><label style="display:flex;align-items:center;gap:5px">× <input id="mon-fac" type="number" step="0.01" value="'+MON.cfg.factor+'" style="width:70px;text-align:right"></label>'+
+    '<button class="btn btn-p btn-sm" onclick="monGuardarBarra()">Guardar</button>'+
+    '<span style="margin-left:auto;color:#444441;font-size:12.5px">'+Object.keys(MON.m).length+' molduras con precio de proveedor · se recalculan solas</span></div>';
+}
+function monGuardarBarra(){
+  var usd=parseFloat(document.getElementById('mon-usd').value),eur=parseFloat(document.getElementById('mon-eur').value),fac=parseFloat(document.getElementById('mon-fac').value);
+  if(!(usd>0&&eur>0&&fac>0)){alert('Revisa el tipo de cambio y el factor.');return;}
+  var ant=JSON.stringify(MON.cfg);MON.cfg={usd:usd,eur:eur,factor:fac};
+  monGuardar().then(function(){monAplicar();logActivity('Tipo de cambio de molduras','USD '+usd+' · EUR '+eur+' · factor '+fac);rCat();try{rCart();}catch(e){}})
+    .catch(function(e){MON.cfg=JSON.parse(ant);alert('⚠️ No se guardó ('+e.message+')');});
+}
+function monCalcModal(){
+  var el=document.getElementById('mm-calc');if(!el)return;var mon=document.getElementById('mm-mon').value,pp=parseFloat(document.getElementById('mm-pp').value);
+  if(!(pp>0)){el.textContent='Si llenas el precio del proveedor, el precio lista se calcula solo.';return;}
+  var v=monPrecio({mon:mon,pp:pp});el.innerHTML='Precio lista: <b>$'+v.toFixed(2)+'/ml</b> = '+pp+' '+mon+(mon!=='MXN'?' × '+monTC(mon):'')+' × '+MON.cfg.factor;
+  document.getElementById('mm-p').value=v;
+}
+
 function loadMolduras(){
   return fetch('/api/molduras',{credentials:'include'}).then(r=>r.json()).then(list=>{
-    if(Array.isArray(list)&&list.length){MOLS=list;if(document.getElementById('cat-body'))rCat();return;}
+    if(Array.isArray(list)&&list.length){MOLS=list;monCargar();if(document.getElementById('cat-body'))rCat();return;}
     // Tabla vacía: sembrar el catálogo embebido (solo admin/owner pueden)
     const u=USERS.find(x=>x.key===CU);
     if(u&&(u.role==='admin'||u.role==='owner')){
@@ -2758,6 +2810,7 @@ function openNewMol(){
   newMolMode=true;editMolIdx=null;
   document.getElementById('mm-n').value='';
   document.getElementById('mm-p').value='';
+  if(document.getElementById('mm-pp')){document.getElementById('mm-mon').value='MXN';document.getElementById('mm-pp').value='';monCalcModal();}
   document.getElementById('mm-pv').value='PROPIO';
   if(document.getElementById('mm-d'))document.getElementById('mm-d').value='0';
   document.getElementById('mm-e').value='activa';
@@ -4934,6 +4987,7 @@ function rCat(){
     return true;
   });
   document.getElementById('cat-cnt').textContent=`${list.length} molduras`;
+  (function(){var pg=document.getElementById('page-cat'),tw=pg&&pg.querySelector('.tw');if(!tw)return;var b=document.getElementById('cat-mon');var h=monBarra();if(b)b.outerHTML=h||'';else if(h)tw.insertAdjacentHTML('beforebegin',h);})();
   const tot=Math.ceil(list.length/CPP);
   const pg=list.slice(catPage*CPP,(catPage+1)*CPP);
   const body=document.getElementById('cat-body');
@@ -4943,7 +4997,7 @@ function rCat(){
     const badge=m.estatus==='activa'?'<span class="badge bg">Activa</span>':m.estatus==='agotada'?'<span class="badge by">Agotada</span>':'<span class="badge bgr">Descontinuada</span>';
     const _adm=(USERS.find(x=>x.key===CU)?.role==='admin'||USERS.find(x=>x.key===CU)?.role==='owner');
     const chk=(_adm&&m.id)?`<input type="checkbox" class="cat-sel" ${MOL_SEL.has(m.id)?'checked':''} onchange="molSelTog(${m.id},this.checked)" style="width:15px;height:15px;cursor:pointer">`:'';
-    return `<tr${MOL_SEL.has(m.id)?' style="background:#EFF6FF"':''}><td>${chk}</td><td style="font-weight:500">${m.nombre}</td><td style="color:var(--text2)">${PROVS[m.proveedor]||m.proveedor}</td><td class="mono">$${m.precio_lista.toFixed(4)}</td><td class="mono">${m.desp_cm}</td><td>${badge}</td><td style="white-space:nowrap"><button class="btn btn-s btn-xs" onclick="eMol(${idx})">✏️</button>${(USERS.find(x=>x.key===CU)?.role==='admin'||USERS.find(x=>x.key===CU)?.role==='owner')?` <button class="btn btn-xs" onclick="delMol(${idx})" style="border:1px solid #fca5a5;color:#991B1B;background:#fff">🗑</button>`:''}</td></tr>`;
+    return `<tr${MOL_SEL.has(m.id)?' style="background:#EFF6FF"':''}><td>${chk}</td><td style="font-weight:500">${m.nombre}</td><td style="color:var(--text2)">${PROVS[m.proveedor]||m.proveedor}</td><td class="mono">${monCelda(m)}</td><td class="mono">${m.desp_cm}</td><td>${badge}</td><td style="white-space:nowrap"><button class="btn btn-s btn-xs" onclick="eMol(${idx})">✏️</button>${(USERS.find(x=>x.key===CU)?.role==='admin'||USERS.find(x=>x.key===CU)?.role==='owner')?` <button class="btn btn-xs" onclick="delMol(${idx})" style="border:1px solid #fca5a5;color:#991B1B;background:#fff">🗑</button>`:''}</td></tr>`;
   }).join('');
   window._catPg=pg;
   try{molSelBarra();}catch(e){}
@@ -4960,6 +5014,7 @@ function eMol(idx){
   newMolMode=false;
   document.getElementById('mm-n').value=m.nombre;
   document.getElementById('mm-p').value=m.precio_lista;
+  var _me=MON.m[monK(m.nombre)];document.getElementById('mm-mon').value=_me?_me.mon:'MXN';document.getElementById('mm-pp').value=_me?_me.pp:'';monCalcModal();
   document.getElementById('mm-pv').value=m.proveedor||'PROPIO';
   if(document.getElementById('mm-d'))document.getElementById('mm-d').value=m.desp_cm||0;
   document.getElementById('mm-e').value=m.estatus;
@@ -5028,7 +5083,12 @@ function saveMol(){
   const desp=parseFloat(document.getElementById('mm-d')?document.getElementById('mm-d').value:0)||0;
   const estatus=document.getElementById('mm-e').value;
   if(!nombre){alert('Ingresa el nombre de la moldura');return;}
-  const body=JSON.stringify({nombre,precio_lista:precio,desp_cm:desp,proveedor:prov,estatus});
+  // Moneda y precio del proveedor: se guardan aparte y el precio lista se calcula
+  const _mon=document.getElementById('mm-mon').value,_pp=parseFloat(document.getElementById('mm-pp').value)||0,_kOld=newMolMode?'':monK(MOLS[editMolIdx].nombre),_k=monK(nombre);
+  let _precio=precio;if(_kOld&&_kOld!==_k)delete MON.m[_kOld];
+  if(_pp>0){MON.m[_k]={mon:_mon,pp:_pp};_precio=monPrecio(MON.m[_k]);}else delete MON.m[_k];
+  monGuardar().catch(function(){alert('⚠️ No se guardó la moneda de la moldura.');});
+  const body=JSON.stringify({nombre,precio_lista:_precio,desp_cm:desp,proveedor:prov,estatus});
   const req=newMolMode
     ?fetch('/api/molduras',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body})
     :fetch('/api/molduras/'+MOLS[editMolIdx].id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body});
@@ -5036,6 +5096,7 @@ function saveMol(){
     if(d.error){alert(d.error);return;}
     if(newMolMode)MOLS.unshift(d);
     else MOLS[editMolIdx]=d;
+    monAplicar();
     logActivity(newMolMode?'Creó moldura':'Editó moldura',nombre+' ('+prov+')');
     CM('mod-mol');rCat();rOrd();
   }).catch(()=>alert('Error de conexión — el cambio NO se guardó'));
