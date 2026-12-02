@@ -517,6 +517,93 @@ def cxp_dict(c):
             'estatus':c.estatus or 'pendiente','fecha_pago':c.fecha_pago or '','cuenta_pago':c.cuenta_pago or '',
             'ref_pago':c.ref_pago or '','mov_id':c.mov_id,'oc':c.oc or ''}
 
+# ── LECTOR DE ESTADO DE CUENTA DE TARJETA DE CRÉDITO INBURSA (PDF) ──────────
+# Saca el corte, la fecha límite y cada cargo con su tarjeta (titular/adicional),
+# separando las mensualidades de meses sin intereses. No guarda el archivo.
+def _tdc_fecha(t):
+    import re as _re
+    m = _re.match(r'(\d{2})-([A-Z]{3})-(\d{4})', t or '')
+    if not m or m.group(2) not in MESES_EDO: return ''
+    return '%s-%02d-%s' % (m.group(3), MESES_EDO[m.group(2)], m.group(1))
+
+def _tdc_num(t):
+    try: return round(float(str(t).replace('$', '').replace(',', '').strip()), 2)
+    except Exception: return 0.0
+
+@app.route('/api/tdc', methods=['POST'])
+@requiere_admin
+def leer_tdc():
+    try:
+        from pypdf import PdfReader
+    except Exception:
+        return jsonify({'error': 'Falta la librería pypdf en el servidor.'}), 500
+    f = request.files.get('file')
+    if not f:
+        return jsonify({'error': 'No llegó ningún archivo'}), 400
+    import re as _re, io
+    try:
+        reader = PdfReader(io.BytesIO(f.read()))
+        texto = '\n'.join((p.extract_text() or '') for p in reader.pages)
+    except Exception as e:
+        return jsonify({'error': 'No pude leer el PDF: ' + str(e)}), 400
+    if 'Tarjeta de Cr' not in texto and 'CARGOS, ABONOS Y COMPRAS' not in texto:
+        return jsonify({'error': 'Este PDF no parece un estado de cuenta de tarjeta de crédito Inbursa.'}), 400
+    def busca(rx):
+        m = _re.search(rx, texto)
+        return m.group(1) if m else ''
+    F = r'(\d{2}-[A-Z]{3}-\d{4})'
+    out = {'banco': 'INBURSA',
+           'corte': _tdc_fecha(busca(r'Fecha de corte:\s*' + F)),
+           'desde': _tdc_fecha(busca(r'Periodo:\s*' + F)),
+           'limite': _tdc_fecha(busca(r'Fecha l[ií]mite de pago\d?:\s*\w+,\s*' + F)),
+           'pago_no_int': _tdc_num(busca(r'Pago para no generar intereses\d?:\s*\$([\d,]+\.\d{2})')),
+           'total_cargos': _tdc_num(busca(r'Total cargos\s*\+\s*\$([\d,]+\.\d{2})')),
+           'total_abonos': _tdc_num(busca(r'Total abonos\s*-\s*\$([\d,]+\.\d{2})')),
+           'saldo_msi': _tdc_num(busca(r'Saldo cargos a meses:\s*\$([\d,]+\.\d{2})')),
+           'tarjeta': busca(r'N[uú]mero de tarjeta:\s*\d*(\d{4})'),
+           'movs': [], 'msi': []}
+    ini = _re.compile(r'^' + F + r'\s+' + F + r'\s*(.*)$')
+    fin_m = _re.compile(r'^(.*?)\s*([+-])\s*\$\s*([\d,]+\.\d{2})\s*$')
+    msi_re = _re.compile(r'^' + F + r'\s+(.+?)\s+\$([\d,]+\.\d{2})\s+\$([\d,]+\.\d{2})\s+\$([\d,]+\.\d{2})\s+(\d+)\s+DE\s+(\d+)')
+    tarjeta, cur, seccion = out['tarjeta'], None, ''
+    for lin in texto.split('\n'):
+        lin = lin.strip()
+        if not lin: continue
+        if 'DIFERIDOS A MESES SIN INTERESES' in lin: seccion = 'msi'; continue
+        if 'CARGOS, ABONOS Y COMPRAS REGULARES' in lin: seccion = 'reg'; continue
+        if lin.startswith('Total cargos'): seccion = ''; continue
+        mt = _re.match(r'^Tarjeta (TITULAR|ADICIONAL)\s+\d*(\d{4})', lin)
+        if mt:
+            tarjeta = mt.group(2); continue
+        if seccion == 'msi':
+            mm = msi_re.match(lin)
+            if mm:
+                out['msi'].append({'f': _tdc_fecha(mm.group(1)), 'desc': mm.group(2).strip(), 'original': _tdc_num(mm.group(3)),
+                                   'pendiente': _tdc_num(mm.group(4)), 'cuota': _tdc_num(mm.group(5)),
+                                   'n': int(mm.group(6)), 'de': int(mm.group(7)), 'tarjeta': tarjeta})
+            continue
+        if seccion != 'reg': continue
+        mi = ini.match(lin)
+        if mi:
+            cur = {'f_op': _tdc_fecha(mi.group(1)), 'f_cargo': _tdc_fecha(mi.group(2)), 'txt': mi.group(3).strip(), 'tarjeta': tarjeta}
+            lin = ''
+        if cur is None: continue
+        if lin: cur['txt'] = (cur['txt'] + ' ' + lin).strip()
+        mf = fin_m.match(cur['txt'])
+        if mf:
+            desc = mf.group(1).strip()
+            partes = [p.strip() for p in desc.split(' - ')]
+            cuotas = _re.search(r'Cuotas\s*\((\d+)/(\d+)\)', desc)
+            out['movs'].append({'f_op': cur['f_op'], 'f_cargo': cur['f_cargo'], 'desc': desc,
+                                'comercio': partes[0], 'rfc': partes[1].replace(' ', '') if len(partes) > 2 else '',
+                                'signo': -1 if mf.group(2) == '-' else 1, 'monto': _tdc_num(mf.group(3)),
+                                'tarjeta': cur['tarjeta'],
+                                'msi': {'n': int(cuotas.group(1)), 'de': int(cuotas.group(2))} if cuotas else None})
+            cur = None
+    if not out['movs']:
+        return jsonify({'error': 'No encontré cargos en el PDF. ¿Es el estado de cuenta completo de la tarjeta?'}), 400
+    return jsonify(out)
+
 # ── LECTOR DE ESTADO DE CUENTA INBURSA (PDF) ─────────────────────────────────
 MESES_EDO = {'ENE':1,'FEB':2,'MAR':3,'ABR':4,'MAY':5,'JUN':6,'JUL':7,'AGO':8,'SEP':9,'OCT':10,'NOV':11,'DIC':12}
 
@@ -791,7 +878,7 @@ def get_config(clave):
 
 # Configuraciones que también guardan las sucursales (candados y tablero).
 # Todo lo demás solo lo guarda admin / dueña.
-CONFIG_SUCURSAL = {'cierres_suc', 'notas_fis', 'tablero_hist', 'ord_stock', 'rev_preg', 'galeria_notas', 'cxc_seg'}
+CONFIG_SUCURSAL = {'cierres_suc', 'notas_fis', 'tablero_hist', 'ord_stock', 'rev_preg', 'galeria_notas', 'cxc_seg', 'serv_visto'}
 
 def _suc_de_sesion():
     s = str(session.get('suc') or '').lower()
