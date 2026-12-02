@@ -682,6 +682,54 @@ tr:hover .ent-edit{opacity:1}
 .ts-vac{padding:16px 12px;text-align:center;font-size:13px;color:#444441}
 @media(max-width:900px){.ts-cols{grid-template-columns:1fr}.ts-tres{grid-template-columns:1fr}.ts-peces{width:100%;justify-content:center}}
 
+
+/* ── Tarjeta de crédito ── */
+#page-tdc .tdc-hd{background:#6E4157;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:12px}
+#page-tdc .tdc-t{font-size:18px;font-weight:700}
+#page-tdc .tdc-s{font-size:13px;color:#F3E6EC;margin-top:2px}
+#page-tdc .tdc-up{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#page-tdc .tdc-nota{font-size:12.5px;color:#444441}
+#page-tdc .tdc-box{background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;margin-bottom:16px}
+#page-tdc .tdc-bh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid #E5E7EB}
+#page-tdc .tdc-bh b{font-size:15px;color:#6E4157}
+#page-tdc .tdc-bh span{font-size:13px;color:#444441}
+#page-tdc .tdc-bt{margin-left:auto}
+#page-tdc .tdc-bt b{color:#1F1F1F;font-size:14px}
+#page-tdc .tdc-chips{display:flex;gap:8px;flex-wrap:wrap;padding:9px 14px;background:#FAFAFB;border-bottom:1px solid #E5E7EB;font-size:12.5px;font-weight:600}
+#page-tdc .tdc-chips span{border-radius:20px;padding:3px 10px}
+#page-tdc .c-ok{background:#EAF3DE;color:#27500A}
+#page-tdc .c-falta{background:#FCEBEB;color:#A32D2D}
+#page-tdc .c-gris{background:#F1F2F4;color:#444441}
+#page-tdc .tdc-g{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#F3E9EE;color:#6E4157;font-size:13px;font-weight:700;border-bottom:1px solid #E5E7EB}
+#page-tdc .tdc-g span{font-weight:500;color:#444441;font-size:12.5px}
+#page-tdc .tdc-per{font-size:12.5px;padding:2px 6px;border-radius:6px;border:1px solid #D3D1C7;max-width:130px}
+#page-tdc .tdc-r{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(200px,280px) 110px;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #F1F2F4;font-size:13.5px;color:#1F1F1F}
+#page-tdc .tdc-r.hecho{background:#FAFAFB}
+#page-tdc .tdc-r.hecho .tdc-m{color:#5F5E5A}
+#page-tdc .tdc-f{font-size:12.5px;color:#444441}
+#page-tdc .tdc-d b{font-weight:600}
+#page-tdc .tdc-d small{display:block;font-size:12px;color:#444441;margin-top:1px}
+#page-tdc .tdc-m{text-align:right;font-weight:700;font-family:var(--mono,monospace)}
+#page-tdc .tdc-sel{width:100%;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid #D3D1C7;background:#fff;color:#1F1F1F}
+#page-tdc .tdc-sel.sug{border-color:#6E4157;background:#F3E9EE;color:#6E4157;font-weight:600}
+#page-tdc .tdc-sel.falta{border-color:#E24B4A;color:#A32D2D}
+#page-tdc .tdc-ok{color:#3B6D11;font-weight:600;font-size:12.5px}
+#page-tdc .tdc-ya{color:#444441;font-size:12.5px}
+#page-tdc .tdc-c a{font-size:12px;color:#6E4157}
+#page-tdc .tdc-pie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;font-size:13.5px;color:#2C2C2A}
+#page-tdc .tdc-pie button{margin-left:auto}
+#page-tdc .tdc-h{font-size:14px;font-weight:700;margin:4px 0 8px;color:#1F1F1F}
+#page-tdc .tdc-corte{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+#page-tdc .tdc-cr{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+#page-tdc .tdc-cr b{font-size:14.5px;color:#6E4157}
+#page-tdc .tdc-cr span{font-size:13px;color:#2C2C2A}
+#page-tdc .tdc-cr em{color:#A32D2D;font-style:normal;font-weight:600}
+#page-tdc .tdc-cr2{margin-top:6px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#page-tdc .tdc-warn{color:#A32D2D;font-weight:600}
+#page-tdc .tdc-pend{color:#185FA5;font-weight:600}
+#page-tdc .tdc-msi{margin-top:6px;font-size:12.5px;color:#444441}
+#page-tdc .tdc-vacio{font-size:13px;color:#444441;padding:14px;border:1px dashed #D3D1C7;border-radius:12px;background:#fff}
+
 /* ── Mi tablero ── */
 .tb-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.tb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1358,7 +1406,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 1-dic · ya tiene factura</div>
+    <div class="sb-ver">versión 1-dic · tarjeta de crédito</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -1388,6 +1436,7 @@ tr:hover .ent-edit{opacity:1}
 
   <div class="sb-section">Auditoría</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('conban')" id="nav-conban">🧮 Conciliación bancaria</div>
+  <div class="sb-item owner-only" style="display:none" onclick="go('tdc')" id="nav-tdc">💳 Tarjeta de crédito</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('cuadre')" id="nav-cuadre">⚖️ Cuadre de banco</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('audit2')" id="nav-audit2">🔎 Revisión automática <span id="aud2-badge" style="background:#D81B60;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span></div>
   <div class="sb-item" onclick="go('rev')" id="nav-rev">🔍 Revisión de notas</div>
@@ -1749,6 +1798,8 @@ tr:hover .ent-edit{opacity:1}
 </div>
 
 <!-- CUADRE DE BANCO -->
+<div class="page" id="page-tdc"><div id="tdc-root"></div></div>
+
 <div class="page" id="page-cuadre">
   <div class="ph"><div>
     <div class="ph-title">Cuadre de banco</div>
@@ -2980,6 +3031,7 @@ function go(id){
     lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
   })[id]?.();
   if(id==='cot'){try{qtPinta();}catch(e){console.error(e);}}
+  if(id==='tdc'){try{rTdc();}catch(e){console.error(e);}}
   try{rRiel();}catch(e){}
   try{var _mc=document.getElementById('mod-cie-suc'),_mn=document.getElementById('mod-nf');
     var _ab=function(m){return m&&m.style.display&&m.style.display!=='none';};
@@ -7831,7 +7883,7 @@ function printOrd(pv,itemsPre,wPre,oc,fechaOrden,comentarios){
 function rMvCat(){try{setTimeout(mvSucVis,0);}catch(e){}
   const tipo=document.getElementById('mv-t').value;
   const retiros=esOwnerCU()?(ER_CATS.retiros||[]):[];
-  const all=tipo==='Entrada'?[...ER_CATS.ingresos,PUENTE_IN]:tipo==='Salida'?[...ER_CATS.costos,...ER_CATS.gastos_venta,...ER_CATS.gastos_admin,...retiros,PUENTE_OUT]:tipo==='Retiro'?[...retiros]:tipo==='Traspaso'?['Traspaso entre cuentas']:[...ER_CATS.ingresos,PUENTE_IN,...ER_CATS.costos,...ER_CATS.gastos_venta,...ER_CATS.gastos_admin,...retiros,PUENTE_OUT];
+  const all=tipo==='Entrada'?[...ER_CATS.ingresos,PUENTE_IN]:tipo==='Salida'?[...ER_CATS.costos,...ER_CATS.gastos_venta,...ER_CATS.gastos_admin,...retiros,PUENTE_OUT,TDC_PAGO]:tipo==='Retiro'?[...retiros]:tipo==='Traspaso'?['Traspaso entre cuentas']:[...ER_CATS.ingresos,PUENTE_IN,...ER_CATS.costos,...ER_CATS.gastos_venta,...ER_CATS.gastos_admin,...retiros,PUENTE_OUT];
   document.getElementById('mv-c').innerHTML=all.map(c=>`<option>${c}</option>`).join('');
   const wrap=document.getElementById('mv-cta2-wrap');
   if(wrap) wrap.style.display=(tipo==='Traspaso'||tipo==='Retiro')?'block':'none';
@@ -11969,6 +12021,155 @@ function tsZRec(id,on){
   .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');rTab();});
 }
 
+
+// ═══ TARJETA DE CRÉDITO: ESTADO DE CUENTA ════════════════════════════════════
+// Se sube el PDF de la tarjeta (Inbursa), se elige la categoría de cada cargo y se
+// registran como gastos con método TDC en la fecha de la compra (las mensualidades
+// de meses sin intereses, en la fecha del cargo). El pago de la tarjeta que sale
+// de INBURSA se registra con el concepto "Pago de tarjeta de crédito", que NO es
+// gasto: así nada cuenta doble. La cuenta "TDC Inbursa" no aparece en Bancos.
+var TDC_PAGO='Pago de tarjeta de crédito',TDC_CTA='TDC Inbursa',TDC_RET='Retiro socios';
+function esPagoTDC(c){return String(c||'').toLowerCase()===TDC_PAGO.toLowerCase();}
+var TDC={d:null,sel:{},cfg:null,cargando:false,ver:null};
+var TDC_SEMILLA={'MERPAGO*CAJA1':{c:'MOLDURAS',a:'Marcos y Marcos'}};   // lo que nos dijo Estefania
+function tdcCargarCfg(){
+  return Promise.all([cfgGet('tdc_reglas',{}),cfgGet('tdc_tarjetas',{}),cfgGet('tdc_cortes',{})]).then(function(r){
+    TDC.cfg={reglas:(r[0]&&typeof r[0]==='object')?r[0]:{},tarjetas:(r[1]&&typeof r[1]==='object')?r[1]:{},cortes:(r[2]&&typeof r[2]==='object')?r[2]:{}};
+  });
+}
+function tdcGuardar(clave,valor){
+  return fetch('/api/config/'+clave,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({valor:valor})})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);});
+}
+function tdcRegla(com){var R=TDC.cfg.reglas[com]||TDC_SEMILLA[com];return R||null;}
+function tdcAlias(com){var R=tdcRegla(com);return R&&R.a?R.a:'';}
+function tdcFC(f){if(!f)return '';var d=new Date(f+'T12:00:00');return d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+(f.slice(0,4)!==todayStr().slice(0,4)?' '+f.slice(2,4):'');}
+function tdcCats(){return [].concat(ER_CATS.costos||[],ER_CATS.gastos_venta||[],ER_CATS.gastos_admin||[]).filter(function(c,i,a){return a.indexOf(c)===i&&c.toUpperCase()!=='TDC';});}
+function tdcFechaMov(m){return m.msi?m.f_cargo:m.f_op;}
+function tdcKey(m,i){return i+'|'+m.f_op+'|'+m.monto.toFixed(2)+'|'+m.comercio;}
+// ¿Ya existe en Movimientos? (mismo monto, fechas cercanas): no se vuelve a registrar
+function tdcYa(m){
+  var f=new Date(tdcFechaMov(m)+'T12:00:00');
+  return (movs||[]).find(function(x){
+    if(String(x.tipo||'').toLowerCase().indexOf('salida')<0&&String(x.tipo||'').toLowerCase().indexOf('retiro')<0)return false;
+    if(Math.abs((+x.monto||0)-m.monto)>0.01)return false;
+    var d=Math.abs((new Date(String(x.fecha).slice(0,10)+'T12:00:00')-f)/864e5);return d<=4;
+  })||null;
+}
+function tdcFilas(){
+  var d=TDC.d;if(!d)return [];
+  var hecho=(TDC.cfg.cortes[d.corte]||{}).keys||{};
+  return d.movs.map(function(m,i){
+    if(m.signo<0)return null;
+    var k=tdcKey(m,i),r={m:m,k:k,i:i};
+    if(hecho[k]){r.est='hecho';r.mid=hecho[k];return r;}
+    var ya=tdcYa(m);if(ya&&TDC.sel[k]!=='__forzar'){r.est='ya';r.ya=ya;return r;}
+    var s=TDC.sel[k],R=tdcRegla(m.comercio);
+    if(s===undefined||s==='__forzar'){s=R?R.c:'';if(s)TDC.sel[k]=s;}
+    r.sug=!!(R&&s===R.c);
+    r.est=s==='__skip'?'skip':s?'ok':'falta';r.c=s;
+    return r;
+  }).filter(Boolean);
+}
+function tdcSubir(){
+  var f=document.getElementById('tdc-file').files[0];if(!f){alert('Elige el PDF del estado de cuenta.');return;}
+  var fd=new FormData();fd.append('file',f);TDC.cargando=true;rTdc();
+  fetch('/api/tdc',{method:'POST',credentials:'include',body:fd})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});})
+    .then(function(d){TDC.d=d;TDC.sel={};TDC.cargando=false;rTdc();})
+    .catch(function(e){TDC.cargando=false;rTdc();alert('No se pudo leer: '+e.message);});
+}
+function tdcSet(k,v){TDC.sel[k]=v;tdcPintaLista();}
+function tdcPersona(t,v){TDC.cfg.tarjetas[t]=v;tdcGuardar('tdc_tarjetas',TDC.cfg.tarjetas).catch(function(){});tdcPintaLista();}
+function rTdc(){
+  var box=document.getElementById('tdc-root');if(!box)return;
+  if(!TDC.cfg){box.innerHTML='<div class="card" style="padding:20px;color:#444441">Cargando…</div>';tdcCargarCfg().then(rTdc);return;}
+  box.innerHTML='<div class="tdc-hd"><div><div class="tdc-t">Tarjeta de crédito</div><div class="tdc-s">Sube el estado de cuenta, elige la categoría de cada cargo y se registran como gastos con TDC</div></div></div>'+
+    '<div class="tdc-up"><input type="file" id="tdc-file" accept="application/pdf"><button class="btn btn-p" onclick="tdcSubir()"'+(TDC.cargando?' disabled':'')+'>'+(TDC.cargando?'Leyendo…':'Leer estado de cuenta')+'</button>'+
+    '<span class="tdc-nota">Inbursa · el archivo no se guarda</span></div>'+
+    '<div id="tdc-lista"></div><div id="tdc-cortes"></div>';
+  tdcPintaLista();tdcPintaCortes();
+}
+function tdcPintaLista(){
+  var el=document.getElementById('tdc-lista');if(!el)return;var d=TDC.d;
+  if(!d){el.innerHTML='';return;}
+  var F=tdcFilas(),cats=tdcCats(),tarj={};F.forEach(function(r){(tarj[r.m.tarjeta]=tarj[r.m.tarjeta]||[]).push(r);});
+  var cnt={ok:0,falta:0,ya:0,hecho:0,skip:0},tot=0;F.forEach(function(r){cnt[r.est]++;if(r.est==='ok')tot+=r.m.monto;});
+  var opt=function(r){var v=r.c||'';return '<select class="tdc-sel'+(r.est==='falta'?' falta':r.sug?' sug':'')+'" onchange="tdcSet(\''+r.k.replace(/'/g,"\\'")+'\',this.value)">'+
+    '<option value="">Elige categoría…</option>'+cats.map(function(c){return '<option'+(c===v?' selected':'')+'>'+ptEsc(c)+'</option>';}).join('')+
+    '<option value="__ret"'+(v==='__ret'?' selected':'')+'>No es del negocio · retiro de Raúl</option><option value="__skip"'+(v==='__skip'?' selected':'')+'>No registrar</option></select>';};
+  var fila=function(r){var m=r.m,al=tdcAlias(m.comercio);
+    var sub=m.msi?'mensualidad '+m.msi.n+' de '+m.msi.de+(function(){var x=(d.msi||[]).find(function(z){return z.cuota===m.monto;});return x?' · quedan '+fmt(x.pendiente):'';})():(al?al:'')+(r.sug&&!m.msi?(al?' · ':'')+'como la vez pasada':'');
+    var der,cls='';
+    if(r.est==='hecho'){der='<span class="tdc-ok">✓ registrado</span>';cls=' hecho';}
+    else if(r.est==='ya'){der='<span class="tdc-ya">ya está en Movimientos · '+tdcFC(String(r.ya.fecha).slice(0,10))+'</span> <a href="#" onclick="tdcSet(\''+r.k.replace(/'/g,"\\'")+'\',\'__forzar\');return false">registrar igual</a>';cls=' hecho';}
+    else der=opt(r);
+    return '<div class="tdc-r'+cls+'"><span class="tdc-f">'+tdcFC(tdcFechaMov(m))+'</span><div class="tdc-d"><b>'+ptEsc(m.comercio)+'</b>'+(sub?'<small>'+ptEsc(sub)+'</small>':'')+'</div><div class="tdc-c">'+der+'</div><span class="tdc-m">'+fmt(m.monto)+'</span></div>';};
+  var personas=['Estefania','Raúl','Carmen'];
+  var h='<div class="tdc-box"><div class="tdc-bh"><b>Inbursa · corte '+tdcFC(d.corte)+'</b><span>'+tdcFC(d.desde)+' – '+tdcFC(d.corte)+' · límite de pago '+tdcFC(d.limite)+'</span>'+
+    '<span class="tdc-bt">Cargos <b>'+fmt(d.total_cargos)+'</b></span></div>'+
+    '<div class="tdc-chips"><span class="c-ok">'+(cnt.ok)+' listos</span>'+(cnt.falta?'<span class="c-falta">'+cnt.falta+' por clasificar</span>':'')+(cnt.ya?'<span class="c-gris">'+cnt.ya+' ya estaban en Movimientos</span>':'')+(cnt.hecho?'<span class="c-gris">'+cnt.hecho+' ya registrados</span>':'')+'</div>';
+  Object.keys(tarj).forEach(function(t){var per=TDC.cfg.tarjetas[t]||'';
+    h+='<div class="tdc-g">Tarjeta ·'+t+(t===d.tarjeta?' (titular)':' (adicional)')+'<span>la trae</span><select class="tdc-per" onchange="tdcPersona(\''+t+'\',this.value)"><option value="">¿quién?</option>'+
+      personas.map(function(p){return '<option'+(p===per?' selected':'')+'>'+p+'</option>';}).join('')+'</select><span style="margin-left:auto">'+tarj[t].length+' cargo'+(tarj[t].length===1?'':'s')+'</span></div>'+tarj[t].map(fila).join('');});
+  var pagos=d.movs.filter(function(m){return m.signo<0;});
+  if(pagos.length)h+='<div class="tdc-g">Pagos a la tarjeta en este periodo</div>'+pagos.map(function(m){return '<div class="tdc-r hecho"><span class="tdc-f">'+tdcFC(m.f_op)+'</span><div class="tdc-d"><b>'+ptEsc(m.comercio)+'</b><small>pago del corte anterior · ya está en INBURSA, aquí no se registra</small></div><div class="tdc-c"></div><span class="tdc-m" style="color:#185FA5">−'+fmt(m.monto)+'</span></div>';}).join('');
+  h+='<div class="tdc-pie"><span>Se registran <b>'+cnt.ok+'</b> cargo'+(cnt.ok===1?'':'s')+' por <b>'+fmt(tot)+'</b> con TDC'+(cnt.falta?' · faltan '+cnt.falta+' por clasificar':'')+'</span>'+
+    '<button class="btn btn-p" onclick="tdcRegistrar()"'+(cnt.ok?'':' disabled')+'>Registrar '+cnt.ok+' cargo'+(cnt.ok===1?'':'s')+'</button></div></div>';
+  el.innerHTML=h;
+}
+function tdcRegistrar(){
+  var d=TDC.d;if(!d)return;var F=tdcFilas().filter(function(r){return r.est==='ok';});if(!F.length)return;
+  var tot=F.reduce(function(a,r){return a+r.m.monto;},0);
+  if(!confirm('Se van a registrar '+F.length+' cargos por '+fmt(tot)+' como gastos con TDC, cada uno en la fecha de su compra.\n\n¿Continuar?'))return;
+  var C=TDC.cfg.cortes[d.corte]=TDC.cfg.cortes[d.corte]||{keys:{}};C.keys=C.keys||{};C.ya=C.ya||{};
+  tdcFilas().forEach(function(r){if(r.est==='ya')C.ya[r.k]=r.ya.id;});   // ya estaban en Movimientos: cuentan como registrados
+  var ok=0,mal=0,p=Promise.resolve();
+  F.forEach(function(r){p=p.then(function(){
+    var m=r.m,f=tdcFechaMov(m),per=TDC.cfg.tarjetas[m.tarjeta]||'',al=tdcAlias(m.comercio),ret=r.c==='__ret';
+    var desc=(ret?'Raúl · ':'')+(al?al+' ('+m.comercio+')':m.comercio)+' · TDC ·'+m.tarjeta+(per?' '+per:'')+(m.msi?' · mensualidad '+m.msi.n+' de '+m.msi.de:'');
+    var mv={tipo:'Salida',concepto:ret?TDC_RET:r.c,desc:desc,monto:m.monto,fecha:f,mes:parseInt(f.slice(5,7),10)-1,cuenta:TDC_CTA,cta_destino:'',socio:ret?'Raúl':''};
+    return ptPostMov(mv).then(function(srv){C.keys[r.k]=srv.id;ok++;
+      if(!ret&&!m.msi&&r.c)TDC.cfg.reglas[m.comercio]={c:r.c,a:al||''};}).catch(function(){mal++;});});});
+  p.then(function(){
+    C.f=todayStr();C.limite=d.limite;C.desde=d.desde;C.total=d.total_cargos;C.pago=d.pago_no_int;C.msi=d.msi||[];
+    C.reg=Math.round(Object.keys(C.keys).reduce(function(a,k){var x=(movs||[]).find(function(m){return m.id===C.keys[k];});return a+(x?+x.monto:0);},0)*100)/100;
+    return Promise.all([tdcGuardar('tdc_cortes',TDC.cfg.cortes),tdcGuardar('tdc_reglas',TDC.cfg.reglas)]);
+  }).then(function(){logActivity('Registró estado de cuenta TDC','Corte '+d.corte+' · '+ok+' cargos · '+fmt(tot));
+    if(mal)alert('⚠️ '+mal+' cargo(s) no se guardaron. Vuelve a darle Registrar: los que ya quedaron no se repiten.');
+    tdcPintaLista();tdcPintaCortes();}).catch(function(e){alert('⚠️ Los cargos se registraron, pero no se guardó el resumen del corte ('+e.message+').');});
+}
+// El pago de la tarjeta: lo busca en las salidas de los bancos después del corte
+function tdcPagoDe(c,corte){
+  var ini=new Date(corte+'T12:00:00'),monto=+c.pago||+c.total||0;
+  return (movs||[]).find(function(x){
+    if(x.cuenta===TDC_CTA)return false;var t=String(x.tipo||'').toLowerCase();if(t.indexOf('salida')<0)return false;
+    if(Math.abs((+x.monto||0)-monto)>1)return false;var dd=(new Date(String(x.fecha).slice(0,10)+'T12:00:00')-ini)/864e5;return dd>=0&&dd<=40;
+  })||null;
+}
+function tdcPintaCortes(){
+  var el=document.getElementById('tdc-cortes');if(!el)return;
+  var K=Object.keys(TDC.cfg.cortes).sort().reverse();
+  if(!K.length){el.innerHTML='<div class="tdc-vacio">Aquí vas a ver cada corte con su cuadre: cargos registrados contra el pago de la tarjeta.</div>';return;}
+  el.innerHTML='<div class="tdc-h">Cortes registrados</div>'+K.map(function(k){var c=TDC.cfg.cortes[k],pg=tdcPagoDe(c,k),hoy=todayStr();
+    var todos=Object.assign({},c.ya||{},c.keys||{}),reg=Object.keys(todos).reduce(function(a,kk){var x=(movs||[]).find(function(m){return m.id===todos[kk];});return a+(x?+x.monto:0);},0);
+    var est;
+    if(pg&&esPagoTDC(pg.concepto))est='<span class="tdc-ok">✓ pagada el '+tdcFC(String(pg.fecha).slice(0,10))+' desde '+ptEsc(pg.cuenta)+'</span>';
+    else if(pg)est='<span class="tdc-warn">El pago del '+tdcFC(String(pg.fecha).slice(0,10))+' ('+ptEsc(pg.cuenta)+') está como "'+ptEsc(pg.concepto)+'" y contaría doble en el Estado de resultados</span> <button class="btn btn-p btn-xs" onclick="tdcArreglaPago('+pg.id+')">Cambiar a Pago de tarjeta</button>';
+    else est=hoy<=(c.limite||hoy)?'<span class="tdc-pend">Se paga a más tardar el '+tdcFC(c.limite)+'</span>':'<span class="tdc-warn">No encuentro el pago de '+fmt(c.pago||c.total)+' en los bancos</span>';
+    var msi=(c.msi||[]).filter(function(z){return z.pendiente>0.5;});
+    return '<div class="tdc-corte"><div class="tdc-cr"><b>Corte '+tdcFC(k)+'</b><span>cargos del estado de cuenta '+fmt(c.total||0)+' · registrados '+fmt(reg)+(Math.abs(reg-(c.total||0))>1?' <em>· faltan '+fmt((c.total||0)-reg)+'</em>':' ✓')+'</span></div>'+
+      '<div class="tdc-cr2">'+est+'</div>'+(msi.length?'<div class="tdc-msi">A meses: '+msi.map(function(z){return ptEsc(z.desc)+' · quedan '+fmt(z.pendiente)+' ('+(z.de-z.n)+' pago'+(z.de-z.n===1?'':'s')+')';}).join(' · ')+'</div>':'')+'</div>';}).join('');
+}
+function tdcArreglaPago(id){
+  var m=(movs||[]).find(function(x){return x.id===id;});if(!m)return;
+  if(!confirm('¿Cambiar el concepto de este pago de "'+m.concepto+'" a "'+TDC_PAGO+'"?\n\nEl banco no cambia; solo deja de contar como gasto, porque los cargos ya se registraron uno por uno.'))return;
+  var ant=m.concepto;m.concepto=TDC_PAGO;
+  fetch('/api/movimientos/'+id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({concepto:TDC_PAGO})})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);logActivity('Pago de tarjeta corregido','Mov '+id+' · de '+ant+' a '+TDC_PAGO);tdcPintaCortes();})
+    .catch(function(e){m.concepto=ant;alert('⚠️ No se guardó ('+e.message+')');});
+}
+
 // ═══ MOLDURAS TOMADAS DE STOCK ════════════════════════════════════════════════
 // Si una moldura de una nota ya la teníamos, se marca "de stock": sale de pendientes
 // sin crear OC (no gasta folio ni aparece en la hoja de facturas). Se guarda aparte.
@@ -12030,7 +12231,7 @@ function otrosIng(mes){
 }
 function otrosGas(mes){
   const set=new Set([...ER_CATS.costos,...ER_CATS.gastos_venta,...ER_CATS.gastos_admin,...(ER_CATS.retiros||[])].map(x=>x.toLowerCase()));
-  return movs.filter(m=>m.tipo.toLowerCase().includes('salida')&&parseInt(m.mes)===mes&&!set.has((m.concepto||'').toLowerCase())&&!esPuenteC(m.concepto)&&(m.concepto||'').toLowerCase()!=='traspaso entre cuentas').reduce((a,b)=>a+b.monto,0);
+  return movs.filter(m=>m.tipo.toLowerCase().includes('salida')&&parseInt(m.mes)===mes&&!set.has((m.concepto||'').toLowerCase())&&!esPuenteC(m.concepto)&&!esPagoTDC(m.concepto)&&(m.concepto||'').toLowerCase()!=='traspaso entre cuentas').reduce((a,b)=>a+b.monto,0);
 }
 function getIngresoER(concepto,mes){return concepto===OTROS_ING?otrosIng(mes):getIngreso(concepto,mes);}
 function getGastoER(concepto,mes){return concepto===OTROS_GAS?otrosGas(mes):getGasto(concepto,mes);}
@@ -13536,7 +13737,7 @@ function banDetalle(){
   var c=banCasado(l),sug=banSugerencias(l),cta=document.getElementById('ban-cta').value;
   // Además de ingresos/gastos: el puente (dinero de terceros, no es venta ni gasto)
   // y los traspasos entre cuentas propias (no es dinero nuevo: no toca el Estado de resultados)
-  var cats=(l.signo<0?ER_CATS.gastos_admin.concat(ER_CATS.costos,ER_CATS.gastos_venta,[PUENTE_OUT])
+  var cats=(l.signo<0?ER_CATS.gastos_admin.concat(ER_CATS.costos,ER_CATS.gastos_venta,[PUENTE_OUT,TDC_PAGO])
                      :ER_CATS.ingresos.concat([PUENTE_IN])).concat([BAN_TRASP]);
   var otras=Object.keys(BANCOS_INIT).filter(function(x){return x!==cta;});
   det.innerHTML='<div class="card" style="padding:0;overflow:hidden">'+
