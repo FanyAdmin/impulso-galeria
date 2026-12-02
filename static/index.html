@@ -1476,7 +1476,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · moldura por moldura</div>
+    <div class="sb-ver">versión 2-dic · cambiar a factura</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -4004,15 +4004,21 @@ function edoDatos(clave,todo){
     if(saldo>0.5){
       if(dias<=30)edad.a+=saldo;else if(dias<=60)edad.b+=saldo;else if(dias<=90)edad.c+=saldo;else edad.d+=saldo;
     }
+    // Facturas de la nota: las registradas (con su parte) y las escritas en la nota sin registrar
+    var fF=[],fNums=[],facd=0;try{fF=fzFacsDe(p);}catch(e){}
+    fF.forEach(function(f){fNums.push(f.num);facd+=fzParte(f,p);});
+    String(p.factura_num||'').split(/\s*[,;\/]\s*/).forEach(function(n){n=String(n||'').trim();if(n&&!/^no/i.test(n)&&fNums.indexOf(n)<0){fNums.push(n);if(!fF.length)facd=tot;}});
+    facd=Math.min(tot,Math.round(facd*100)/100);
+    var esFac=p.tipo_venta==='factura'||fNums.length>0,pfac=esFac?Math.max(0,Math.round((tot-facd)*100)/100):0;
     filas.push({folio:p.folio,fecha:p.fecha||'',suc:p.suc||'',desc:descPed(p),total:tot,pag:pag,saldo:saldo,
-      est:saldo<=0.5?'PAGADA':(pag>0?'PARCIAL':'PENDIENTE'),dias:dias});
+      est:saldo<=0.5?'PAGADA':(pag>0?'PARCIAL':'PENDIENTE'),dias:dias,facs:fNums,facd:facd,pfac:pfac,esFac:esFac});
     abonosDePed(p).forEach(function(a){
       abonos.push({fecha:a.fecha||'',monto:+(a.monto||0),met:a.met||'',folio:p.folio});
     });
   });
   abonos.sort(function(x,y){return String(x.fecha).localeCompare(String(y.fecha));});
-  var T={total:0,pag:0,saldo:0};
-  filas.forEach(function(f){T.total+=f.total;T.pag+=f.pag;T.saldo+=f.saldo;});
+  var T={total:0,pag:0,saldo:0,facd:0,pfac:0};
+  filas.forEach(function(f){T.total+=f.total;T.pag+=f.pag;T.saldo+=f.saldo;T.facd+=f.facd;T.pfac+=f.pfac;});
   var tel='';peds.forEach(function(p){if(p.tel)tel=p.tel;});
   var sucs={};filas.forEach(function(f){if(f.suc)sucs[f.suc]=1;});
   return {cli:cli,tel:tel,filas:filas,abonos:abonos,T:T,edad:edad,todo:!!todo,
@@ -4027,7 +4033,9 @@ function edoCuenta(clave,todo){
     var col=f.est==='PAGADA'?'#12724C':(f.est==='PARCIAL'?'#8A6100':'#B0004E');
     var bg =f.est==='PAGADA'?'#ECFDF3':(f.est==='PARCIAL'?'#FFFBEB':'#FDF2F7');
     return '<tr><td class="m">'+f.folio+'</td><td>'+f.fecha+'</td><td class="d">'+
-      String(f.desc).replace(/</g,'&lt;')+'</td><td class="m r">'+fmt(f.total)+'</td>'+
+      String(f.desc).replace(/</g,'&lt;')+'</td>'+
+      '<td class="m">'+(f.facs.length?'<b style="color:#12724C">'+f.facs.join(', ')+'</b>'+(f.pfac>0.5?'<div style="font-size:9.5px;color:#B0004E">falta '+fmt(f.pfac)+'</div>':''):(f.esFac?'<span style="color:#B0004E;font-size:10px;font-weight:700">POR FACTURAR</span>':'<span style="color:#8a97a8">—</span>'))+'</td>'+
+      '<td class="m r">'+fmt(f.total)+'</td>'+
       '<td class="m r">'+fmt(f.pag)+'</td><td class="m r"><b>'+fmt(f.saldo)+'</b></td>'+
       '<td style="background:'+bg+';color:'+col+';font-weight:700;font-size:10px">'+f.est+'</td>'+
       '<td class="r">'+(f.dias?f.dias+' d':'')+'</td></tr>';
@@ -4071,11 +4079,16 @@ function edoCuenta(clave,todo){
     '<div style="background:var(--red-l)"><span>Saldo pendiente</span><b style="color:#B0004E">'+fmt(D.T.saldo)+'</b></div>'+
     '<div><span>Notas incluidas</span><b>'+D.filas.length+'</b></div>'+
   '</div>'+
+  '<div class="res">'+
+    '<div><span>Facturado</span><b style="color:#12724C">'+fmt(D.T.facd)+'</b></div>'+
+    '<div><span>Pendiente de facturar</span><b style="color:'+(D.T.pfac>0.5?'#B0004E':'#12724C')+'">'+fmt(D.T.pfac)+'</b></div>'+
+    '<div style="flex:2"><span>Facturas</span><b style="font-size:13px">'+(function(){var a=[];D.filas.forEach(function(f){f.facs.forEach(function(n){if(a.indexOf(n)<0)a.push(n);});});return a.length?a.join(', '):'—';})()+'</b></div>'+
+  '</div>'+
   '<h2>'+(D.todo?'Todas sus notas':'Notas con saldo')+' (importes con IVA incluido)</h2>'+
-  '<table><thead><tr><th>Folio</th><th>Fecha</th><th>Trabajo</th><th class="r">Importe</th>'+
+  '<table><thead><tr><th>Folio</th><th>Fecha</th><th>Trabajo</th><th>Factura</th><th class="r">Importe</th>'+
   '<th class="r">Abonado</th><th class="r">Saldo</th><th>Estado</th><th class="r">Días</th></tr></thead>'+
   '<tbody>'+D.filas.map(fila).join('')+'</tbody>'+
-  '<tfoot><tr><td colspan="3">TOTALES</td><td class="m r">'+fmt(D.T.total)+'</td>'+
+  '<tfoot><tr><td colspan="4">TOTALES</td><td class="m r">'+fmt(D.T.total)+'</td>'+
   '<td class="m r">'+fmt(D.T.pag)+'</td><td class="m r">'+fmt(D.T.saldo)+'</td><td colspan="2"></td></tr></tfoot></table>'+
   (D.abonos.length?'<h2>Abonos recibidos</h2><table><thead><tr><th>Fecha</th><th>Forma de pago</th>'+
     '<th>Aplicado a la nota</th><th class="r">Monto</th></tr></thead><tbody>'+
@@ -16860,26 +16873,28 @@ function delFac(idx){
 function expFacXlsx(){var mes=parseInt(document.getElementById('fac-mes').value);var M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];var rows=[['FACTURAS '+M[mes].toUpperCase()+' 2026'],['No. Factura','RFC','Fecha','Folios','Total']];var facsMes=FACTURAS.filter(function(f){return new Date(f.fecha).getMonth()===mes;});for(var i=0;i<facsMes.length;i++){var f=facsMes[i];rows.push([f.num,f.rfc,f.fecha,f.folios.join(', '),f.total]);}xlsxExp(rows,'Facturas_'+M[mes]);}
 
 // === TIPO VENTA TOGGLE ===
+// Después de cambiar el tipo: repinta la vista nueva de Pedidos (y la vieja, si está)
+function pedRefrescar(){try{rPed();}catch(e){}try{pzPinta();}catch(e){}try{if(document.querySelector('#page-fac.active'))fzPinta();}catch(e){}}
 function toggleTP(idx){
   var p=pedidos[idx];if(!p)return;
   var previo=p.tipo_prod;
   p.tipo_prod=(p.tipo_prod==='arte')?'tranquilo':(p.tipo_prod==='tranquilo')?'marcos':'arte';
-  rPed();
+  pedRefrescar();
   if(p.id){
     fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo_prod:p.tipo_prod})})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);})
-    .catch(function(){p.tipo_prod=previo;rPed();alert('Sin conexión — el cambio de tipo NO se guardó');});
+    .catch(function(){p.tipo_prod=previo;pedRefrescar();alert('Sin conexión — el cambio de tipo NO se guardó');});
   }
 }
 function toggleTV(idx){
   var p=pedidos[idx];if(!p)return;
   var previo=p.tipo_venta;
   p.tipo_venta=p.tipo_venta==='factura'?'general':'factura';
-  rPed();
+  pedRefrescar();
   if(p.id){
     fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo_venta:p.tipo_venta})})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);})
-    .catch(function(){p.tipo_venta=previo;rPed();alert('Sin conexión — el cambio de Factura/Gral NO se guardó');});
+    .catch(function(){p.tipo_venta=previo;pedRefrescar();alert('Sin conexión — el cambio de Factura/Gral NO se guardó');});
   }
 }
 
