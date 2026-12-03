@@ -1619,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 2-dic · facturación: plan del día y cierre</div>
+    <div class="sb-ver">versión 3-dic · pez: cuenta desde que empezó</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -12148,11 +12148,16 @@ function tsPeces(L){
       r.t=r.r.filter(function(id){return tsAtendida(id);});
       if(JSON.stringify(r)!==antes)cambio=true;});}
   Object.keys(P.dias).forEach(function(d){if(d<dateStrLocal(new Date(Date.now()-75*864e5))){delete P.dias[d];cambio=true;}});
+  // La pecera de seguimiento (L/M/V) cuenta desde el primer día que de verdad registró;
+  // los días de antes de que existiera no son faltas.
+  if(!P.v2){P.v2=Object.keys(P.dias).filter(function(k){var x=P.dias[k];return x&&((x.J&&Array.isArray(x.J.r))||(x.Z&&Array.isArray(x.Z.r)));}).sort()[0]||hoy;cambio=true;}
+  var desde=P.v2>P.inicio?P.v2:P.inicio;
   var mes=hoy.slice(0,7),mAnt=fzMesAnt(),R={};
   ['J','Z'].forEach(function(b){
     var m=0,racha=0,muertes={},cum=0,tot=0,hoyR=null;
-    tsDiasSeg(P.inicio,hoy).forEach(function(d){
-      var r=(P.dias[d]||{})[b],ok=r?(r.r.length===0||r.t.length>=r.r.length):false;
+    tsDiasSeg(desde,hoy).forEach(function(d){
+      var r=(P.dias[d]||{})[b];if(r&&!Array.isArray(r.r))r=null;
+      var ok=r?(r.r.length===0||(r.t||[]).length>=r.r.length):false;
       if(d===hoy){hoyR=r||{r:[],t:[]};if(!ok)return;}   // hoy todavía no cuenta como falta
       if(d.slice(0,7)===mes){tot++;if(ok)cum++;}
       if(ok){m=0;racha++;}else{m++;racha=0;if(m===3)muertes[d.slice(0,7)]=(muertes[d.slice(0,7)]||0)+1;}
