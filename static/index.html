@@ -1619,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 3-dic · pez: cuenta desde que empezó</div>
+    <div class="sb-ver">versión 3-dic · resultados: reporte por mes</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -2150,6 +2150,7 @@ tr:hover .ent-edit{opacity:1}
       <button class="btn btn-s btn-sm" onclick="erTodas(true)">▾ Abrir todo</button>
       <button class="btn btn-s btn-sm" onclick="erTodas(false)">▸ Cerrar todo</button>
       <label style="font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" onchange="erVacios(this)" style="width:14px;height:14px;cursor:pointer">ver los vacíos</label>
+      <label style="font-size:12.5px;color:var(--text2);display:flex;align-items:center;gap:6px;font-weight:600">Reporte de:<select id="er-mes" onchange="ER_MES=+this.value;rER()" style="width:130px;font-weight:700;color:#6E4157"></select></label>
       <button class="btn btn-s btn-sm" onclick="erPDF()">📄 PDF</button>
       <button class="btn btn-s btn-sm" onclick="abrirEditorER()">⚙️ Conceptos</button>
       <button class="btn btn-s btn-sm" onclick="OM('mod-conc')">+ Agregar concepto</button>
@@ -13289,8 +13290,8 @@ function erLectura(mesesIdx,mesesVis,totals,sections){
   var anioDe=function(mi){return mi>hoy.getMonth()?yAct-1:yAct;};
   var ing=totals.ing,un=totals.un;
   var cos=mesesIdx.map(function(_,i){return (totals.cos[i]||0)+(totals.gv[i]||0)+(totals.ga[i]||0);});
-  var dia=hoy.getDate(),diasMes=new Date(yAct,mesAct+1,0).getDate(),parcial=dia<diasMes;
-  var nombreMes=new Date(yAct,mesAct,1).toLocaleDateString('es-MX',{month:'long'});
+  var diasMes=new Date(anioDe(mesAct),mesAct+1,0).getDate(),parcial=mesAct===hoy.getMonth()&&hoy.getDate()<diasMes,dia=parcial?hoy.getDate():diasMes;
+  var nombreMes=new Date(anioDe(mesAct),mesAct,1).toLocaleDateString('es-MX',{month:'long'});
   var hall=[];
   // a) resultado del mes
   var pctC=ing[k]>0?Math.round((totals.cos[k]||0)/ing[k]*100):0,pctCant=ing[k-1]>0?Math.round((totals.cos[k-1]||0)/ing[k-1]*100):0;
@@ -13359,7 +13360,7 @@ function erPDF(){
   var hoy=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
   var y=new Date().getFullYear();
   var cos=(t.cos[k]||0)+(t.gv[k]||0)+(t.ga[k]||0);
-  var h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Estado de resultados '+L.mesesVis[0]+'–'+L.mesesVis[k]+' '+y+'</title><style>'+
+  var h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Estado de resultados '+L.nombreMes+' '+y+'</title><style>'+
     '@page{size:letter;margin:12mm}body{font-family:Helvetica,Arial,sans-serif;color:#212636;font-size:10px;margin:0}'+
     '.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #6E4157;padding-bottom:6px;margin-bottom:10px}'+
     '.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.k div{background:#F3F4F6;border-radius:5px;padding:6px 8px}.k s{display:block;text-decoration:none;font-size:8.5px;color:#6B7280}.k b{font-size:13px}'+
@@ -13369,7 +13370,7 @@ function erPDF(){
     'tr.s td{background:#F3F4F6;font-weight:700}tr.i td:first-child{padding-left:14px;color:#4B5563}tr.t td{font-weight:700;border-top:1.5px solid #6E4157;color:#6E4157}.neg{color:#A32D2D}'+
     'tr{page-break-inside:avoid}</style></head><body>';
   h+='<div class="hd"><div><img src="/static/logo-impulso.png" style="height:34px" onerror="this.outerHTML=\'<b style=letter-spacing:.3em;font-size:14px>IMPULSO</b>\'"></div>'+
-    '<div style="text-align:right"><div style="font-size:14px;font-weight:700">Estado de resultados</div><div style="font-size:9px;color:#6B7280">'+L.mesesVis[0]+' – '+L.mesesVis[k]+' '+y+' · generado el '+hoy+'</div></div></div>';
+    '<div style="text-align:right"><div style="font-size:14px;font-weight:700">Estado de resultados · '+L.nombreMes+' '+y+(L.parcial?' (al día '+L.dia+')':'')+'</div><div style="font-size:9px;color:#6B7280">comparado con '+L.mesesVis[0]+' – '+L.mesesVis[k-1]+' · generado el '+hoy+'</div></div></div>';
   h+='<div class="k"><div><s>Ingresos '+L.mesesVis[k]+'</s><b>'+fmt(t.ing[k])+'</b></div><div><s>Costos y gastos '+L.mesesVis[k]+'</s><b>'+fmt(cos)+'</b></div>'+
     '<div><s>Utilidad neta '+L.mesesVis[k]+'</s><b class="'+(t.un[k]<0?'neg':'')+'">'+(t.un[k]<0?'−':'')+fmt(Math.abs(t.un[k]))+'</b></div><div><s>Utilidad neta '+N+' meses</s><b>'+fmt(suma(t.un))+'</b></div></div>';
   if(L.hall&&L.hall.length){
@@ -13392,8 +13393,13 @@ function erPDF(){
   w.document.open();w.document.write(h);w.document.close();
 }
 function erVerMovs(cat,mi,y){MZ.mes=y+'-'+String(mi+1).padStart(2,'0');MZ.cat=cat;MZ.tipo='';MZ.q='';MZ.tab='di';MZ.pag=0;go('mov');}
+var ER_MES=null;   // mes del reporte (0-11); por defecto el mes anterior, que ya está completo
 function rER(){
-  const mesAct=new Date().getMonth();
+  const hoyM=new Date().getMonth();
+  if(ER_MES===null||ER_MES>hoyM)ER_MES=hoyM>0?hoyM-1:0;
+  const mesAct=ER_MES;
+  const selM=document.getElementById('er-mes');
+  if(selM){let o='';for(let i=hoyM;i>=0;i--)o+=`<option value="${i}"${i===mesAct?' selected':''}>${['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][i]}${i===hoyM?' (en curso)':''}</option>`;selM.innerHTML=o;}
   const mesesIdx=Array.from({length:6},(_,i)=>(mesAct-5+i+12)%12);
   const mesesVis=mesesIdx.map(i=>MESES_C[i]);
   const tbl=document.getElementById('er-tbl');
