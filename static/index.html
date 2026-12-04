@@ -1619,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 4-dic · resultados: reporte con color, Zibata y Jardines</div>
+    <div class="sb-ver">versión 4-dic · cotizar: molduras ensambladas</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -3394,7 +3394,14 @@ function addCart(){
   const midMol=molSel?molSel.id:0;
   const ekKeys=Object.keys(XP).filter(k=>document.getElementById('x-'+k)&&document.getElementById('x-'+k).checked);
   const mlcEl=document.getElementById('x-mlcolor');
-  cart.push({mid:midMol,mol:nombreMol,prov:provMol,l1,l2,q,pm,ev,en,sub,subIva:sub*1.16,ek:ekKeys,mlc:mlcEl?mlcEl.value.trim():'',mv:varTxt});
+  var nuevo={mid:midMol,mol:nombreMol,prov:provMol,l1,l2,q,pm,ev,en,sub,subIva:sub*1.16,ek:ekKeys,mlc:mlcEl?mlcEl.value.trim():'',mv:varTxt};
+  if(ENS&&cart[ENS.i]){var pa=cart[ENS.i];
+    if(!molSel){alert('Elige la moldura interior que va ensamblada con '+pa.mol+'.');return;}
+    if(!ensEsServi(provMol)&&!confirm(nombreMol+' no es de Servimarco. ¿Ensamblarla de todos modos con '+pa.mol+'?'))return;
+    nuevo.ens=pa.mol;nuevo.ensMed=pa.l1+'×'+pa.l2;nuevo.ensCm=ENS.cm;
+    var at=ENS.i+1;while(at<cart.length&&cart[at].ens===pa.mol&&cart[at].ensMed===nuevo.ensMed)at++;
+    cart.splice(at,0,nuevo);ENS=null;try{QT.arm=false;}catch(e){}
+  }else cart.push(nuevo);
   rCart();
   molSel=null;
   document.getElementById('mol-q').value='';pintaMolSel();
@@ -3453,7 +3460,7 @@ function giftCart(i){
   if(!x.regalo)x.en=(x.en||[]).filter(s=>s!=='Regalo');
   rCart();
 }
-function rmCart(i){cart.splice(i,1);rCart();}
+function rmCart(i){var x=cart[i];if(!x)return;var n=1;if(!x.ens){var med=x.l1+'×'+x.l2;while(cart[i+n]&&cart[i+n].ens===x.mol&&cart[i+n].ensMed===med)n++;if(n>1&&!confirm('Se quita '+x.mol+' y su moldura ensamblada ('+cart.slice(i+1,i+n).map(function(c){return c.mol;}).join(', ')+'). ¿Seguir?'))return;}cart.splice(i,n);ENS=null;rCart();}
 function clrCart(){cart=[];COT_ACT=null;COT_SINIVA=false;rCart();}
 
 // PDF
@@ -3560,15 +3567,17 @@ function qtPinta(){
     ' · '+ptEsc(u.suc||'')+'</div>';
   var franja=function(t2,m){return '<div style="margin-top:22px;background:'+QT_L+';color:'+QT_C+';padding:8px 12px;border-radius:6px;font-weight:800;display:flex;justify-content:space-between"><span>'+t2+'</span><span class="mono">'+fmt(m)+'</span></div>';};
   var acc=function(i,x){var b2='background:none;border:none;cursor:pointer;padding:2px 4px;font-size:13px;color:#ADB5BD';
-    return '<span style="white-space:nowrap">'+(x.esServicio?'':'<button title="'+(x.regalo?'Quitar regalo':'Regalo ($0)')+'" onclick="giftCart('+i+')" style="'+b2+(x.regalo?';color:#B45309':'')+'">🎁</button><button title="Otro igual" onclick="cartDup('+i+');qtLog(\'Se duplicó una pieza\')" style="'+b2+'">＋</button><button title="Otra medida con esta moldura" onclick="cartCargar('+i+');QT.arm=true;qtPinta()" style="'+b2+'">✎</button>')+'<button title="Quitar" onclick="rmCart('+i+');qtLog(\'Se quitó una pieza\')" style="'+b2+'">✕</button></span>';};
+    return '<span style="white-space:nowrap">'+(x.esServicio?'':'<button title="'+(x.regalo?'Quitar regalo':'Regalo ($0)')+'" onclick="giftCart('+i+')" style="'+b2+(x.regalo?';color:#B45309':'')+'">🎁</button><button title="Otro igual" onclick="cartDup('+i+');qtLog(\'Se duplicó una pieza\')" style="'+b2+'">＋</button><button title="Otra medida con esta moldura" onclick="cartCargar('+i+');QT.arm=true;qtPinta()" style="'+b2+'">✎</button>'+(ensPuede(x)?'<button title="Ensamblar otra moldura (Servimarco)" onclick="ensIniciar('+i+')" style="'+b2+'">🔗</button>':''))+'<button title="Quitar" onclick="rmCart('+i+');qtLog(\'Se quitó una pieza\')" style="'+b2+'">✕</button></span>';};
   h+=franja('Marcos',sm);
   if(!marcos.length&&!QT.arm)h+='<div style="padding:14px 12px;color:#ADB5BD;font-size:12.5px">Todavía no hay piezas.</div>';
   marcos.forEach(function(o){var x=o.x,un=(+x.subIva||0)*t.f/(x.q||1),imp=COT_SINIVA?(+x.sub||0)*t.f:(+x.subIva||0)*t.f;
-    h+='<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #F1F3F5'+(x.regalo?';background:#FFFBEB':'')+'">'+qtMini(x)+
-      '<div style="flex:1;min-width:0"><div>Marco '+x.l1+' × '+x.l2+' · '+ptEsc(x.mol)+(x.regalo?' <span style="background:#FCD34D;color:#92400E;border-radius:99px;padding:1px 7px;font-size:10px;font-weight:800">REGALO</span>':'')+'</div>'+
+    h+='<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #F1F3F5'+(x.regalo?';background:#FFFBEB':'')+(x.ens?';margin-left:26px;border-left:3px solid '+QT_C+';background:#F7F7F8':'')+'">'+qtMini(x)+
+      '<div style="flex:1;min-width:0"><div>'+(x.ens?'<span style="background:'+QT_C+';color:#fff;border-radius:5px;padding:1px 7px;font-size:10.5px;font-weight:800">🔗 ensamblada con '+ptEsc(x.ens)+'</span> ':'')+'Marco '+x.l1+' × '+x.l2+' · '+ptEsc(x.mol)+(x.regalo?' <span style="background:#FCD34D;color:#92400E;border-radius:99px;padding:1px 7px;font-size:10px;font-weight:800">REGALO</span>':'')+'</div>'+
       '<div style="font-size:11.5px;color:#868E96">'+((x.en||[]).filter(function(e){return e!=='Regalo';}).join(' · ')||'sin extras')+' · '+(x.q||1)+' × '+fmt(un/1.16)+(COT_SINIVA?' · sin IVA':' + IVA')+'</div></div>'+
       '<div style="text-align:right"><b class="mono" style="font-weight:600">'+fmt(imp)+'</b>'+(COT_SINIVA?'':'<div class="mono" style="font-size:11px;color:#868E96">IVA '+fmt((+x.subIva||0)*t.f/1.16*.16)+'</div>')+'</div>'+acc(o.i,x)+'</div>';});
-  if(QT.arm)h+='<div id="qt-arm-slot" style="margin:12px 0;border:1.5px solid '+QT_C+';border-radius:10px;padding:14px 16px 12px;background:#FDFBFC"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:'+QT_C+'">Agregar pieza</b><a href="#" onclick="QT.arm=false;qtPinta();return false" style="color:#868E96;font-size:12px">cerrar</a></div></div>';
+  if(QT.arm)h+='<div id="qt-arm-slot" style="margin:12px 0;border:1.5px solid '+QT_C+';border-radius:10px;padding:14px 16px 12px;background:#FDFBFC"><div style="display:flex;justify-content:space-between;margin-bottom:8px;gap:10px;flex-wrap:wrap">'+
+    (ENS&&cart[ENS.i]?'<span><b style="color:'+QT_C+'">🔗 Ensamblar con '+ptEsc(cart[ENS.i].mol)+' '+cart[ENS.i].l1+'×'+cart[ENS.i].l2+'</b><span style="font-size:12px;color:#495057;margin-left:10px">cm por lado <input id="ens-cm" type="number" step="0.5" value="'+ENS.cm+'" oninput="ensCm(this.value)" style="width:60px;padding:2px 6px;font-size:12px"></span><div style="font-size:11.5px;color:#868E96;margin-top:3px">Busca la moldura interior (por ejemplo CB-01) y pica Agregar. La medida ya está puesta: la de '+ptEsc(cart[ENS.i].mol)+' + '+ENS.cm+' cm por lado.</div></span><a href="#" onclick="ENS=null;QT.arm=false;qtPinta();return false" style="color:#868E96;font-size:12px">cancelar</a>':
+    '<b style="color:'+QT_C+'">Agregar pieza</b><a href="#" onclick="QT.arm=false;qtPinta();return false" style="color:#868E96;font-size:12px">cerrar</a>')+'</div></div>';
   else h+='<button onclick="QT.arm=true;qtPinta();setTimeout(function(){var e=document.getElementById(\'mol-q\');if(e)e.focus();},50)" style="'+btn+';margin:12px 0;width:100%;border:1.5px dashed '+QT_C+';background:#fff;padding:11px 0;color:'+QT_C+';font-weight:800">＋ Agregar pieza</button>';
   h+=franja('Servicios',ss);
   servs.forEach(function(o){var x=o.x;h+='<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #F1F3F5"><div style="flex:1">'+ptEsc(x.mol)+'</div><b class="mono" style="font-weight:600">'+fmt((COT_SINIVA?(+x.sub||0):(+x.subIva||0))*t.f)+'</b>'+acc(o.i,x)+'</div>';});
@@ -6397,8 +6406,24 @@ function ocMezclarItems(base,nuevos){
   });
   return out;
 }
+// ── Órdenes duplicadas: misma firma (moldura, piezas y notas) del mismo proveedor en 3 días ──
+var OC_LOCK={};
+function ocFechaD(f){f=String(f||'');var m=f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1],12);m=f.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],12):null;}
+function ocFirma(items){return (items||[]).map(function(i){return String(i.mol||'').trim().toUpperCase()+'|'+(+i.pzas||0)+'|'+(i.fols||[]).slice().sort().join(',');}).sort().join(';');}
+function ocDupDe(o,lista){
+  var f=ocFirma(o.items),d=ocFechaD(o.fecha);if(!f)return null;
+  return (lista||ORDENES||[]).filter(function(x){if(x===o||x.id===o.id||x.prov!==o.prov)return false;if(o.id&&x.id>o.id)return false;var dx=ocFechaD(x.fecha);if(d&&dx&&Math.abs(d-dx)>3*864e5)return false;return ocFirma(x.items)===f;})
+    .sort(function(a,b){return a.id-b.id;})[0]||null;
+}
 // Devuelve una promesa con la orden (nueva o la de hoy ya ampliada), en el mismo formato que el POST
 function ocGuardarOUnir(orden){
+  if(OC_LOCK[orden.prov])return Promise.resolve({_cancel:true});   // doble clic: ya se está guardando
+  var dup=ocDupDe(orden);
+  if(dup&&!confirm('Ojo: ya existe la '+(dup.oc||'orden')+' de '+(orden.prov_nombre||orden.prov)+' del '+dup.fecha+' con exactamente las mismas molduras, piezas y notas.\n\n¿Esta es otra orden distinta?\n\nAceptar = sí, crear otra   ·   Cancelar = no, era la misma'))return Promise.resolve({_cancel:true});
+  OC_LOCK[orden.prov]=1;setTimeout(function(){delete OC_LOCK[orden.prov];},8000);
+  return ocGuardarOUnir2(orden).then(function(d){delete OC_LOCK[orden.prov];return d;},function(e){delete OC_LOCK[orden.prov];throw e;});
+}
+function ocGuardarOUnir2(orden){
   var ex=ocDeHoy(orden.prov);
   if(ex&&confirm('Ya hay una orden de hoy para '+(orden.prov_nombre||orden.prov)+': '+(ex.oc||'')+'.\n\n¿Agregar estas molduras a '+(ex.oc||'esa orden')+' en lugar de crear otra?\nAsí se manda una sola y el proveedor responde con un solo pedido.\n\nAceptar = agregar a '+(ex.oc||'la de hoy')+'   ·   Cancelar = crear una OC nueva')){
     var items=ocMezclarItems(ex.items,orden.items);
@@ -7221,7 +7246,7 @@ function rOrd(){
   const pend=pedidos.filter(p=>p.est==='Pendiente'&&p.items&&(!soloMira()||p.suc===miSuc()));
   const yaPedidos=itemsPedidos();
   const byP={};
-  pend.forEach(p=>(p.items||[]).forEach(it=>{if(!it.mol||yaPedidos.has(claveItem(p.folio,it.mol)))return;const pv=provDe(it);if(!byP[pv])byP[pv]=[];const ex=byP[pv].find(x=>x.mol===it.mol);if(ex){ex.pzas+=it.q;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);if(p.suc)ex.pzSuc[p.suc]=(ex.pzSuc[p.suc]||0)+it.q;if(it.l1&&it.l2){ex.meds.push(`${it.l1}×${it.l2}`);ex.medsQ=medsQAdd(ex.medsQ,it.l1,it.l2,it.q);}if(p.fecha&&(!ex.fecha||p.fecha<ex.fecha))ex.fecha=p.fecha;}else byP[pv].push({mol:it.mol,pzas:it.q,fols:[p.folio],sucs:p.suc?[p.suc]:[],pzSuc:p.suc?{[p.suc]:it.q}:{},meds:it.l1&&it.l2?[`${it.l1}×${it.l2}`]:[],medsQ:medsQAdd([],it.l1,it.l2,it.q),fecha:p.fecha||''});}));
+  pend.forEach(p=>(p.items||[]).forEach(it=>{if(!it.mol||yaPedidos.has(claveItem(p.folio,it.mol)))return;const pv=provDe(it);if(!byP[pv])byP[pv]=[];const ex=byP[pv].find(x=>x.mol===it.mol);if(ex){ex.pzas+=it.q;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);if(p.suc)ex.pzSuc[p.suc]=(ex.pzSuc[p.suc]||0)+it.q;if(it.l1&&it.l2){ex.meds.push(medTxtIt(it));ex.medsQ=medsQIt(ex.medsQ,it,it.q);}if(p.fecha&&(!ex.fecha||p.fecha<ex.fecha))ex.fecha=p.fecha;}else byP[pv].push({mol:it.mol,pzas:it.q,fols:[p.folio],sucs:p.suc?[p.suc]:[],pzSuc:p.suc?{[p.suc]:it.q}:{},meds:it.l1&&it.l2?[medTxtIt(it)]:[],medsQ:medsQIt([],it,it.q),fecha:p.fecha||''});}));
   const provs=Object.keys(byP).sort((a,b)=>byP[b].reduce((s,x)=>s+x.pzas,0)-byP[a].reduce((s,x)=>s+x.pzas,0));
   const px=proxDiaPedido();
   const ultOrd=ORDENES.length?ORDENES[0]:null;
@@ -7913,13 +7938,13 @@ function registrarOrdManual(){
     if(!byProv[pv])byProv[pv]=[];
     const mlIt=(it.l1&&it.l2)?((((+it.l1)+(+it.l2))*2/100)+despDe(it.mol))*(it.q||1):0;
     const ex=byProv[pv].find(x=>x.mol===it.mol);
-    if(ex){ex.pzas+=it.q||1;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);ex.ml=(ex.ml||0)+mlIt;if(it.l1&&it.l2){ex.meds.push(`${it.l1}×${it.l2}`);ex.medsQ=medsQAdd(ex.medsQ,it.l1,it.l2,it.q||1);}}
-    else byProv[pv].push({mol:it.mol,pzas:it.q||1,fols:[p.folio],sucs:p.suc?[p.suc]:[],ml:mlIt,meds:it.l1&&it.l2?[`${it.l1}×${it.l2}`]:[],medsQ:medsQAdd([],it.l1,it.l2,it.q||1)});
+    if(ex){ex.pzas+=it.q||1;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);ex.ml=(ex.ml||0)+mlIt;if(it.l1&&it.l2){ex.meds.push(medTxtIt(it));ex.medsQ=medsQIt(ex.medsQ,it,it.q||1);}}
+    else byProv[pv].push({mol:it.mol,pzas:it.q||1,fols:[p.folio],sucs:p.suc?[p.suc]:[],ml:mlIt,meds:it.l1&&it.l2?[medTxtIt(it)]:[],medsQ:medsQIt([],it,it.q||1)});
   });
   const provs=Object.keys(byProv);
   if(!provs.length){alert('No hay molduras seleccionadas');return;}
   Promise.all(provs.map(pv=>{
-    const orden={prov:pv,prov_nombre:PROVS[pv]||pv,fecha:new Date().toLocaleDateString('es-MX'),items:byProv[pv].map(i=>({...i,fols:[...new Set(i.fols)]}))};
+    const orden={prov:pv,prov_nombre:PROVS[pv]||pv,fecha:new Date().toLocaleDateString('es-MX'),items:ocOrdenEns(byProv[pv].map(i=>({...i,fols:[...new Set(i.fols)]})))};
     return ocGuardarOUnir(orden);
   })).then(res=>{
     const ok=res.filter(d=>d&&d.id);
@@ -7986,6 +8011,18 @@ function medsList(it){
 }
 function medsTxt(it){const l=medsList(it);return l.length?l.map(x=>x.q>1?x.m+' ('+x.q+' pzas)':x.m).join(', '):'—';}
 function medsHTML(it){const l=medsList(it);return l.length?l.map(x=>x.q>1?x.m+' <b style="color:var(--text)">('+x.q+' pzas)</b>':x.m).join(', '):'—';}
+// Moldura ensamblada (Servimarco la arma): en la orden va sin medida, "ensamblado con <moldura> (medida)"
+function medsQIt(arr,it,q){
+  if(it&&it.ens){var m='ensamblado con '+it.ens+(it.ensMed?' ('+it.ensMed+')':'');arr=arr||[];var ex=arr.find(function(x){return x.m===m;});if(ex)ex.q+=(q||1);else arr.push({m:m,q:q||1});return arr;}
+  return medsQAdd(arr,it.l1,it.l2,q);
+}
+function medTxtIt(it){return it.ens?'ensamblado con '+it.ens:it.l1+'×'+it.l2;}
+// Pone cada moldura ensamblada justo debajo de la moldura con la que va
+function ocOrdenEns(items){
+  var out=[],resto=[];(items||[]).forEach(function(i){var e=(i.medsQ||[]).length&&(i.medsQ||[]).every(function(m){return /^ensamblado con /.test(m.m);});if(e)resto.push(i);else out.push(i);});
+  resto.forEach(function(i){var base=String(i.medsQ[0].m).replace(/^ensamblado con /,'').replace(/ \(.*$/,'');var k=-1;out.forEach(function(o,j){if(o.mol===base)k=j;});if(k<0)out.push(i);else{while(k+1<out.length&&out[k+1]._ens)k++;i._ens=true;out.splice(k+1,0,i);}});
+  return out;
+}
 function medsQAdd(arr,l1,l2,q){
   if(!l1||!l2)return arr;
   const m=l1+'×'+l2,ex=(arr=arr||[]).find(x=>x.m===m);
@@ -8035,8 +8072,8 @@ function pedirOrd(pv,modo){
     (p.items||[]).filter(it=>it.mol&&provDe(it)===pv&&!yaPedidos.has(claveItem(p.folio,it.mol))&&!fueraSel(pv,it.mol)).forEach(it=>{
       const mlIt=(it.l1&&it.l2)?((((+it.l1)+(+it.l2))*2/100)+despDe(it.mol))*(it.q||1):0;
       const ex=items.find(x=>x.mol===it.mol);
-      if(ex){ex.pzas+=it.q;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);if(p.suc)ex.pzSuc[p.suc]=(ex.pzSuc[p.suc]||0)+it.q;ex.ml=(ex.ml||0)+mlIt;if(it.l1&&it.l2){ex.meds.push(`${it.l1}×${it.l2}`);ex.medsQ=medsQAdd(ex.medsQ,it.l1,it.l2,it.q);}}
-      else items.push({mol:it.mol,pzas:it.q,fols:[p.folio],sucs:p.suc?[p.suc]:[],pzSuc:p.suc?{[p.suc]:it.q}:{},ml:mlIt,meds:it.l1&&it.l2?[`${it.l1}×${it.l2}`]:[],medsQ:medsQAdd([],it.l1,it.l2,it.q)});
+      if(ex){ex.pzas+=it.q;ex.fols.push(p.folio);if(p.suc&&!ex.sucs.includes(p.suc))ex.sucs.push(p.suc);if(p.suc)ex.pzSuc[p.suc]=(ex.pzSuc[p.suc]||0)+it.q;ex.ml=(ex.ml||0)+mlIt;if(it.l1&&it.l2){ex.meds.push(medTxtIt(it));ex.medsQ=medsQIt(ex.medsQ,it,it.q);}}
+      else items.push({mol:it.mol,pzas:it.q,fols:[p.folio],sucs:p.suc?[p.suc]:[],pzSuc:p.suc?{[p.suc]:it.q}:{},ml:mlIt,meds:it.l1&&it.l2?[medTxtIt(it)]:[],medsQ:medsQIt([],it,it.q)});
     }));
   (CP_MAT[pv]||[]).forEach(function(m){items.push({mol:m.mol,pzas:m.pzas,fols:[],sucs:[m.suc],pzSuc:{[m.suc]:m.pzas},ml:0,meds:[],medsQ:[],mat:true,uni:m.uni||''});});
   if(!items.length){alert(Object.keys(SEL_FUERA).length?'No hay ninguna moldura seleccionada de este proveedor.\nPalomea al menos una para poder pedir.':'No hay molduras pendientes de este proveedor');return;}
@@ -8046,9 +8083,10 @@ function pedirOrd(pv,modo){
   const coment=modo==='print'?(prompt('📝 Comentarios e instrucciones de envío (opcional):','')||''):'';
   // Abrir la ventana ANTES del guardado (si se abre después, el navegador la bloquea)
   const w=modo==='print'?window.open('','_blank'):null;
-  const orden={prov:pv,prov_nombre:PROVS[pv]||pv,fecha:new Date().toLocaleDateString('es-MX'),items:items.map(i=>({...i,fols:[...new Set(i.fols)]}))};
+  const orden={prov:pv,prov_nombre:PROVS[pv]||pv,fecha:new Date().toLocaleDateString('es-MX'),items:ocOrdenEns(items.map(i=>({...i,fols:[...new Set(i.fols)]})))};
   ocGuardarOUnir(orden)
   .then(d=>{
+    if(d&&d._cancel){try{rOrd();}catch(e){}return;}
     if(d&&d._unida){items.length=0;(d.items||[]).forEach(i=>items.push(i));}
     if(d.error)throw new Error(d.error);
     ORDENES.unshift(d);
@@ -11170,11 +11208,11 @@ function mzDiario(){
     var dL=L.filter(function(x){return String(x.fecha||'').slice(0,10)===f;}),en=0,sa=0;
     dL.forEach(function(x){var t=mzTipo(x),v=+x.monto||0;if(t==='E')en+=v;else if(t!=='T')sa+=v;});var tD=en-sa;
     var hoy=todayStr(),ay=new Date(hoy+'T12:00:00');ay.setDate(ay.getDate()-1);ay=dateStrLocal(ay);
-    var et=f===hoy?'<span style="background:#FBE7A1;color:'+MZ_C+';border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800">HOY</span>':f===ay?'<span style="background:rgba(255,255,255,.2);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800">AYER</span>':'';
+    var et=f===hoy?'<span style="background:'+MZ_C+';color:#fff;border-radius:999px;padding:0 8px;font-size:10.5px;font-weight:800">HOY</span>':f===ay?'<span style="border:1px solid '+MZ_C+';color:'+MZ_C+';border-radius:999px;padding:0 7px;font-size:10.5px;font-weight:800">AYER</span>':'';
     var fl=new Date(f+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});fl=fl.replace(',','');fl=fl.charAt(0).toUpperCase()+fl.slice(1);
-    h+='<div style="position:sticky;top:0;z-index:2;background:'+MZ_C+';color:#fff;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+
-      '<span style="display:flex;align-items:center;gap:8px">'+et+'<b style="font-size:14px">'+fl+'</b><span style="font-size:12px;opacity:.75">· '+dL.length+' movimiento'+(dL.length===1?'':'s')+'</span></span>'+
-      '<span style="display:flex;gap:12px;font-size:12px;align-items:center" class="mono"><span style="opacity:.85">↑ '+fmt(en)+'</span><span style="opacity:.85">↓ '+fmt(sa)+'</span><b style="background:#fff;color:'+(tD<0?'#B91C1C':'#047857')+';border-radius:999px;padding:2px 11px;font-size:12.5px">'+(tD<0?'−':'+')+fmt(Math.abs(tD))+'</b></span></div>';}
+    h+='<div style="position:sticky;top:0;z-index:2;background:#F7F7F8;color:'+MZ_C+';padding:4px 16px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+
+      '<span style="display:flex;align-items:center;gap:8px">'+et+'<b style="font-size:13px">'+fl+'</b><span style="font-size:11.5px;color:#6B7280">· '+dL.length+' movimiento'+(dL.length===1?'':'s')+'</span></span>'+
+      '<span style="display:flex;gap:12px;font-size:11.5px;align-items:center;color:#6B7280" class="mono"><span>↑ '+fmt(en)+'</span><span>↓ '+fmt(sa)+'</span><b style="color:'+(tD<0?'#B91C1C':'#047857')+';font-size:12.5px">'+(tD<0?'−':'+')+fmt(Math.abs(tD))+'</b></span></div>';}
     h+=mzFila(m);});
   var fl='border:1px solid #E5E7EB;background:#fff;border-radius:7px;width:30px;height:28px;font-size:15px;cursor:pointer;color:'+MZ_C;
   var pager='<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:7px 14px;font-size:12.5px;color:var(--text2)">'+(L.length?(MZ.pag*MZ_PP+1)+'–'+Math.min(L.length,(MZ.pag+1)*MZ_PP)+' de '+L.length:'')+
@@ -11470,6 +11508,8 @@ function cpLista(){
     var fols=[];if(r.o)(r.o.items||[]).forEach(function(i){(i.fols||[]).forEach(function(x){if(fols.indexOf(x)<0)fols.push(x);});});else if(r.items)r.items.forEach(function(i){(i.fols||[]).forEach(function(x){if(fols.indexOf(x)<0)fols.push(x);});});
     var falta=r.o?(r.o.items||[]).filter(function(i){return !i.rec;}).length:0,tot=r.o?(r.o.items||[]).length:0;
     var que=r.sv?'Servicios sin moldura · '+r.notas+' nota'+(r.notas===1?'':'s'):(fols.length?'Notas '+fols.slice(0,6).join(', ')+(fols.length>6?' +'+(fols.length-6):''):'Solo material')+(r.mat&&r.mat.length?' · + '+r.mat.length+' material':'')+(r.tipo==='pe'&&falta<tot?' · <b style="color:#854F0B">faltan '+falta+' de '+tot+'</b>':'');
+    var dupO=r.o&&r.tipo!=='pp'?ocDupDe(r.o):null;
+    if(dupO)que+=' · <b style="color:#A32D2D">posible duplicada de '+ptEsc(dupO.oc||'otra orden')+'</b>'+(soloMira()?'':' <button onclick="event.stopPropagation();cancelarOrd('+r.o.id+')" style="margin-left:6px;border:1px solid #A32D2D;background:#fff;color:#A32D2D;border-radius:6px;padding:1px 8px;font-size:11.5px;font-weight:700;cursor:pointer">Cancelar esta</button>');
     var fecha=r.tipo==='ll'&&r.recf?'llegó '+ptFec(r.recf).slice(0,5):r.tipo==='pp'?(r.dias?'espera '+r.dias+' d':'hoy'):ptFec(r.fecha).slice(0,5);
     var est=r.sv?'<span style="font-size:11px;font-weight:700;border-radius:10px;padding:2px 9px;background:#E6F1FB;color:#0C447C">Por ver</span>':cpBadge(r.tipo,r.dias);
     return '<div onclick="CP.open=\''+cpK(k)+'\';cpPinta()" style="cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) 70px 90px 110px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F3EDF0" onmouseover="this.style.background=\'#FAF7F8\'" onmouseout="this.style.background=\'\'">'+
@@ -13143,6 +13183,23 @@ function fgClPinta(){
 }
 function fgAbrePed(id,fo){try{go('ped');PZ.tab='to';PZ.q=fo;PZ.pag=0;PZ.sel=id||null;pzPinta();}catch(e){}}
 
+
+// ═══ Molduras ensambladas (Servimarco) ═══
+var ENS=null;   // {i: índice de la moldura base en cart, cm: cm por lado}
+function ensEsServi(pv){return /servi|^sv$/i.test(String(pv||''))||/servi/i.test(String((typeof PROVS!=='undefined'&&PROVS[pv])||''));}
+function ensPuede(x){return x&&!x.ens&&!x.esServicio&&x.mid&&ensEsServi(x.prov);}
+function ensPonMedidas(){
+  if(!ENS||!cart[ENS.i])return;var pa=cart[ENS.i],a=(+pa.l1||0)+2*ENS.cm,b=(+pa.l2||0)+2*ENS.cm;
+  var cv=function(v){return cotUnit==='pulg'?+(v/2.54).toFixed(2):+v.toFixed(1);};
+  var e1=document.getElementById('l1'),e2=document.getElementById('l2'),q=document.getElementById('qty');
+  if(e1)e1.value=cv(a);if(e2)e2.value=cv(b);if(q)q.value=pa.q||1;
+  try{calcMR();}catch(e){}
+}
+function ensIniciar(i){
+  if(!cart[i])return;ENS={i:i,cm:2};try{QT.arm=true;}catch(e){}
+  qtPinta();setTimeout(function(){ensPonMedidas();var e=document.getElementById('mol-q');if(e){e.value='';e.focus();}},80);
+}
+function ensCm(v){if(!ENS)return;ENS.cm=parseFloat(v)||0;ensPonMedidas();var t=document.querySelector('#qt-arm-slot div div');}
 // ═══ MOLDURAS TOMADAS DE STOCK ════════════════════════════════════════════════
 // Si una moldura de una nota ya la teníamos, se marca "de stock": sale de pendientes
 // sin crear OC (no gasta folio ni aparece en la hoja de facturas). Se guarda aparte.
