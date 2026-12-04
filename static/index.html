@@ -1619,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 4-dic · cotizar: molduras ensambladas</div>
+    <div class="sb-ver">versión 4-dic · facturas: editar y ligar a nota</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -10816,7 +10816,7 @@ function fzEMTabla(L){
         '<td style="font-size:11.5px;color:var(--text2)" title="'+ptEsc(fol.join(', '))+'">'+(fol.length>2?ptEsc(fol.slice(0,2).join(', '))+' +'+(fol.length-2):ptEsc(fol.join(', ')))+'</td>'+
         '<td class="mono" style="text-align:right">'+fmt(+f.total||0)+'</td><td>'+fzEstado(f)+'</td>'+
         '<td><span onclick="facToggleMetodo('+x.i+')" title="Clic para cambiar PUE/PPD" style="cursor:pointer;font-size:11px;font-weight:700;color:var(--text2);border:1px solid var(--border);border-radius:6px;padding:1px 7px">'+facMetodo(f)+'</span></td>'+
-        '<td style="text-align:right"><a href="#" title="Eliminar factura" onclick="delFac('+x.i+');return false" style="color:var(--text3);text-decoration:none">🗑</a></td></tr>'+comps;}).join('')+'</tbody></table></div>';
+        '<td style="text-align:right;white-space:nowrap"><a href="#" title="Editar factura" onclick="FG.edit='+x.i+';fzPinta();return false" style="color:#6E4157;text-decoration:none;font-weight:700;margin-right:10px">✎</a><a href="#" title="Eliminar factura" onclick="delFac('+x.i+');return false" style="color:var(--text3);text-decoration:none">🗑</a></td></tr>'+(FG.edit===x.i?fgEditFila(x.i):'')+comps;}).join('')+'</tbody></table></div>';
 }
 function fzPintaEM(){var b=document.getElementById('fz-em-body');if(!b){fzPinta();return;}
   var tmp=document.createElement('div');tmp.innerHTML=fzEM();var nb=tmp.querySelector('#fz-em-body');b.innerHTML=nb?nb.innerHTML:'';}
@@ -13177,9 +13177,84 @@ function fgClPinta(){
       '<div class="fg-clt fg-clh"><span>Nota</span><span>Fecha</span><span style="text-align:right">Total</span><span style="text-align:right">Debe</span><span>Factura</span></div>';
     g.peds.slice(0,40).forEach(function(x){var p=x.p,e=x.e,d=+p.rest||0;
       h+='<div class="fg-clt"><a href="#" onclick="fgAbrePed('+(+p.id||0)+',\''+fzK(p.folio)+'\');return false"><b>'+ptEsc(p.folio)+'</b></a><span>'+fgFC(p.fecha)+'</span><span class="mono" style="text-align:right">'+fmt(+p.total||0)+'</span><span class="mono" style="text-align:right;color:'+(d>0.5?'#A32D2D':'#5F5E5A')+'">'+(d>0.5?fmt(d):'—')+'</span>'+
-        '<span><span class="fg-chp" style="background:'+e.bg+';color:'+e.c+(e.F.length?';cursor:pointer" onclick="FZ.q=\''+fzK(e.F[0].num)+'\';fgVer(\'em\')"':'"')+'>'+ptEsc(e.t)+'</span></span></div>';});
+        '<span><span class="fg-chp" style="background:'+e.bg+';color:'+e.c+(e.F.length?';cursor:pointer" onclick="FZ.q=\''+fzK(e.F[0].num)+'\';fgVer(\'em\')"':'"')+'>'+ptEsc(e.t)+'</span>'+((e.k==='pf'||e.k==='sr'||e.k==='par')?' <a href="#" onclick="FG.lig=FG.lig===\''+fzK(p.folio)+'\'?null:\''+fzK(p.folio)+'\';fzPinta();return false" style="font-size:11.5px;color:#6E4157;font-weight:700;margin-left:4px">¿Ya tiene factura?</a>':'')+'</span></div>'+(FG.lig===p.folio?fgLigarPanel(p):'');});
     h+='</div>';});
   return h+'</div>';
+}
+
+// ═══ Editar una factura (Emitidas) y ligar una factura a una nota (Por cliente) ═══
+// La API no guarda cambios de notas/monto con PUT: se reemplaza (DELETE + POST) conservando complementos.
+function fgCubre(folios,mo){var ps=folios.map(function(fo){return (pedidos||[]).find(function(p){return p.folio===fo;});}),tot=ps.reduce(function(a,p){return a+(p?(+p.total||0):0);},0),c={};
+  folios.forEach(function(fo,j){var p=ps[j];c[fo]=folios.length===1||!tot?Math.round(mo/(folios.length||1)*100)/100:Math.round(mo*((p?+p.total:0)||0)/tot*100)/100;});return c;}
+function fgFacReemplazar(i,nueva,msg){
+  var f=FACTURAS[i];if(!f)return Promise.resolve();
+  var paso=f.id?fetch('/api/facturas/'+f.id,{method:'DELETE',credentials:'include'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);}):Promise.resolve();
+  return paso.then(function(){return fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(nueva)});})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){FACTURAS[i]=d&&d.id?d:nueva;logActivity('Editó factura',msg);fzToast('✓ '+msg);FG.edit=null;FG.lig=null;fzPinta();})
+    .catch(function(e){alert('⚠️ No se terminó de guardar ('+e.message+'). Revisa Emitidas antes de reintentar.');fzPinta();});
+}
+function fgEditFila(i){
+  var f=FACTURAS[i],st='padding:4px 7px;font-size:12px;border:1px solid #C9CCD2;border-radius:6px';
+  return '<tr style="background:#F7F7F8"><td colspan="8"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:6px 2px;font-size:11.5px;color:#4B5563">'+
+    '<label>No. factura<br><input id="fe-num" value="'+ptEsc(f.num)+'" style="'+st+';width:90px"></label>'+
+    '<label>Fecha<br><input id="fe-fec" type="date" value="'+ptEsc(String(f.fecha||'').slice(0,10))+'" style="'+st+'"></label>'+
+    '<label>Monto<br><input id="fe-mon" value="'+(+f.total||0).toFixed(2)+'" style="'+st+';width:100px"></label>'+
+    '<label>RFC<br><input id="fe-rfc" value="'+ptEsc(f.rfc||'')+'" style="'+st+';width:130px"></label>'+
+    '<label>Método<br><select id="fe-met" style="'+st+'"><option'+(facMetodo(f)==='PUE'?' selected':'')+'>PUE</option><option'+(facMetodo(f)==='PPD'?' selected':'')+'>PPD</option></select></label>'+
+    '<label style="flex:1;min-width:160px">Notas que ampara (separadas por coma)<br><input id="fe-fol" value="'+ptEsc((f.folios||[]).join(', '))+'" style="'+st+';width:100%"></label>'+
+    '<button class="fg-b" onclick="fgEditGuardar('+i+')">Guardar</button><a href="#" onclick="FG.edit=null;fzPinta();return false" style="color:#6B7280">cancelar</a></div></td></tr>';
+}
+function fgEditGuardar(i){
+  var f=FACTURAS[i];if(!f)return;var g=function(id){return (document.getElementById(id)||{}).value||'';};
+  var num=g('fe-num').trim(),fe=g('fe-fec'),mo=Math.round((parseFloat(g('fe-mon').replace(/[^0-9.]/g,''))||0)*100)/100,rfc=g('fe-rfc').trim().toUpperCase(),met=g('fe-met')||'PUE';
+  var fol=g('fe-fol').split(/[,\s]+/).map(function(x){return x.trim();}).filter(Boolean);
+  if(!num||!/^\d{4}-\d{2}-\d{2}$/.test(fe)||mo<=0||!fol.length){alert('Revisa número, fecha, monto y notas.');return;}
+  var noEx=fol.filter(function(fo){return !(pedidos||[]).some(function(p){return p.folio===fo;});});
+  if(noEx.length&&!confirm('No encuentro la nota '+noEx.join(', ')+' en la plataforma. ¿Guardar así?'))return;
+  if(num!==f.num&&FACTURAS.some(function(x,j){return j!==i&&normNom(x.num)===normNom(num);})&&!confirm('Ya existe otra factura '+num+'. ¿Guardar de todos modos?'))return;
+  if(!fgCierreOk(fe)||(String(f.fecha).slice(0,7)!==fe.slice(0,7)&&!fgCierreOk(f.fecha)))return;
+  var comp=Object.assign({},f.comp||{});comp._cubre=fgCubre(fol,mo);
+  fgFacReemplazar(i,{num:num,rfc:rfc,fecha:fe,folios:fol,total:mo,metodo:met,comp:comp},'Factura '+num+' actualizada');
+}
+// Ligar una nota que dice "Por facturar" con una factura que ya existe
+function fgLigarPanel(p){
+  var n=normNom(p.cli),rfc=fzRfcDe(p.cli),C=[];
+  FACTURAS.forEach(function(f,i){if((f.folios||[]).indexOf(p.folio)>=0)return;var mio=(rfc&&f.rfc&&f.rfc.toUpperCase()===rfc.toUpperCase())||(f.folios||[]).some(function(fo){var q=(pedidos||[]).find(function(x){return x.folio===fo;});return q&&normNom(q.cli)===n;});if(mio)C.push({f:f,i:i});});
+  C.sort(function(a,b){return String(b.f.fecha).localeCompare(String(a.f.fecha));});
+  var h='<div style="grid-column:1/-1;background:#F7F7F8;border-radius:9px;padding:10px 12px;margin:2px 0 6px;font-size:12.5px">';
+  h+=C.length?'<div style="color:#4B5563;margin-bottom:6px">Facturas de '+ptEsc(p.cli)+' · elige la que ampara la nota '+ptEsc(p.folio)+':</div>'+C.slice(0,8).map(function(x){var f=x.f;
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #E5E7EB;flex-wrap:wrap"><span><b class="mono">F. '+ptEsc(f.num)+'</b> · '+ptFec(f.fecha)+' · '+fmt(+f.total||0)+' · notas '+ptEsc((f.folios||[]).join(', ')||'—')+'</span><button class="fg-b fg-b2" onclick="fgLigar('+x.i+',\''+fzK(p.folio)+'\')">Ligar a esta</button></div>';}).join('')
+    :'<div style="color:#4B5563;margin-bottom:6px">No encontré facturas de '+ptEsc(p.cli)+'.</div>';
+  h+='<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><span style="color:#4B5563">¿Otra?</span><input id="fl-num" placeholder="No. de factura" style="width:120px;padding:4px 8px;font-size:12px;border:1px solid #C9CCD2;border-radius:6px"><button class="fg-b fg-b2" onclick="fgLigarNum(\''+fzK(p.folio)+'\')">Buscar o registrar</button><a href="#" onclick="FG.lig=null;fzPinta();return false" style="color:#6B7280;margin-left:auto">cerrar</a></div></div>';
+  return h;
+}
+function fgLigar(i,folio){
+  var f=FACTURAS[i];if(!f)return;var fol=(f.folios||[]).concat([folio]);
+  var noEx=(f.folios||[]).filter(function(fo){return !(pedidos||[]).some(function(p){return p.folio===fo;});});
+  if(noEx.length&&noEx.length===(f.folios||[]).length){
+    if(confirm('La factura '+f.num+' dice nota '+noEx.join(', ')+', que no existe en la plataforma (seguro se escribió mal).\n\n¿Cambiarla por la nota '+folio+'?'))fol=[folio];
+    else if(!confirm('¿Agregar la nota '+folio+' a la factura '+f.num+' sin quitar la '+noEx.join(', ')+'?'))return;
+  }
+  var unica=!(f.folios||[]).length||fol.length===1;
+  if(!unica&&!confirm('La factura '+f.num+' ya ampara la nota '+(f.folios||[]).join(', ')+'.\n\n¿Agregarle también la '+folio+'? (el monto de la factura se reparte entre las notas)'))return;
+  var comp=Object.assign({},f.comp||{});comp._cubre=fgCubre(fol,+f.total||0);
+  fgFacReemplazar(i,{num:f.num,rfc:f.rfc||'',fecha:f.fecha,folios:fol,total:+f.total||0,metodo:facMetodo(f),comp:comp},'Nota '+folio+' ligada a la factura '+f.num);
+}
+function fgLigarNum(folio){
+  var num=((document.getElementById('fl-num')||{}).value||'').trim();if(!num){alert('Escribe el número de factura.');return;}
+  var i=FACTURAS.findIndex(function(f){return normNom(f.num)===normNom(num);});
+  if(i>=0){fgLigar(i,folio);return;}
+  var p=(pedidos||[]).find(function(x){return x.folio===folio;});
+  var mo=prompt('La factura '+num+' no está registrada. Para registrarla con la nota '+folio+':\n\nMonto como viene en Aspel:',p?(+p.total||0).toFixed(2):'');if(mo===null)return;
+  var fe=prompt('Fecha de la factura (AAAA-MM-DD):',todayStr());if(fe===null)return;
+  mo=Math.round((parseFloat(String(mo).replace(/[^0-9.]/g,''))||0)*100)/100;if(mo<=0||!/^\d{4}-\d{2}-\d{2}$/.test(fe)){alert('Revisa el monto y la fecha.');return;}
+  if(!fgDupOk([folio],mo,num)||!fgCierreOk(fe))return;
+  var nueva={num:num,rfc:p?fzRfcDe(p.cli):'',fecha:fe,folios:[folio],total:mo,metodo:'PUE',comp:{_cubre:fgCubre([folio],mo)}};
+  fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(nueva)})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){FACTURAS.push(d&&d.id?d:nueva);logActivity('Registró factura',num+' · nota '+folio);fzToast('✓ Factura '+num+' registrada con la nota '+folio);FG.lig=null;fzPinta();})
+    .catch(function(e){alert('⚠️ No se guardó ('+e.message+').');});
 }
 function fgAbrePed(id,fo){try{go('ped');PZ.tab='to';PZ.q=fo;PZ.pag=0;PZ.sel=id||null;pzPinta();}catch(e){}}
 
