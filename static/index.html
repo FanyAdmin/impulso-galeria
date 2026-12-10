@@ -1619,7 +1619,7 @@ tr:hover .ent-edit{opacity:1}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 4-dic · facturas: editar y ligar a nota</div>
+    <div class="sb-ver">versión 10-dic · pez: informe día por día</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -12268,6 +12268,7 @@ function tsDiasSeg(desde,hasta){var L=[],d=new Date(desde+'T12:00:00'),h=new Dat
 function tsProxSeg(){var d=new Date(todayStr()+'T12:00:00');for(var i=0;i<8;i++){d.setDate(d.getDate()+1);var f=dateStrLocal(d);if(tsEsSeg(f))return f;}return '';}
 function tsSegHoy(id){var L=(TS_SEGUI.log||{})[id]||[],hoy=todayStr();return L.filter(function(s){return s.f===hoy;}).pop()||null;}
 function tsSegUlt(id){var L=(TS_SEGUI.log||{})[id]||[];return L.length?L[L.length-1]:null;}
+function tsAtDia(id,d){if(((TS_SEGUI.log||{})[id]||[]).some(function(s){return s.f===d;}))return true;return (TS_SEG.mov||{})[id]===d;}
 function tsAtendida(id){var hoy=todayStr();return !!tsSegHoy(id)||(TS_SEG.mov||{})[id]===hoy;}
 function tsPeces(L){
   var hoy=todayStr(),P=TS_SEG.pez,cambio=false,M=TS_SEG.mov=TS_SEG.mov||{};
@@ -12295,7 +12296,8 @@ function tsPeces(L){
     var m=0,racha=0,muertes={},cum=0,tot=0,hoyR=null;
     tsDiasSeg(desde,hoy).forEach(function(d){
       var r=(P.dias[d]||{})[b];if(r&&!Array.isArray(r.r))r=null;
-      var ok=r?(r.r.length===0||(r.t||[]).length>=r.r.length):false;
+      if(r)r={r:r.r,t:r.r.filter(function(id){return (r.t||[]).indexOf(id)>=0||tsAtDia(id,d);})};
+      var ok=r?(r.r.length===0||r.t.length>=r.r.length):false;
       if(d===hoy){hoyR=r||{r:[],t:[]};if(!ok)return;}   // hoy todavía no cuenta como falta
       if(d.slice(0,7)===mes){tot++;if(ok)cum++;}
       if(ok){m=0;racha++;}else{m++;racha=0;if(m===3)muertes[d.slice(0,7)]=(muertes[d.slice(0,7)]||0)+1;}
@@ -12306,6 +12308,45 @@ function tsPeces(L){
   });
   if(cambio)tsGuardarSeg();
   return R;
+}
+
+// ═══ Informe del pez: día por día, qué notas faltaron ═══
+function tsInfDatos(b){
+  var P=TS_SEG.pez||{},hoy=todayStr(),desde=(P.v2&&P.v2>(P.inicio||''))?P.v2:(P.inicio||hoy),D=[],m=0;
+  tsDiasSeg(desde,hoy).forEach(function(d){
+    var r=((P.dias||{})[d]||{})[b];if(r&&!Array.isArray(r.r))r=null;
+    if(!r){D.push({d:d,sin:true,ok:false,hoy:d===hoy});if(d!==hoy)m++;return;}
+    var at=r.r.filter(function(id){return (r.t||[]).indexOf(id)>=0||tsAtDia(id,d);}),fal=r.r.filter(function(id){return at.indexOf(id)<0;});
+    var ok=!r.r.length||!fal.length;D.push({d:d,r:r.r,at:at,fal:fal,ok:ok,hoy:d===hoy});
+    if(d===hoy&&!ok)return;m=ok?0:m+1;});
+  return {D:D.reverse(),m:m,desde:desde};
+}
+function tsInfAbrir(b){
+  var I=tsInfDatos(b),nom=((TS_SEG.pez||{}).nom||{})[b]||(b==='J'?'Burbuja':'Perla'),suc=b==='J'?'Jardines':'Zibata';
+  var ped=function(id){return (pedidos||[]).find(function(p){return p.id===id||String(p.id)===String(id);});};
+  var dn=function(d){var x=new Date(d+'T12:00:00');return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][x.getDay()]+' '+x.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][x.getMonth()];};
+  var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-size:18px;font-weight:800;color:#1F1F1F">Informe de '+ptEsc(nom)+' · '+suc+'</div>'+
+    '<div style="font-size:12.5px;color:#4B5563;margin-top:3px">Cuenta lunes, miércoles y viernes. El día se cumple si TODAS las notas que estuvieron rojas ese día tuvieron seguimiento ese mismo día (Di seguimiento, o la nota cambió de etapa). 3 faltas seguidas = se muere.</div></div>'+
+    '<a href="#" onclick="document.getElementById(\'ts-inf\').remove();return false" style="font-size:22px;color:#6B7280;text-decoration:none;line-height:1">✕</a></div>'+
+    '<div style="margin:12px 0;padding:10px 12px;border-radius:10px;background:'+(I.m>=3?'#A32D2D':I.m?'#854F0B':'#0F6E56')+';color:#fff;font-weight:700;font-size:13.5px">'+
+      (I.m>=3?'Lleva '+I.m+' días de seguimiento sin cumplir seguidos: por eso está muerto. Revive el próximo día que cumplan.':I.m?'Lleva '+I.m+' falta'+(I.m===1?'':'s')+' seguida'+(I.m===1?'':'s')+'. Con 3 se muere.':'Al día: el último día de seguimiento se cumplió.')+'</div>';
+  if(!I.D.length)h+='<div style="font-size:13px;color:#6B7280">Todavía no hay días de seguimiento registrados.</div>';
+  I.D.forEach(function(x){
+    var col=x.hoy&&!x.ok?'#185FA5':x.ok?'#0F6E56':'#A32D2D',et=x.hoy&&!x.ok?'HOY · en curso':x.ok?'CUMPLIDO':'FALTA';
+    h+='<div style="border:1px solid #E5E7EB;border-left:4px solid '+col+';border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:8px">'+
+      '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:14px;color:#1F1F1F;text-transform:capitalize">'+dn(x.d)+'</b><span style="font-size:11.5px;font-weight:800;color:'+col+'">'+et+'</span></div>';
+    if(x.sin)h+='<div style="font-size:12.5px;color:#4B5563;margin-top:4px">Nadie abrió la plataforma ese día, así que no se registró ningún seguimiento.</div>';
+    else{
+      h+='<div style="font-size:12.5px;color:#4B5563;margin-top:4px">'+(x.r.length?x.r.length+' nota'+(x.r.length===1?'':'s')+' roja'+(x.r.length===1?'':'s')+' · <b style="color:#0F6E56">'+x.at.length+' atendida'+(x.at.length===1?'':'s')+'</b>'+(x.fal.length?' · <b style="color:#A32D2D">faltaron '+x.fal.length+'</b>':''):'Sin notas rojas ese día.')+'</div>';
+      if(x.fal.length)h+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">'+x.fal.map(function(id){var p=ped(id);return '<span style="background:#F3F4F6;border-radius:6px;padding:3px 8px;font-size:12px;color:#1F1F1F"><b>'+(p?ptEsc(p.folio):'#'+id)+'</b>'+(p?' '+ptEsc(String(p.cli||'').slice(0,22)):'')+'</span>';}).join('')+'</div>';
+    }
+    h+='</div>';});
+  var ov=document.getElementById('ts-inf');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='ts-inf';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto';
+  ov.onclick=function(e){if(e.target===ov)ov.remove();};
+  ov.innerHTML='<div style="background:#fff;border-radius:14px;max-width:640px;width:100%;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)">'+h+'</div>';
+  document.body.appendChild(ov);
 }
 // El acuario
 function tsPezSVG(st,w){
@@ -12345,7 +12386,7 @@ function tsPecera(f,w,chica){
   if(f.st==='sucia')chips.push(['#C2410C','si falta el próximo, se muere']);
   chips.push(f.mMes?['#A32D2D',f.mMes+' muerte'+(f.mMes===1?'':'s')+' este mes']:['#185FA5','0 muertes este mes']);
   return '<div class="pz-card'+(chica?' chica':'')+(f.st==='muerto'?' muerto':'')+'"><div class="pz-hd"><div><div class="pz-suc">'+suc+'</div><a href="#" class="pz-nom" onclick="tsNombrar(\''+f.b+'\');return false" title="Cambiar el nombre">'+ptEsc(f.nom)+'</a></div>'+(chica?'':'<div style="margin-left:auto">'+tsAnillo(f)+'</div>')+'</div>'+
-    '<div class="pz-tank">'+tsPezSVG(f.st,w)+'</div><div class="pz-tx"><div class="pz-t">'+T.t+'</div>'+(chica?'':'<div class="pz-r">'+T.r+'</div><div class="pz-chips">'+chips.map(function(c){return '<span style="background:'+c[0]+'">'+c[1]+'</span>';}).join('')+'</div>')+'</div></div>';
+    '<div class="pz-tank">'+tsPezSVG(f.st,w)+'</div><div class="pz-tx"><div class="pz-t">'+T.t+'</div>'+(chica?'':'<div class="pz-r">'+T.r+'</div><div class="pz-chips">'+chips.map(function(c){return '<span style="background:'+c[0]+'">'+c[1]+'</span>';}).join('')+'</div><a href="#" onclick="tsInfAbrir(\''+f.b+'\');return false" style="display:inline-block;margin-top:8px;color:#fff;font-size:12px;font-weight:700;text-decoration:underline">📋 Ver informe día por día</a>')+'</div></div>';
 }
 function tsMini(R){
   var el=document.getElementById('sb-pez');if(!el)return;
