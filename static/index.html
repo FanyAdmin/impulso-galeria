@@ -1017,7 +1017,7 @@ tr:hover .ent-edit{opacity:1}
    en rosa palo, y cada cuenta con su puntito de color. */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap');
 :root{
-  --ciruela:#5C1424;--ciruela-d:#47101C;--ciruela-l:#F8E9EE;
+  --ciruela:#5C1424;--ciruela-d:#47101C;--ciruela-l:#F4F2F2;
   --borgona:#9B2C3F;--borgona-l:#FBF1F3;
   --border:#EEE7E9;--border2:#E3D9DC;
   --text:#1F1A1C;--text2:#5E5357;--text3:#8B7F82;
@@ -1045,8 +1045,46 @@ body{background:#fff;color:var(--text)}
 .kpz .c{font-size:11px;margin-top:2px}
 .kpz.on{background:var(--ciruela);border-color:var(--ciruela);color:#fff}
 .kpz.on .l,.kpz.on .c{color:#E9C6D2}
-.lect{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 14px;background:#FBF4F6;border-left:3px solid var(--ciruela);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.5}
+.lect{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 14px;background:#F7F6F6;border-left:3px solid var(--ciruela);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.5}
 .cta-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;flex:none}
+/* ── EQUIPO (RH unificado) ── */
+.eq-bar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:0 0 16px}
+.eq-t{cursor:pointer;padding:8px 12px;font-size:13px;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.eq-t.on{color:#5C1424;font-weight:600;border-bottom-color:#5C1424}
+.eq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.eq-gs{font-size:12px;color:var(--text3);line-height:1.45}
+.eq-b{border:1px solid var(--border2);background:#fff;border-radius:7px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--text);white-space:nowrap}
+.eq-b:hover{border-color:#5C1424;color:#5C1424}.eq-bp{background:#5C1424;border-color:#5C1424;color:#fff}.eq-bp:hover{color:#fff;background:#47101C}
+.eq-hero{background:#5C1424;color:#fff;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1.4fr .6fr 1fr auto;gap:18px;align-items:center;margin-bottom:18px}
+.eq-hl{font-size:12px;opacity:.75}.eq-hn{font-family:var(--serif,serif);font-size:30px;font-weight:600;line-height:1.15}
+.eq-hb{background:#fff;color:#5C1424;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.eq-sec{font-family:var(--serif,serif);font-size:20px;font-weight:600;margin:6px 0 8px}
+.eq-urge{display:grid;gap:6px;margin-bottom:16px}
+.eq-u{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--border);border-radius:0 10px 10px 0;border-left:3px solid #C9C2C4;background:#fff;font-size:13px}
+.eq-u.n3{border-left-color:#5C1424}.eq-u.n3 b{color:#5C1424}.eq-u.n2{border-left-color:#9B6B76}
+.eq-pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.eq-p{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:13px}
+.eq-pn{width:28px;height:28px;border-radius:50%;background:#F4F2F2;color:#5C1424;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.eq-p.ok .eq-pn{background:#5C1424;color:#fff}
+.eq-gafs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.eq-gaf{border:1px solid var(--border);border-radius:14px;background:#fff;padding:16px;text-align:center;cursor:pointer;transition:border-color .15s}
+.eq-gaf:hover,.eq-gaf.on{border-color:#5C1424}.eq-gaf.on{box-shadow:inset 0 -3px 0 #5C1424}
+.eq-ring{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.eq-ring span{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif,serif);font-size:19px;font-weight:600;color:#5C1424}
+.eq-gn{font-weight:600;font-size:14px}
+.eq-gk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 8px;padding-top:10px;border-top:1px solid var(--border)}
+.eq-gk b{display:block;font-size:14px}.eq-gk span{font-size:11px;color:var(--text3)}
+.eq-ok{font-size:11.5px;color:var(--text2)}.eq-pp{font-size:11.5px;color:#5C1424;font-weight:600}
+.eq-exp{border:1px solid #5C1424;border-radius:14px;background:#fff;padding:16px 18px;margin-bottom:12px}
+.eq-exph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.eq-expn{font-family:var(--serif,serif);font-size:24px;font-weight:600}
+.eq-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq-ct{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5C1424;font-weight:700;margin-bottom:6px}
+.eq-f{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #F1EEEF;font-size:12.5px}
+.eq-f i{display:block;font-style:normal;font-size:11px;color:var(--text3)}.eq-f b{white-space:nowrap}
+.eq-lk{cursor:pointer}.eq-lk:hover span{color:#5C1424}
+.eq-sub{font-size:11.5px;color:var(--text3);margin:10px 0 2px}
+@media(max-width:900px){.eq-hero{grid-template-columns:1fr 1fr}.eq-pasos,.eq-cols{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1656,7 +1694,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 11-dic · pedidos: intercambios</div>
+    <div class="sb-ver">versión 11-dic · equipo (recursos humanos unificado)</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -1694,6 +1732,7 @@ body{background:#fff;color:var(--text)}
   <div class="sb-item owner-only" style="display:none" onclick="go('activity');clearActivityBadge()" id="nav-activity">🔔 Actividad <span id="activity-badge" style="background:#dc2626;color:white;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span></div>
 
   <div class="sb-section admin-only" style="display:none">Recursos Humanos</div>
+  <div class="sb-item admin-only" style="display:none" onclick="go('eq')" id="nav-eq">👥 Equipo</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('rh')" id="nav-rh">👥 Empleados</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('asist')" id="nav-asist">📅 Asistencias</div>
   <div class="sb-item admin-only" style="display:none" onclick="go('nom')" id="nav-nom">💵 Nomina semanal</div>
@@ -2523,6 +2562,7 @@ body{background:#fff;color:var(--text)}
   </div></div>
 </div>
 <!-- EMPLEADOS -->
+<div class="page" id="page-eq"><div id="eq-root"></div></div>
 <div class="page" id="page-rh">
   <div class="ph"><div><div class="ph-title">Empleados</div></div><button class="btn btn-p" onclick="openAddEmp()">+ Agregar</button></div>
   <div class="tw"><table class="tbl"><thead><tr><th>Nombre</th><th>Puesto</th><th>Sucursal</th><th>Ingreso</th><th>Salario semanal</th><th>Antiguedad</th><th></th></tr></thead><tbody id="emp-body"></tbody></table></div>
@@ -3038,7 +3078,7 @@ function doLogin(){
         'nav-cat',                                                                                   // Catálogo
         'nav-dash','nav-mov','nav-cxp','nav-er','nav-ban','nav-fac',                                 // Admin
         'nav-conban','nav-rev',                                                                      // Auditoría
-        'nav-asist','nav-nom'                                                                        // Recursos Humanos
+        'nav-eq'                                                                                     // Recursos Humanos (Equipo)
       ];
       document.querySelectorAll('.sb-item').forEach(function(el){
         el.style.display=(ADMIN_MENU.indexOf(el.id)>=0)?'':'none';
@@ -3065,7 +3105,7 @@ function doLogin(){
         'nav-cxc',               // cuánto nos deben
         'nav-cxp',               // cuánto debemos
         'nav-ped',               // el pulso diario (solo lectura con el 👁)
-        'nav-com',               // lo que cuesta el equipo
+        'nav-eq',                // el equipo (nómina, comisiones, vacaciones)
         'nav-activity'           // quién cambió qué
       ];
       aplicarMenuDueno(false);
@@ -3078,7 +3118,7 @@ function doLogin(){
       ['nav-pend','nav-ord'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='';});
     }
     // Pantallas retiradas: no se muestran a nadie (se esconden, no se borran)
-    ['nav-cal','nav-hoy','nav-cuadre','nav-audit2','nav-rec'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+    ['nav-cal','nav-hoy','nav-cuadre','nav-audit2','nav-rec','nav-rh','nav-asist','nav-nom','nav-com','nav-lft'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
     // Revisión de notas: solo la dueña, la dirección y admin
     (function(){var r=document.getElementById('nav-rev');if(r&&['owner','admin','dueno'].indexOf(u.role)<0)r.style.display='none';})();
     // Una sección solo se ve si le quedó al menos un renglón visible
@@ -3334,8 +3374,9 @@ function go(id){
   document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   const nav=document.getElementById('nav-'+id);if(nav)nav.classList.add('active');
+  if(['eq','rh','asist','nom','com','lft'].indexOf(id)>=0){var _ne=document.getElementById('nav-eq');if(_ne)_ne.classList.add('active');try{eqBarPon(id);}catch(e){}}
   ({ped:rPed2,cxc:rCxC2,dia:()=>{cargarMapaCta().then(rDia);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
-    rh:rEmps,asist:()=>{initAsistSels();rAsist();},nom:()=>{initNomSems();cargarNomPagos().then(rNom);},
+    eq:rEq,rh:rEmps,asist:()=>{initAsistSels();rAsist();},nom:()=>{initNomSems();cargarNomPagos().then(rNom);},
     lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
   })[id]?.();
   if(id==='cot'){try{qtPinta();}catch(e){console.error(e);}}
@@ -11131,7 +11172,7 @@ function rPed2(){pzPinta();if(PZ.vieja)rPed();}
 //   una entrada repartida = lo que regresó. En sobres de inversión con palabra
 //   (ej. "bastidor") también cuentan las piezas vendidas en notas desde 'desde'.
 var MZ={tab:'di',sel:null,modo:'det',mes:'',pag:0,tipo:'',cta:'',cat:'',q:'',sob:null,_ini:false,_last0:null};
-var MZ_C='#5C1424',MZ_L='#F8E9EE',MZ_PP=60;
+var MZ_C='#5C1424',MZ_L='#F4F2F2',MZ_PP=60;
 var SOB={lista:[],rep:{}},_sobOk=false;
 function mzEsc(s){return ptEsc(s);}
 function mzK(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
@@ -11189,7 +11230,7 @@ function mzInit(){
   var tp=document.getElementById('mv-ter-panel');if(tp)document.getElementById('mz-guarda').appendChild(tp);
 }
 // Cada cuenta con su puntito: Inbursa azul, HSBC rosa, Efectivo dorado
-function mzCtaCol(c){c=String(c||'').toLowerCase();if(/inbursa/.test(c))return '#7FA6D6';if(/hsbc/.test(c))return '#D88BA3';if(/efectivo|caja/.test(c))return '#D2A866';if(/tdc|tarjeta/.test(c))return '#9B8FC9';return '#B8AEB1';}
+function mzCtaCol(c){c=String(c||'').toLowerCase();if(/inbursa/.test(c))return '#7FA6D6';if(/hsbc/.test(c))return '#B3394C';if(/efectivo|caja/.test(c))return '#D2A866';if(/tdc|tarjeta/.test(c))return '#9B8FC9';return '#B8AEB1';}
 function mzCtaDot(c){if(!c)return '';return '<span title="'+mzEsc(c)+'" style="display:inline-flex;align-items:center;overflow:hidden;text-overflow:ellipsis"><i class="cta-dot" style="background:'+mzCtaCol(c)+'"></i>'+mzEsc(c)+'</span>';}
 function mzKpis(){
   var m=mzMes(),V=mzVisibles().filter(function(x){return mzEnPer(x.fecha);});
@@ -17034,6 +17075,134 @@ function genReciboNom(empId,sv,ap,faltas,desc){
 }
 
 // === LFT ===
+// ═══ EQUIPO ═════════════════════════════════════════════════════════════════
+// Un solo lugar para Recursos Humanos. Resumen (lo que urge, la semana en 3
+// pasos, expediente de cada persona) + pestañas que llevan a las pantallas de
+// siempre (Asistencias, Nómina, Comisiones, Calculadora, Personal). El recibo
+// de nómina NO cambia: se sigue generando desde Nómina semanal.
+var EQ={sel:null},EQ_C='#5C1424';
+var EQ_PAGS=[['eq','Resumen',''],['asist','Asistencias',''],['nom','Nómina',''],['com','Comisiones','o'],['lft','Vacaciones y cálculos','o'],['rh','Personal','']];
+function eqBar(act){
+  var own=esOwnerCU();
+  return '<div class="eq-bar">'+EQ_PAGS.filter(function(x){return own||x[2]!=='o';}).map(function(x){
+    return '<span class="eq-t'+(x[0]===act?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</span>';}).join('')+'</div>';
+}
+function eqBarPon(id){
+  var pg=document.getElementById('page-'+id);if(!pg||id==='eq')return;
+  var b=pg.querySelector(':scope > .eq-bar');if(b)b.remove();
+  pg.insertAdjacentHTML('afterbegin',eqBar(id));
+}
+function eqF(iso){return vacFC(iso);}
+function eqSemTxt(sv){var f=new Date(sv+'T12:00:00');f.setDate(f.getDate()+6);return vacFC(sv)+' al '+vacFC(dateStrLocal(f));}
+function eqMasDias(iso,n){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return dateStrLocal(d);}
+function eqCorto(e){var A=empActivos(),w=String(e.nombre||'').split(/\s+/);var dup=A.some(function(o){return o.id!==e.id&&String(o.nombre||'').split(/\s+/)[0]===w[0];});return dup?w.slice(0,2).join(' '):w[0];}
+function eqIni(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();}
+function eqIrNom(sv){go('nom');var s=document.getElementById('nom-sem');if(s&&sv){s.value=sv;try{rNom();}catch(e){}}}
+function eqIrLft(id,tab){go('lft');var s=document.getElementById('lft-emp');if(!s)return;s.value=String(id);var b=document.getElementById('lft-baja');if(b)b.value='';calcLFT();
+  if(tab&&tab!=='pre'){var t=document.querySelectorAll('#page-lft .tab'),k=['pre','fin','liq'].indexOf(tab);if(t[k])lftTab(tab,t[k]);}}
+function eqIrEditar(id){go('rh');var i=EMPLEADOS.findIndex(function(e){return e.id===id;});if(i>=0)editEmp(i);}
+// ¿Ya tiene aguinaldo este año? (en cualquier semana) → {sv,pagada}
+function eqAguAnio(e,anio){var r=null;Object.keys(NOM_AGU||{}).forEach(function(sv){if(sv.slice(0,4)===anio&&(NOM_AGU[sv]||{})[String(e.id)])r={sv:sv,tipo:NOM_AGU[sv][String(e.id)],pagada:!!pagoDe(sv,e.id)};});return r;}
+function eqAgu(id,tipo){
+  var e=EMPLEADOS.find(function(x){return x.id===id;});if(!e)return;
+  var sv=nomLunes(),ya=eqAguAnio(e,sv.slice(0,4));
+  if(pagoDe(sv,id)){alert('La semana de '+e.nombre+' ya está pagada. Deshaz el pago en Nómina para cambiar el aguinaldo.');return;}
+  if(tipo&&ya&&ya.sv!==sv){alert('A '+e.nombre+' ya se le '+(ya.pagada?'pagó':'asignó')+' el aguinaldo en la semana del '+eqSemTxt(ya.sv)+'. No se puede pagar dos veces.');return;}
+  if(!NOM_AGU[sv])NOM_AGU[sv]={};if(tipo)NOM_AGU[sv][String(id)]=tipo;else delete NOM_AGU[sv][String(id)];
+  cfgSet('nom_agu',NOM_AGU).then(function(){logActivity(tipo?'Aguinaldo a la nómina':'Quitó aguinaldo de la nómina',e.nombre+' · semana '+eqSemTxt(sv));rEq();});
+}
+function eqDatos(){
+  var hoy=todayStr(),sv=nomLunes(),svP=nomLunes(eqMasDias(hoy,-7)),anio=hoy.slice(0,4),E=empActivos().filter(function(e){return e.ingreso&&(+e.salario||0)>0;});
+  var P=E.map(function(e){
+    var vs=null,v=null,f=null;try{vs=vacSaldo(e);}catch(x){}try{v=lftVals(e,hoy);}catch(x){}try{f=nomFila(e,sv);}catch(x){}
+    return {e:e,vs:vs,v:v,f:f,pg:pagoDe(sv,e.id),pgP:pagoDe(svP,e.id),agu:eqAguAnio(e,anio),a:antig(e.ingreso)};});
+  return {hoy:hoy,sv:sv,svP:svP,anio:anio,P:P};
+}
+function eqUrge(D){
+  var U=[],hoy=D.hoy;
+  var debenP=D.P.filter(function(x){return x.e.ingreso<=eqMasDias(D.svP,6)&&!x.pgP;});
+  if(debenP.length)U.push({n:3,t:'Semana pasada sin cerrar',s:debenP.length+' de '+D.P.length+' sin pago registrado ('+eqSemTxt(D.svP)+'): '+debenP.map(function(x){return eqCorto(x.e);}).join(', '),a:'eqIrNom(\''+D.svP+'\')',b:'Ir a la semana'});
+  var m=+hoy.slice(5,7);
+  if(m>=11){var sin=D.P.filter(function(x){return !x.agu;}),asig=D.P.filter(function(x){return x.agu&&!x.agu.pagada;});
+    var tot=sin.reduce(function(s,x){return s+(x.v?x.v.aguDic:0);},0);
+    if(sin.length||asig.length)U.push({n:hoy<=anio20(D.anio)?3:2,t:'Aguinaldo · antes del 20 de diciembre',s:(sin.length?sin.length+' sin aguinaldo en nómina (≈ '+fmt(tot)+')':'')+(sin.length&&asig.length?' · ':'')+(asig.length?asig.length+' asignado'+(asig.length===1?'':'s')+' por pagar':'')+'. Art. 87 LFT.',a:'aguTodosAbrir()',b:'Ver aguinaldos'});}
+  var sinCap=D.P.filter(function(x){return x.vs&&!x.vs.conf&&x.vs.n>=1;});
+  if(sinCap.length)U.push({n:1,t:'Saldo de vacaciones sin capturar · '+sinCap.map(function(x){return eqCorto(x.e);}).join(', '),s:'Sin su saldo inicial la plataforma asume que los periodos anteriores ya se tomaron, y no puede avisarte si alguno se vence.',a:'eqIrLft('+sinCap[0].e.id+')',b:'Capturar'});
+  D.P.forEach(function(x){if(!x.vs)return;if(x.vs.conf)x.vs.buckets.forEach(function(b){if(!b.lim||!(b.quedan>0))return;var l=dateStrLocal(b.lim);if(l>eqMasDias(hoy,60))return;
+    U.push({n:l<hoy?3:2,t:eqCorto(x.e)+' · '+b.quedan+' día'+(b.quedan===1?'':'s')+' de vacaciones '+(l<hoy?'ya vencidos':'por tomar'),s:b.lbl+'. '+(l<hoy?'Debían darse antes del ':'Deben darse antes del ')+vacFF(b.lim)+' (art. 81). No se pueden pagar en efectivo (art. 79).',a:'eqIrLft('+x.e.id+')',b:'Programar'});});
+    var sig=dateStrLocal(x.vs.sigAniv);if(sig>=hoy&&sig<=eqMasDias(hoy,30))U.push({n:1,t:eqCorto(x.e)+' cumple '+(x.vs.n+1)+' año'+(x.vs.n?'s':'')+' el '+vacFC(x.vs.sigAniv),s:'Gana '+x.vs.sigDias+' días de vacaciones; tiene hasta el '+vacFF(x.vs.sigLim)+' para disfrutarlos.',a:'EQ.sel='+x.e.id+';rEq()',b:'Ver'});
+  });
+  if(hoy<'2027-01-01')U.push({n:2,t:'1 de enero 2027 · nueva jornada',s:'Tope de 46 h por semana y registro electrónico de entrada y salida. El horario sigue pendiente de decidir.',a:'',b:''});
+  return U.sort(function(a,b){return b.n-a.n;});
+}
+function anio20(y){return y+'-12-20';}
+function eqAnillo(x){
+  var pend=x.vs?Math.max(0,x.vs.pend):0,tot=x.vs?x.vs.buckets.reduce(function(s,b){return s+(+b.dias||0);},0):0,pc=tot?Math.min(1,pend/tot):0;
+  return '<div class="eq-ring" style="background:conic-gradient('+EQ_C+' '+Math.round(pc*360)+'deg,#E7E3E4 0)"><span>'+eqIni(x.e.nombre)+'</span></div>';
+}
+function eqGafete(x){
+  var on=EQ.sel===x.e.id,pend=x.vs?x.vs.pend:0;
+  var est=x.pg?'<span class="eq-ok">✓ semana pagada</span>':'<span class="eq-pp">'+(x.f?fmt(x.f.total):'')+' por pagar</span>';
+  return '<div class="eq-gaf'+(on?' on':'')+'" onclick="EQ.sel=(EQ.sel==='+x.e.id+'?null:'+x.e.id+');rEq()">'+eqAnillo(x)+
+    '<div class="eq-gn">'+ptEsc(x.e.nombre)+'</div><div class="eq-gs">'+ptEsc(x.e.puesto||'')+' · '+ptEsc(x.e.suc||'')+'</div><div class="eq-gs">'+x.a.txt.replace('ano','año')+'</div>'+
+    '<div class="eq-gk"><div><b>'+pend+'</b><span>días de vacaciones</span></div><div><b>'+(x.v?fmt(x.v.aguProp):'—')+'</b><span>aguinaldo ganado a hoy</span></div></div>'+est+'</div>';
+}
+function eqExp(x){
+  var e=x.e,v=x.v||{},vs=x.vs,sd=(+e.salario||0)/7,own=esOwnerCU(),sv=nomLunes();
+  var fila=function(a,b,c){return '<div class="eq-f"><span>'+a+(c?'<i>'+c+'</i>':'')+'</span><b>'+b+'</b></div>';};
+  var h='<div class="eq-exp"><div class="eq-exph"><div><div class="eq-expn">'+ptEsc(e.nombre)+'</div><div class="eq-gs">'+ptEsc(e.puesto||'')+' · '+ptEsc(e.suc||'')+' · ingresó el '+vacFF(e.ingreso)+' · '+x.a.txt.replace('ano','año')+'</div></div>'+
+    '<span style="display:flex;gap:6px;flex-wrap:wrap">'+(own?'<button class="eq-b" onclick="eqIrEditar('+e.id+')">Editar datos</button>':'')+'<button class="eq-b" onclick="EQ.sel=null;rEq()">Cerrar</button></span></div><div class="eq-cols">';
+  // Sueldo
+  h+='<div class="eq-c"><div class="eq-ct">Sueldo</div>'+fila('Semanal',fmt(+e.salario||0))+fila('Diario',fmt(sd),'salario semanal ÷ 7')+
+    fila('Esta semana',x.pg?'✓ '+fmt(+x.pg.monto||0):(x.f?fmt(x.f.total):'—'),x.pg?'pagada '+(x.pg.fecha?vacFC(x.pg.fecha):''):'por pagar');
+  var sems=Object.keys(NOM_PAGOS||{}).filter(function(s){return pagoDe(s,e.id);}).sort().reverse().slice(0,5);
+  h+='<div class="eq-sub">Últimos recibos</div>'+(sems.length?sems.map(function(s){var p=pagoDe(s,e.id);return '<div class="eq-f eq-lk" onclick="eqIrNom(\''+s+'\')"><span>'+eqSemTxt(s)+'</span><b>'+fmt(+p.monto||0)+'</b></div>';}).join(''):'<div class="eq-gs">Sin pagos registrados.</div>')+'</div>';
+  // Vacaciones
+  h+='<div class="eq-c"><div class="eq-ct">Vacaciones</div>';
+  if(vs){h+=fila('Le quedan',vs.pend+' día'+(vs.pend===1?'':'s'),vs.conf?'':'saldo inicial sin capturar');
+    vs.buckets.forEach(function(b){if(b.dias)h+=fila(ptEsc(b.lbl),b.quedan+' de '+b.dias,b.lim?'tomar antes del '+vacFC(b.lim):'');});
+    h+=fila('Tomados',vs.tomados+' días')+fila('Siguiente aniversario',vs.sigDias+' días','el '+vacFF(vs.sigAniv));
+    h+=fila('Prima vacacional de lo pendiente',fmt(vs.pend*sd*0.25),'25% (art. 80) · se paga sola al registrar la salida');}
+  else h+='<div class="eq-gs">Cargando…</div>';
+  h+=(own?'<button class="eq-b" style="margin-top:8px" onclick="eqIrLft('+e.id+')">Registrar vacaciones</button>':'')+'</div>';
+  // Aguinaldo y finiquito
+  var ag=x.agu,aguTxt=ag?(ag.pagada?'✓ pagado':'en la nómina')+' · semana del '+eqSemTxt(ag.sv):'aún no se paga';
+  h+='<div class="eq-c"><div class="eq-ct">Aguinaldo y finiquito</div>'+fila('Ganado a hoy',fmt(v.aguProp||0),'15 días × días trabajados del año')+fila('Completo al 31 dic',fmt(v.aguDic||0))+
+    fila('Este año',aguTxt)+'<div class="eq-gs" style="margin:4px 0 8px">Exento de ISR hasta $3,519.30 (30 UMA). Prima vacacional exenta hasta $1,759.65.</div>';
+  if(own&&!x.pg){if(!ag)h+='<button class="eq-b eq-bp" onclick="eqAgu('+e.id+',\'dic\')">Pagar aguinaldo esta semana</button>';
+    else if(ag.sv===sv&&!ag.pagada)h+='<button class="eq-b" onclick="eqAgu('+e.id+',\'\')">Quitar de esta semana</button>';}
+  h+=fila('Si se fuera hoy (finiquito)',fmt((v.aguProp||0)+(v.vacProp||0)+(v.priProp||0)+(v.vacPendMonto||0)+(v.vacPendPrima||0)),'aguinaldo + vacaciones + prima proporcionales')+
+    (own?'<button class="eq-b" style="margin-top:8px" onclick="eqIrLft('+e.id+',\'fin\')">Calcular finiquito o liquidación</button>':'')+'</div>';
+  return h+'</div></div>';
+}
+function rEq(){
+  var el=document.getElementById('eq-root');if(!el)return;
+  if(!VAC_OK||!NOM_AGU_OK||!EQ._np){el.innerHTML='<div class="tbl-empty" style="padding:40px">Cargando equipo…</div>';
+    Promise.all([cargarVac(),cargarNomAgu(),cargarNomPagos()]).then(function(){EQ._np=true;rEq();}).catch(function(){EQ._np=true;rEq();});return;}
+  var D=eqDatos(),U=eqUrge(D),own=esOwnerCU();
+  var nomSem=D.P.reduce(function(s,x){return s+(x.f?x.f.total:0);},0),pag=D.P.filter(function(x){return x.pg;}).length,agu=D.P.reduce(function(s,x){return s+(x.v?x.v.aguProp:0);},0);
+  var h='<div class="eq-head"><div><div class="ph-title">Equipo</div><div class="eq-gs">'+new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div></div>'+
+    '<span style="display:flex;gap:6px">'+(own?'<button class="eq-b" onclick="aguTodosAbrir()">Aguinaldos de todos</button>':'')+(own?'<button class="eq-b" onclick="go(\'rh\');openAddEmp()">＋ Persona</button>':'')+'</span></div>'+eqBar('eq');
+  h+='<div class="eq-hero"><div><div class="eq-hl">Semana del '+eqSemTxt(D.sv)+'</div><div class="eq-hn">'+fmt(nomSem)+'</div><div class="eq-hl">nómina estimada · '+pag+' de '+D.P.length+' pagados</div></div>'+
+    '<div><div class="eq-hl">Personas</div><div class="eq-hn">'+D.P.length+'</div></div>'+
+    '<div><div class="eq-hl">Aguinaldo ganado a hoy</div><div class="eq-hn">'+fmt(agu)+'</div><div class="eq-hl">de todo el equipo</div></div>'+
+    '<button class="eq-hb" onclick="eqIrNom(\''+D.sv+'\')">Pagar la semana →</button></div>';
+  // Lo que urge
+  h+='<div class="eq-sec">Lo que urge</div>'+(U.length?'<div class="eq-urge">'+(EQ.todo?U:U.slice(0,5)).map(function(u){return '<div class="eq-u n'+u.n+'"><div><b>'+ptEsc(u.t)+'</b><div class="eq-gs">'+ptEsc(u.s)+'</div></div>'+(u.a?'<button class="eq-b" onclick="'+u.a+'">'+u.b+'</button>':'')+'</div>';}).join('')+(U.length>5?'<a href="#" onclick="EQ.todo=!EQ.todo;rEq();return false" style="font-size:12px;color:'+EQ_C+'">'+(EQ.todo?'ver menos':'ver '+(U.length-5)+' más')+'</a>':'')+'</div>':'<div class="eq-gs" style="margin-bottom:14px">Nada pendiente. ✓</div>');
+  // La semana en 3 pasos
+  var fal=0,vac=0,inc=0,pri=0,agS=0,hx=0;D.P.forEach(function(x){if(!x.f)return;fal+=x.f.f;vac+=x.f.nvac;inc+=x.f.jus;pri+=x.f.pv.monto;agS+=x.f.ag.monto;hx+=x.f.px.monto;});
+  var paso=function(n,t,s,b,a,ok){return '<div class="eq-p'+(ok?' ok':'')+'"><div class="eq-pn">'+(ok?'✓':n)+'</div><div style="flex:1"><b>'+t+'</b><div class="eq-gs">'+s+'</div></div><button class="eq-b" onclick="'+a+'">'+b+'</button></div>';};
+  h+='<div class="eq-sec">La semana en 3 pasos</div><div class="eq-pasos">'+
+    paso(1,'Jornada','Faltas '+fal+' · vacaciones '+vac+' · justificadas '+inc+'. El sábado libre y los días que no le tocan no descuentan.','Pasar lista',"go('asist')",false)+
+    paso(2,'Revisar el pago','Sueldos '+fmt(nomSem-pri-agS-hx)+(hx?' · horas extra '+fmt(hx):'')+(pri?' · prima vacacional '+fmt(pri):'')+(agS?' · aguinaldo '+fmt(agS):'')+'. Lo que ya se pagó no se puede volver a sumar.','Revisar',"eqIrNom('"+D.sv+"')",false)+
+    paso(3,'Pagar y recibos',pag+' de '+D.P.length+' pagados. El recibo sale igual que siempre.','Pagar',"eqIrNom('"+D.sv+"')",pag===D.P.length&&D.P.length>0)+'</div>';
+  // Personas
+  var sel=D.P.find(function(x){return x.e.id===EQ.sel;});
+  h+='<div class="eq-sec" style="margin-bottom:2px">Personas</div><div class="eq-gs" style="margin-bottom:10px">Toca a una persona para ver su expediente. El anillo muestra lo que le queda de vacaciones.</div>'+(sel?eqExp(sel):'')+'<div class="eq-gafs">'+D.P.map(eqGafete).join('')+'</div>';
+  el.innerHTML=h;
+  if(sel&&EQ._scroll!==EQ.sel){EQ._scroll=EQ.sel;var ex=el.querySelector('.eq-exp');if(ex)try{ex.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}}
+  if(!sel)EQ._scroll=null;
+}
 function populateLFT(){var h='<option value="">- Selecciona -</option>';for(var i=0;i<EMPLEADOS.length;i++){var e=EMPLEADOS[i];h+='<option value="'+e.id+'">'+e.nombre+((e.estatus||'activo')==='baja'?' (baja'+(e.fecha_baja?' '+e.fecha_baja:'')+')':'')+'</option>';}var el=document.getElementById('lft-emp');if(el)el.innerHTML=h;}
 function lftFecha(s){var p=String(s).split('-');return new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]),12);}
 function lftDiasEntre(f1,f2){return Math.round((f2-f1)/864e5)+1;} // inclusive de ambos días
