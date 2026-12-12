@@ -1114,6 +1114,9 @@ body{background:#fff;color:var(--text)}
 .fx-ok{background:#E3F1EA;color:#2F6B4F}
 .fx-card{border:1px solid #EEF1F5;border-radius:18px;padding:18px 20px;margin-top:12px;background:#fff}
 .fx-ch{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fx-click{cursor:pointer;align-items:center}.fx-card{padding:14px 20px!important}.fx-card.on{border-color:#B9CCE4;box-shadow:0 6px 18px -10px rgba(31,58,95,.25)}
+.fx-mini{display:flex;gap:22px;font-size:12px;color:#667085;margin-left:auto;margin-right:8px;white-space:nowrap}.fx-mini b{font:700 14px 'Outfit',var(--ui);color:#1E2430;margin-left:4px}
+.fx-chev{color:#667085;font-size:13px;width:14px}
 .fx-pn{font:700 16px 'Outfit',var(--ui);color:#1E2430}
 .fx-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.6fr;gap:16px;align-items:center;margin-top:14px}
 .fx-money .k{font:600 12px 'Outfit',var(--ui);color:#667085}.fx-money .v{font:800 20px 'Outfit',var(--ui);color:#1E2430}
@@ -17505,6 +17508,9 @@ function fxDatosHtml(cli){
 function fxCopiar(n){var d=FX_D[n];if(!d)return;var t=['RFC: '+d.rfc,'Nombre: '+d.razon,'Régimen: '+d.reg,'CP: '+d.cp,'Uso CFDI: '+d.uso,d.correo?'Correo: '+d.correo:''].filter(Boolean).join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){fzToast('✓ Datos copiados');}).catch(function(){fgCopiarViejo(t);fzToast('✓ Datos copiados');});}
 // ── tarjetas de Estefania ──
+function fxToggle(k){FX.open=FX.open===k?null:k;rFx();}
+function fxMini(tot,pag,debe){return '<div class="fx-mini"><span>Total <b>'+fmt(tot)+'</b></span><span>Pagado <b>'+fmt(pag)+'</b></span><span>Debe <b style="color:'+(debe>0.5?'#B4432B':'#2F6B4F')+'">'+fmt(debe)+'</b></span></div>';}
+function fxHead(k,cli,sub,mini,chip){var on=FX.open===k;return '<div class="fx-card'+(on?' on':'')+'"><div class="fx-ch fx-click" onclick="fxToggle(\''+k+'\')"><div style="min-width:0"><div class="fx-pn">'+cli+'</div><div class="per-ps">'+sub+'</div></div>'+mini+'<div style="display:flex;align-items:center;gap:10px">'+chip+'<span class="fx-chev">'+(on?'▴':'▾')+'</span></div></div>';}
 function fxPorFacturar(){
   var R=fgPorFacturar();
   return R.map(function(r){var p=r.p,c=fzCuenta(p),F=c.facs;
@@ -17516,9 +17522,8 @@ function fxCard(x){
   var p=x.p,c=x.c,tot=+p.total||0,pag=Math.max(0,tot-(+p.rest||0)),pct=tot?Math.min(100,pag/tot*100):0,d=fxDatos(p.cli);
   var chip=x.seg?'<span class="per-pill per-lib">2º pago · le toca su factura</span>':x.listo?'<span class="per-pill fx-ok">✓ datos listos'+(d&&d.por?' · '+ptEsc(d.por)+(d.flisto?', '+vacFC(d.flisto):''):'')+'</span>':'<span class="per-pill per-f">esperando datos'+(d&&d.fmsg?' · le escribieron hace '+fxDiasDesde(d.fmsg)+' d':'')+'</span>';
   var sub='Nota '+ptEsc(p.folio)+' · '+ptEsc(p.suc||'')+(x.seg?' · ya tiene '+c.facs.map(function(f){return f.num+' ('+facMetodo(f)+')';}).join(', '):'')+(x.r.prev?' · <b style="color:#B4432B">cobro del mes pasado: último día para facturar</b>':'');
-  var h='<div class="fx-card"><div class="fx-ch"><div><div class="fx-pn">'+ptEsc(p.cli||'—')+'</div><div class="per-ps">'+sub+'</div></div>'+chip+'</div>'+
-    '<div class="fx-money"><div><div class="k">Total de la nota</div><div class="v">'+fmt(tot)+'</div></div><div><div class="k">Ha pagado</div><div class="v">'+fmt(pag)+'</div></div><div><div class="k">Debe</div><div class="v" style="color:'+((+p.rest||0)>0.5?'#B4432B':'#2F6B4F')+'">'+fmt(+p.rest||0)+'</div></div>'+
-    '<div><div class="fx-prog"><i style="width:'+pct.toFixed(0)+'%;background:'+(pct>=99.5?'#2F6B4F':'#1F3A5F')+'"></i></div><div class="per-ps">'+(pct>=99.5?'pagado completo':'lleva '+Math.round(pct)+'% pagado')+' · '+c.P.length+' pago'+(c.P.length===1?'':'s')+'</div></div></div>';
+  var k='n'+pzK(p.folio);var h=fxHead(k,ptEsc(p.cli||'—'),sub,fxMini(tot,pag,+p.rest||0),chip);if(FX.open!==k)return h+'</div>';
+  h+='<div style="margin-top:12px"><div class="fx-prog"><i style="width:'+pct.toFixed(0)+'%;background:'+(pct>=99.5?'#2F6B4F':'#1F3A5F')+'"></i></div><div class="per-ps">'+(pct>=99.5?'pagado completo':'lleva '+Math.round(pct)+'% pagado')+' · '+c.P.length+' pago'+(c.P.length===1?'':'s')+'</div></div>';
   h+=fxDatosHtml(p.cli);
   if(!x.listo){
     var g=fxPidenDatos().find(function(z){return z.n===fxN(p.cli);})||{n:fxN(p.cli),cli:p.cli,tel:p.tel,suc:p.suc,peds:[p],d:d};
@@ -17559,7 +17564,8 @@ function fxRegistrar(folio){
 // complementos pendientes (facturas PPD con pagos nuevos)
 function fxCompCard(r){
   var f=r.f,cli=facCliente(f).replace(/<[^>]+>/g,''),k=fzK(r.it.key),dd=r.dd;
-  return '<div class="fx-card"><div class="fx-ch"><div><div class="fx-pn">'+ptEsc(cli)+'</div><div class="per-ps">Factura '+ptEsc(f.num)+' del '+vacFC(String(f.fecha).slice(0,10))+' por '+fmt(+f.total||0)+' (PPD) · notas '+(f.folios||[]).join(', ')+'</div></div><span class="per-pill per-vac">2º pago · le toca complemento</span></div>'+
+  var kk='c'+r.idx+k,h=fxHead(kk,ptEsc(cli),'Factura '+ptEsc(f.num)+' del '+vacFC(String(f.fecha).slice(0,10))+' por '+fmt(+f.total||0)+' (PPD) · notas '+(f.folios||[]).join(', '),'<div class="fx-mini"><span>Pagó <b>'+fmt(+r.it.ab.monto||0)+'</b></span><span>Vence <b style="color:#B4432B">'+vacFC(r.lim)+'</b></span></div>','<span class="per-pill per-vac">2º pago · le toca complemento</span>');if(FX.open!==kk)return h+'</div>';
+  return h+
     '<div class="fx-money"><div><div class="k">Pagó el '+vacFC(r.it.ab.fecha)+'</div><div class="v">'+fmt(+r.it.ab.monto||0)+'</div></div><div><div class="k">Complemento</div><div class="v" style="color:'+(dd<0?'#B4432B':dd<=3?'#B4432B':'#1E2430')+';font-size:16px">'+(dd<0?'venció hace '+(-dd)+' d':'vence el '+vacFC(r.lim))+'</div></div><div></div><div class="per-ps">Regla 2.7.1.32: a más tardar el día 5 del mes siguiente al pago.</div></div>'+
     '<div class="fx-act"><span class="per-ps">Folio del complemento</span><input id="fxcf-'+k+'" placeholder="P-0001" style="width:120px"><input type="date" id="fxcd-'+k+'" value="'+todayStr()+'" style="width:150px"><button class="per-btn p" onclick="fxComp('+r.idx+',\''+k+'\')">Registrar complemento</button></div></div>';
 }
@@ -17593,7 +17599,8 @@ function fxPorFacturarHtml(){
   return h;
 }
 function fxSinCobroCard(g){
-  return '<div class="fx-card"><div class="fx-ch"><div><div class="fx-pn">'+ptEsc(g.cli)+'</div><div class="per-ps">Nota'+(g.peds.length>1?'s ':' ')+g.peds.map(function(p){return ptEsc(p.folio);}).join(', ')+' · '+ptEsc(g.suc||'')+' · pidió factura</div></div><span class="per-pill per-f">'+(g.d&&g.d.fmsg?'le escribieron hace '+fxDiasDesde(g.d.fmsg)+' d':'por pedir datos')+'</span></div>'+
+  var k='d'+g.n,h=fxHead(k,ptEsc(g.cli),'Nota'+(g.peds.length>1?'s ':' ')+g.peds.map(function(p){return ptEsc(p.folio);}).join(', ')+' · '+ptEsc(g.suc||'')+' · pidió factura','','<span class="per-pill per-f">'+(g.d&&g.d.fmsg?'le escribieron hace '+fxDiasDesde(g.d.fmsg)+' d':'por pedir datos')+'</span>');if(FX.open!==k)return h+'</div>';
+  return h+
     '<div class="fx-dec">'+fxForm(g)+'<div class="fx-act"><button class="per-btn s" onclick="fxWA(\''+g.n+'\')">Escribirle por WhatsApp</button><button class="per-btn p" onclick="fxListoGuardar(\''+g.n+'\')">Guardar datos</button></div></div></div>';
 }
 // ── facturas del mes + buscador ──
@@ -17646,8 +17653,9 @@ function fxSucHtml(){
   var L=f==='pedir'?porPedir:f==='msg'?msg:null;
   if(L){if(!L.length)h+='<div class="per-sub" style="padding:30px 0">'+(f==='pedir'?'Nadie por pedir. ✓':'Nadie esperando respuesta. ✓')+'</div>';
     L.forEach(function(g){var dias=g.d&&g.d.fmsg?fxDiasDesde(g.d.fmsg):0;
-      h+='<div class="fx-card"><div class="fx-ch"><div><div class="fx-pn">'+ptEsc(g.cli)+'</div><div class="per-ps">Nota'+(g.peds.length>1?'s ':' ')+g.peds.map(function(p){return ptEsc(p.folio);}).join(', ')+(g.tel?' · '+ptEsc(g.tel):' · sin teléfono')+'</div></div>'+
-        (f==='pedir'?'<span class="per-pill per-f">por pedir datos</span>':'<span class="per-pill per-lib">esperando respuesta · '+dias+' día'+(dias===1?'':'s')+'</span>')+'</div>';
+      var sk='s'+g.n;h+=fxHead(sk,ptEsc(g.cli),'Nota'+(g.peds.length>1?'s ':' ')+g.peds.map(function(p){return ptEsc(p.folio);}).join(', ')+(g.tel?' · '+ptEsc(g.tel):' · sin teléfono'),'',
+        (f==='pedir'?'<span class="per-pill per-f">por pedir datos</span>':'<span class="per-pill per-lib">esperando respuesta · '+dias+' día'+(dias===1?'':'s')+'</span>'));
+      if(FX.open!==sk){h+='</div>';return;}
       if(f==='pedir')h+='<div class="fx-act" style="justify-content:flex-start"><button class="per-btn s" onclick="fxWA(\''+g.n+'\')">Escribirle por WhatsApp</button><span class="per-ps">Si ya te dio sus datos en persona, captúralos abajo.</span></div>';
       h+='<div class="fx-dec">'+fxForm(g)+'<div class="fx-act">'+(f==='msg'?'<button class="per-btn s" onclick="fxWA(\''+g.n+'\')">Recordarle</button>':'')+'<button class="per-btn p" onclick="fxListoGuardar(\''+g.n+'\')">Listo · avisar a Estefania</button></div></div></div>';});}
   else{if(!mios.length)h+='<div class="per-sub" style="padding:30px 0">Aún no hay datos listos este mes.</div>';
