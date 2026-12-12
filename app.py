@@ -879,7 +879,7 @@ def get_config(clave):
 # Configuraciones que también guardan las sucursales (candados y tablero).
 # Todo lo demás solo lo guarda admin / dueña.
 # tb_zrec: Zibata marca "Ya llegó a Zibata"; tb_seg: fechas de "lista" y la pecera del tablero
-CONFIG_SUCURSAL = {'cierres_suc', 'notas_fis', 'tablero_hist', 'ord_stock', 'rev_preg', 'galeria_notas', 'cxc_seg', 'serv_visto', 'tb_zrec', 'tb_seg', 'tb_segui'}
+CONFIG_SUCURSAL = {'cierres_suc', 'notas_fis', 'tablero_hist', 'ord_stock', 'rev_preg', 'galeria_notas', 'cxc_seg', 'serv_visto', 'tb_zrec', 'tb_seg', 'tb_segui', 'fac_datos'}
 
 def _suc_de_sesion():
     s = str(session.get('suc') or '').lower()
