@@ -1078,6 +1078,33 @@ body{background:#fff;color:var(--text)}
 .md-chev{color:#667085;width:14px;text-align:center}
 .md-body{margin-top:14px;padding-top:6px;border-top:1px dashed #DCE3EC}
 @media(max-width:900px){.md-kp{grid-template-columns:1fr 1fr}.md-kp>div:nth-child(3){border-left:none}}
+/* ── PERSONAL · Pagar y fotos ── */
+.per-av{border-radius:50%;background:#E8EFF8;color:#1F3A5F;display:inline-flex;align-items:center;justify-content:center;font-family:'Outfit',var(--ui);font-weight:800;position:relative;overflow:hidden;flex:none;vertical-align:middle}
+.per-av img{width:100%;height:100%;object-fit:cover;display:block}
+.per-av.ed{cursor:pointer}.per-cam{position:absolute;inset:auto 0 0 0;background:rgba(31,58,95,.75);color:#fff;font-size:10px;text-align:center;padding:1px 0;opacity:0;transition:.15s}.per-av.ed:hover .per-cam{opacity:1}
+.per-pnw{display:flex;align-items:center;gap:10px}
+.pg-wrap{overflow-x:auto;margin-top:16px}
+.pg-grid{border:1px solid #EEF1F5;border-radius:22px;overflow:hidden;min-width:max-content;background:#fff}
+.pg-r{display:grid;border-top:1px solid #EEF1F5}.pg-r:first-child{border-top:none}
+.pg-c0{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}.pg-c0 b{font:700 14px 'Outfit',var(--ui);color:#1E2430}.pg-c0 small{color:#667085;font-size:11.5px;line-height:1.35}
+.pg-tl{display:flex;gap:6px;margin-top:5px}.pg-tl span{font:600 11px 'Outfit',var(--ui);color:#1F3A5F;cursor:pointer;background:#E8EFF8;border-radius:99px;padding:2px 9px}
+.pg-hd .pg-p{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 6px 12px;gap:5px;text-align:center}
+.pg-pn{font:700 14px 'Outfit',var(--ui);color:#1E2430}.pg-ps{font-size:11px;color:#667085}
+.pg-c{display:flex;align-items:center;justify-content:center;padding:8px 8px}
+.pg-cell{width:100%;text-align:center;border:2px solid transparent;border-radius:12px;padding:8px 4px;font:600 14px 'Outfit',var(--ui);font-variant-numeric:tabular-nums;color:#667085;cursor:pointer;position:relative;user-select:none}
+.pg-cell:hover{border-color:#B9CCE4}.pg-cell small{display:block;font:500 11px 'Outfit',var(--ui);color:#667085}
+.pg-cell.on{border-color:#E8B93A;background:#FCF3D2;color:#1E2430}.pg-cell.on .pg-m:before{content:'✓ ';color:#8A6A10}
+.pg-cell.na{color:#C3CAD5;cursor:default;font-weight:500}.pg-cell.na:hover{border-color:transparent}
+.pg-cell.pag{color:#2F6B4F;background:#E3F1EA;cursor:default;font-size:12.5px}.pg-cell.pag:hover{border-color:transparent}
+.pg-cell.add{color:#1F3A5F;font-size:13px}
+.pg-ed{position:absolute;top:3px;right:6px;font-style:normal;font-size:12px;color:#8A93A3;opacity:0}.pg-cell:hover .pg-ed,.pg-cell.on .pg-ed{opacity:1}.pg-ed:hover{color:#1F3A5F}
+.pg-tot>div{background:#F7F9FC;font:800 17px 'Outfit',var(--ui);font-variant-numeric:tabular-nums;color:#1E2430}
+.pg-hist{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #EEF1F5;font-size:13px}.pg-hist span:last-child{display:flex;gap:6px}
+.pg-ov{position:fixed;inset:0;background:rgba(30,36,48,.35);z-index:9999;display:flex;align-items:center;justify-content:center}
+.pg-box{background:#fff;border-radius:22px;padding:22px 24px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 20px 60px -20px rgba(31,58,95,.45)}
+.pg-box h3{font:800 20px 'Outfit',var(--ui);margin:0 0 4px}
+.pg-cl{display:grid;grid-template-columns:1fr 110px 170px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F5;font-size:13.5px}.pg-cl>span:first-child{display:flex;align-items:center;gap:8px}.pg-cl b:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.pg-cl select{border:1px solid #B9CCE4;border-radius:10px;padding:6px 8px;font:500 13px var(--ui)}
 /* ── PERSONAL (RH en una pantalla) · azul polvo y mantequilla ── */
 #page-per{--pz:#B9CCE4;--pzs:#E8EFF8;--pn:#1F3A5F;--pm:#F6D776;--pms:#FCF3D2;--pc:#B4432B;--pcs:#FCE6E0;--pl:#EEF1F5;--pt2:#667085;font-family:'Plus Jakarta Sans',var(--ui)}
 #page-per .per-hd,#page-fx .per-hd,#page-cb .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
@@ -1798,7 +1825,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 15-dic · mi día nuevo</div>
+    <div class="sb-ver">versión 16-dic · pagar varias cosas a la vez</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -17637,7 +17664,10 @@ function perCargar(){
   if(PER.ok)return Promise.resolve();
   return Promise.all([cargarVac(),cargarNomAgu(),cargarNomPagos(),
     cfgGet('extras_v1',null).then(function(v){if(v&&typeof v==='object'&&Object.keys(v).length){EXTRAS=v;try{localStorage.setItem('impulso_extras',JSON.stringify(v));}catch(e){}}}),
-    cfgGet('rh_dias',{}).then(function(v){PER_DIAS=(v&&typeof v==='object')?v:{};})
+    cfgGet('rh_dias',{}).then(function(v){PER_DIAS=(v&&typeof v==='object')?v:{};}),
+    cfgGet('fotos_emp',{}).then(function(v){FOTOS_EMP=(v&&typeof v==='object')?v:{};}),
+    cfgGet('pagos_sel',{}).then(function(v){PAGOS_SEL=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};}),
+    cfgGet('com_pagadas_v1',null).then(function(v){if(v&&typeof v==='object'&&Object.keys(v).length)COM_PAGADAS=v;})
   ]).then(function(){PER.ok=true;});
 }
 function perGente(){return empActivos().filter(function(e){return e.ingreso&&(+e.salario||0)>0;});}
@@ -17799,19 +17829,19 @@ function perRecibos(){
 // ── vistas ──
 function perHead(t1,t2,sub){
   return '<div class="per-hd"><div><h1 class="per-h1">'+t1+' <span>'+t2+'</span></h1><div class="per-sub">'+sub+'</div></div>'+
-    '<div class="per-tabs">'+[['sem','Semana'],['mes','Mes'],['per','Persona']].map(function(t){return '<span class="'+(PER.v===t[0]?'on':'')+'" onclick="perVista(\''+t[0]+'\')">'+t[1]+'</span>';}).join('')+'</div></div>';
+    '<div class="per-tabs">'+[['sem','Semana'],['mes','Mes'],['per','Persona'],['pag','Pagar']].map(function(t){return '<span class="'+(PER.v===t[0]?'on':'')+'" onclick="perVista(\''+t[0]+'\')">'+t[1]+'</span>';}).join('')+'</div></div>';
 }
 function perSemana(){
   var sv=PER.sv,G=perGente(),dias=[];for(var i=0;i<6;i++){var d=perFecha(sv);d.setDate(d.getDate()+i);dias.push(d);}
   var hoy=todayStr(),tot=0,pag=0;
   var h=perHead('La','semana','Solo marca lo que salió distinto. Lo demás ya está.');
   h+='<div class="per-wk"><i onclick="perNav(-1)">‹</i>'+perSemTxt(sv)+'<i onclick="perNav(1)">›</i>'+(sv!==nomLunes()?'<a href="#" onclick="PER.sv=nomLunes();rPer();return false" class="per-hoy">volver a esta semana</a>':'')+'</div>';
-  h+='<table class="per-t"><colgroup><col style="width:210px">'+dias.map(function(){return '<col>';}).join('')+'<col style="width:150px"></colgroup><tr><th class="l"></th>'+
+  h+='<table class="per-t"><colgroup><col style="width:240px">'+dias.map(function(){return '<col>';}).join('')+'<col style="width:150px"></colgroup><tr><th class="l"></th>'+
     dias.map(function(d){var f=vacFestivo(d);return '<th'+(perIso(d)===hoy?' class="hoy"':'')+'>'+PER_DN[d.getDay()]+' '+d.getDate()+(f?'<div class="per-fes">festivo</div>':'')+'</th>';}).join('')+'<th class="r">A pagar</th></tr>';
   G.forEach(function(e){
     var r=nomFila(e,sv),pg=pagoDe(sv,e.id),nota=[];tot+=r.total;if(pg)pag++;
     if(r.ag.monto)nota.push('con aguinaldo');if(r.pv.monto)nota.push('con prima');if(r.px.monto)nota.push('con extras');if(r.f)nota.push(r.f+' falta'+(r.f!==1?'s':''));
-    h+='<tr><td class="l"><div class="per-pn" onclick="perVerPersona('+e.id+')">'+ptEsc(e.nombre)+'</div><div class="per-ps">'+ptEsc(e.puesto||'')+' · '+ptEsc(e.suc||'')+'</div></td>'+
+    h+='<tr><td class="l"><div class="per-pnw">'+perAv(e,34,false)+'<div><div class="per-pn" onclick="perVerPersona('+e.id+')">'+ptEsc(e.nombre)+'</div><div class="per-ps">'+ptEsc(e.puesto||'')+' · '+ptEsc(e.suc||'')+'</div></div></div></td>'+
       dias.map(function(d){return '<td>'+perCelda(e,d,false)+'</td>';}).join('')+
       '<td class="per-pay" onclick="perPay(event,'+e.id+')">'+fmt(r.total)+'<small>'+(pg?'<span class="per-pg">✓ pagado</span>':nota.join(' · '))+'</small></td></tr>';
   });
@@ -17856,7 +17886,7 @@ function perPersona(){
   var e=G.find(function(x){return x.id===PER.sel;}),own=esOwnerCU(),s=vacSaldo(e),v=lftVals(e),sd=(+e.salario||0)/7,a=antig(e.ingreso),hoy=todayStr();
   var h=perHead('Su','ficha','Todo lo de cada persona en un solo lugar.');
   h+='<div class="per-chips">'+G.map(function(x){return '<span class="'+(x.id===e.id?'on':'')+'" onclick="perVerPersona('+x.id+')">'+ptEsc(perCorto(x))+'</span>';}).join('')+(own?'<span class="add" onclick="go(\'rh\');openAddEmp()">＋ Persona</span>':'')+'</div>';
-  h+='<div class="per-ficha-h"><div><div class="per-sub" style="margin:0">'+ptEsc(e.puesto||'')+' · '+ptEsc(e.suc||'')+' · desde el '+vacFF(e.ingreso)+' · '+a.txt.replace(/ano/g,'año')+'</div><div class="per-nom">'+ptEsc(e.nombre)+'</div></div>'+
+  h+='<div class="per-ficha-h"><div class="per-pnw" style="gap:16px">'+perAv(e,64,own)+'<div><div class="per-sub" style="margin:0">'+ptEsc(e.puesto||'')+' · '+ptEsc(e.suc||'')+' · desde el '+vacFF(e.ingreso)+' · '+a.txt.replace(/ano/g,'año')+'</div><div class="per-nom">'+ptEsc(e.nombre)+'</div></div></div>'+
     (own?'<button class="per-btn s" onclick="go(\'rh\');var i=EMPLEADOS.findIndex(function(x){return x.id==='+e.id+'});if(i>=0)editEmp(i);">Editar datos</button>':'')+'</div>';
   // próximas y recientes
   var sal=(vacEmp(e.id).salidas||[]).slice().sort(function(a,b){return a.del<b.del?1:-1;});
@@ -17910,11 +17940,267 @@ function perDiaTog(id,d){
   if(!a.length){alert('Debe venir al menos un día.');return;}
   PER_DIAS[String(id)]=a;cfgSet('rh_dias',PER_DIAS).then(function(){rPer();}).catch(function(er){alert('⚠️ No se guardó ('+er.message+')');});
 }
+// ═══ PERSONAL · PAGAR (varias cosas a la vez) ════════════════════════════════
+// Personas arriba, conceptos a la izquierda: se marca lo que se le paga hoy a
+// cada quien y sale un recibo por persona. Usa los mismos datos de siempre:
+//   semana / vacaciones / horas extra → nomFila (se pagan juntos, es el recibo
+//     de la semana y queda en nomina_pagos como siempre)
+//   prima → nomPrimas (salidas de vacaciones_v1)   aguinaldo → lftVals + nom_agu
+//   comisiones → comDesglose/comisionDe del mes anterior + com_pagadas_v1
+// Cada pago queda además en config pagos_sel para poder deshacerlo completo.
+var PG={sv:null,sel:{},ov:{},otro:{}},PAGOS_SEL={},FOTOS_EMP={};
+var PG_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var PG_K=[['sem','Semana'],['vac','Vacaciones'],['ext','Horas extra'],['pri','Prima vacacional 25%'],['agu','Aguinaldo'],['com','Comisiones'],['otr','Otro']];
+var PG_BUNDLE=['sem','vac','ext'];
+function pgR2(n){return Math.round((+n||0)*100)/100;}
+function pgComMes(sv){var d=perFecha(sv);return (d.getMonth()+11)%12;}
+function pgVend(e){var n=normNom(e.nombre||'');if(!n)return null;
+  return (VENDEDORES||[]).find(function(v){var m=normNom(v.nombre||'');return m&&(m===n||n.indexOf(m)===0||m.indexOf(n)===0||m.split(' ')[0]===n.split(' ')[0]&&(m.split(' ').length===1||n.split(' ').length===1));})||null;}
+// Lo que le toca a una persona en la semana sv, concepto por concepto
+function pgVals(e,sv){
+  var r=nomFila(e,sv),diario=(+e.salario||0)/6,pg=pagoDe(sv,e.id),o={};
+  var vacM=pgR2(r.nvac*diario);
+  o.sem=pg?{pag:true}:{m:pgR2(r.base-r.desc-vacM),sub:r.f?r.f+' falta'+(r.f!==1?'s':''):(r.apl<6?r.apl+' de 6 días':'')};
+  o.vac=r.nvac?(pg?{pag:true}:{m:vacM,sub:r.nvac+' día'+(r.nvac!==1?'s':'')}):null;
+  o.ext=r.px.monto>0?(pg?{pag:true}:{m:pgR2(r.px.monto),sub:r.hx+' h'}):null;
+  var pv=nomPrimas(e,sv),pl=pv.lista.filter(function(x){return !x.pagada;});
+  if(pl.length)o.pri={m:pgR2(pl.reduce(function(s,x){return s+(+x.prima||0);},0)),sub:pl.reduce(function(s,x){return s+(+x.dias||0);},0)+' días',ids:pl.map(function(x){return x.id;})};
+  else if(pv.lista.length||pv.aparte.length)o.pri={pag:true};else o.pri=null;
+  var yr=sv.slice(0,4),ya=perAguAnio(e,yr);
+  if(ya&&ya.pagada)o.agu={pag:true};else{var v=lftVals(e);o.agu=v.aguDic>0?{m:pgR2(v.aguDic)}:null;}
+  var vd=pgVend(e),mes=pgComMes(sv);
+  if(vd){var c=pgR2(comisionDe(vd,comDesglose(vd,mes)));
+    o.com=(COM_PAGADAS||{})[vd.nombre+'_'+mes]?{pag:true}:(c>0?{m:c,vend:vd.nombre,mes:mes}:null);}else o.com=null;
+  var ot=PG.otro[e.id];o.otr=ot?{m:pgR2(ot.m),sub:ot.t}:{m:0,vacio:true};
+  return o;
+}
+function pgKey(id,k){return id+'|'+k;}
+function pgMonto(id,k,x){var ov=PG.ov[pgKey(id,k)];return ov!=null?ov:(x?x.m:0);}
+function pgToggle(id,k){
+  var e=perGente().find(function(x){return x.id===id;});if(!e)return;
+  var V=pgVals(e,PG.sv),on=!PG.sel[pgKey(id,k)];
+  if(k==='otr'&&!PG.otro[id]){pgOtro(id);return;}
+  (PG_BUNDLE.indexOf(k)>=0?PG_BUNDLE:[k]).forEach(function(kk){var x=V[kk];if(x&&!x.pag)PG.sel[pgKey(id,kk)]=on;});
+  rPer();
+}
+function pgFila(k,on){
+  perGente().forEach(function(e){var x=pgVals(e,PG.sv)[k];if(!x||x.pag||x.vacio)return;
+    (PG_BUNDLE.indexOf(k)>=0?PG_BUNDLE:[k]).forEach(function(kk){var y=pgVals(e,PG.sv)[kk];if(y&&!y.pag)PG.sel[pgKey(e.id,kk)]=!!on;});});
+  rPer();
+}
+function pgEditar(ev,id,k){
+  if(ev)ev.stopPropagation();
+  var e=perGente().find(function(x){return x.id===id;}),x=pgVals(e,PG.sv)[k];
+  var v=prompt('¿Cuánto le vas a pagar de '+PG_K.filter(function(q){return q[0]===k;})[0][1].toLowerCase()+' a '+perCorto(e)+'?\nCalculado: '+fmt(x?x.m:0)+'\n(Déjalo vacío para volver al calculado)',String(pgMonto(id,k,x)));
+  if(v===null)return;v=v.replace(/[$,\s]/g,'');
+  if(v==='')delete PG.ov[pgKey(id,k)];else{var n=parseFloat(v);if(isNaN(n)){alert('Escribe solo el número.');return;}PG.ov[pgKey(id,k)]=pgR2(n);}
+  PG.sel[pgKey(id,k)]=true;rPer();
+}
+function pgOtro(id){
+  var e=perGente().find(function(x){return x.id===id;}),o=PG.otro[id]||{m:'',t:''};
+  var t=prompt('Concepto para '+perCorto(e)+' (ej. bono, préstamo, descuento):',o.t||'');if(t===null)return;
+  var m=prompt('Monto. Usa signo menos para un descuento (ej. -500):',o.m===''?'':String(o.m));if(m===null)return;
+  m=m.replace(/[$,\s]/g,'');
+  if(m===''||+m===0){delete PG.otro[id];delete PG.sel[pgKey(id,'otr')];rPer();return;}
+  if(isNaN(+m)){alert('Escribe solo el número.');return;}
+  PG.otro[id]={m:pgR2(+m),t:(t||'Otro').trim()};PG.sel[pgKey(id,'otr')]=true;delete PG.ov[pgKey(id,'otr')];rPer();
+}
+function pgTotales(){
+  var T={},G=perGente();G.forEach(function(e){var V=pgVals(e,PG.sv),s=0,n=0;
+    PG_K.forEach(function(q){var k=q[0],x=V[k];if(!x||x.pag||!PG.sel[pgKey(e.id,k)])return;s+=pgMonto(e.id,k,x);n++;});
+    T[e.id]={t:pgR2(s),n:n,V:V};});
+  return T;
+}
+// ── foto de cada persona (config fotos_emp: {id: dataURL 192×192}) ──
+function perAv(e,sz,edit){
+  var f=FOTOS_EMP[String(e.id)],ini=String(e.nombre||'?').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('');
+  return '<div class="per-av'+(edit?' ed':'')+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.34)+'px"'+(edit?' title="Cambiar foto" onclick="event.stopPropagation();perFotoPick('+e.id+')"':'')+'>'+
+    (f?'<img src="'+f+'" alt="">':ini)+(edit?'<span class="per-cam">📷</span>':'')+'</div>';
+}
+function perFotoPick(id){
+  if(!esOwnerCU()){return;}
+  var i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=function(){var fl=i.files&&i.files[0];if(!fl)return;var rd=new FileReader();
+    rd.onload=function(){var im=new Image();im.onload=function(){
+      var S=192,c=document.createElement('canvas');c.width=S;c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);
+      x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
+      var url=c.toDataURL('image/jpeg',0.82);
+      cfgGet('fotos_emp',{}).then(function(v){FOTOS_EMP=(v&&typeof v==='object')?v:{};FOTOS_EMP[String(id)]=url;return cfgSet('fotos_emp',FOTOS_EMP);}).then(function(){rPer();});
+    };im.onerror=function(){alert('No se pudo leer esa imagen. Prueba con una foto JPG o PNG.');};im.src=rd.result;};
+    rd.readAsDataURL(fl);};
+  i.click();
+}
+function perFotoQuitar(id){if(!confirm('¿Quitar la foto?'))return;cfgGet('fotos_emp',{}).then(function(v){FOTOS_EMP=(v&&typeof v==='object')?v:{};delete FOTOS_EMP[String(id)];return cfgSet('fotos_emp',FOTOS_EMP);}).then(function(){rPer();});}
+
+function perPagar(){
+  if(PG.sv!==PER.sv){PG={sv:PER.sv,sel:{},ov:{},otro:{}};
+    perGente().forEach(function(e){var V=pgVals(e,PER.sv);PG_BUNDLE.forEach(function(k){if(V[k]&&!V[k].pag)PG.sel[pgKey(e.id,k)]=true;});});}
+  var sv=PG.sv,G=perGente(),T=pgTotales(),own=esOwnerCU(),mes=pgComMes(sv),yr=sv.slice(0,4);
+  var h=perHead('Pagar','hoy','Marca lo que le vas a pagar a cada quien. Sale un recibo por persona.');
+  h+='<div class="per-wk"><i onclick="perNav(-1)">‹</i>Semana '+semanaNum(sv)+' · '+perSemTxt(sv)+'<i onclick="perNav(1)">›</i>'+(sv!==nomLunes()?'<a href="#" onclick="PER.sv=nomLunes();rPer();return false" class="per-hoy">volver a esta semana</a>':'')+'</div>';
+  if(!G.length)return h+'<div class="per-sub">No hay personas activas.</div>';
+  var cols='grid-template-columns:220px repeat('+G.length+',minmax(118px,1fr))';
+  var lbl={sem:['Semana '+semanaNum(sv),'días trabajados · va junto con vacaciones y extras'],vac:['Vacaciones','días de vacaciones de esta semana'],ext:['Horas extra','marcadas en la semana · art. 67 y 68 LFT'],
+    pri:['Prima vacacional 25%','de las vacaciones de esta semana · art. 80 LFT'],agu:['Aguinaldo '+yr,'completo a diciembre · antes del 20 de dic · art. 87 LFT'],
+    com:['Comisiones '+PG_MES[mes],'de las notas con su nombre'],otr:['Otro','bono, préstamo, descuento…']};
+  h+='<div class="pg-wrap"><div class="pg-grid">';
+  h+='<div class="pg-r pg-hd" style="'+cols+'"><div class="pg-c0"><span class="per-sub" style="margin:0">Personal</span></div>'+G.map(function(e){
+    return '<div class="pg-p">'+perAv(e,52,own)+'<div class="pg-pn">'+ptEsc(perCorto(e))+'</div><div class="pg-ps">'+ptEsc(e.puesto||e.suc||'')+'</div></div>';}).join('')+'</div>';
+  PG_K.forEach(function(q){
+    var k=q[0];if(!G.some(function(e){return T[e.id].V[k];}))return;
+    var hay=G.some(function(e){var x=T[e.id].V[k];return x&&!x.pag&&!x.vacio;});
+    h+='<div class="pg-r" style="'+cols+'"><div class="pg-c0"><b>'+lbl[k][0]+'</b><small>'+lbl[k][1]+'</small>'+
+      (hay&&k!=='otr'?'<div class="pg-tl"><span onclick="pgFila(\''+k+'\',1)">todos</span><span onclick="pgFila(\''+k+'\',0)">nadie</span></div>':'')+'</div>';
+    G.forEach(function(e){var x=T[e.id].V[k],key=pgKey(e.id,k),on=!!PG.sel[key];
+      if(!x){h+='<div class="pg-c"><div class="pg-cell na">—</div></div>';return;}
+      if(x.pag){h+='<div class="pg-c"><div class="pg-cell pag">pagado ✓</div></div>';return;}
+      if(x.vacio){h+='<div class="pg-c"><div class="pg-cell add" onclick="pgOtro('+e.id+')">+ agregar</div></div>';return;}
+      var m=pgMonto(e.id,k,x),ov=PG.ov[key]!=null;
+      h+='<div class="pg-c"><div class="pg-cell'+(on?' on':'')+'" onclick="pgToggle('+e.id+',\''+k+'\')">'+
+        '<span class="pg-m">'+(m<0?'− '+fmt(-m):fmt(m))+'</span>'+(x.sub||ov?'<small>'+(ov?'calculado '+fmt(x.m):ptEsc(x.sub))+'</small>':'')+
+        '<i class="pg-ed" title="Cambiar monto" onclick="'+(k==='otr'?'event.stopPropagation();pgOtro('+e.id+')':'pgEditar(event,'+e.id+',\''+k+'\')')+'">✎</i></div></div>';});
+    h+='</div>';
+  });
+  var tt=0,np=0;G.forEach(function(e){tt+=T[e.id].t;if(T[e.id].n)np++;});
+  h+='<div class="pg-r pg-tot" style="'+cols+'"><div class="pg-c0"><b>A pagar</b></div>'+G.map(function(e){return '<div class="pg-c">'+(T[e.id].n?fmt(T[e.id].t):'—')+'</div>';}).join('')+'</div>';
+  h+='</div></div>';
+  h+='<div class="per-foot"><div><div class="per-sub" style="margin:0">Total a pagar · '+np+' persona'+(np!==1?'s':'')+'</div><div class="per-tot"><span>'+fmt(tt)+'</span></div></div>'+
+    '<div>'+(own?'<button class="per-btn p" '+(np?'':'disabled style="opacity:.45"')+' onclick="pgConfirmar()">Pagar y generar recibos</button>':'')+'</div></div>';
+  h+='<div class="per-leg"><span>Toca un monto para marcarlo o quitarlo · ✎ para pagar otra cantidad · la semana, sus vacaciones y sus horas extra van juntas porque son el mismo recibo semanal</span></div>';
+  // pagos hechos desde aquí esta semana
+  var P=Object.keys(PAGOS_SEL).map(function(k){return PAGOS_SEL[k];}).filter(function(p){return p.sv===sv;}).sort(function(a,b){return a.ts<b.ts?1:-1;});
+  if(P.length){
+    h+='<div class="per-h4" style="margin-top:26px;font:800 18px Outfit,var(--ui)">Pagado desde aquí</div>';
+    P.forEach(function(p){var nm=PG_K.filter(function(q){return p.items[q[0]]!=null;}).map(function(q){return q[0]==='otr'?(p.otrTxt||'Otro'):q[1].replace(' 25%','');}).join(', ');
+      h+='<div class="pg-hist"><span><b>'+ptEsc(p.nombre)+'</b> · '+fmt(p.total)+' · '+ptEsc(nm)+' <span class="per-sub" style="display:inline">· '+vacFC(p.fecha)+' · '+ptEsc(p.cuenta)+'</span></span>'+
+        '<span><button class="per-btn s" onclick="pgReimprimir(\''+p.id+'\')">Recibo</button>'+(own?'<button class="per-btn s" onclick="pgDeshacer(\''+p.id+'\')">Deshacer</button>':'')+'</span></div>';});
+  }
+  return h;
+}
+// ── confirmar: cuenta de cada persona ──
+function pgConfirmar(){
+  var G=perGente(),T=pgTotales(),L=G.filter(function(e){return T[e.id].n;});if(!L.length)return;
+  var ctas=Object.keys(BANCOS_INIT||{Efectivo:0});
+  var def=function(e){var c='Efectivo';if(String(e.metpago||'').toLowerCase().indexOf('transfer')>=0){var o=ctas.find(function(x){return x.toLowerCase().indexOf('efectivo')<0;});if(o)c=o;}
+    if(/zib/i.test(e.suc||'')&&!/transfer/i.test(e.metpago||'')&&ctas.indexOf('Efectivo Zibata')>=0)c='Efectivo Zibata';return c;};
+  var ex=document.getElementById('pg-modal');if(ex)ex.remove();
+  var tot=L.reduce(function(s,e){return s+T[e.id].t;},0);
+  var h='<div id="pg-modal" class="pg-ov" onclick="if(event.target===this)this.remove()"><div class="pg-box"><h3>¿De qué cuenta sale cada pago?</h3>'+
+    '<div class="per-sub" style="margin:0 0 12px">Se crea la salida en Movimientos de cada persona (la comisión va aparte, como siempre) y se imprimen los recibos.</div>'+
+    '<div class="field" style="margin:0 0 10px"><label>Fecha de pago</label><input type="date" id="pg-fecha" value="'+todayStr()+'"></div>'+
+    L.map(function(e){var c=def(e);return '<div class="pg-cl"><span>'+perAv(e,30,false)+'<b>'+ptEsc(perCorto(e))+'</b></span><b>'+fmt(T[e.id].t)+'</b><select id="pg-cta-'+e.id+'">'+ctas.map(function(x){return '<option'+(x===c?' selected':'')+'>'+ptEsc(x)+'</option>';}).join('')+'</select></div>';}).join('')+
+    '<div class="pg-cl" style="border-top:2px solid #E8EFF8"><b>Total</b><b>'+fmt(tot)+'</b><span></span></div>'+
+    '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="per-btn s" onclick="document.getElementById(\'pg-modal\').remove()">Cancelar</button><button class="per-btn p" id="pg-go" onclick="pgPagar()">Pagar '+fmt(tot)+'</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend',h);
+}
+function pgMov(mv){return fetch('/api/movimientos',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(mv)})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(d&&d.id)movs.unshift(d);return d&&d.id?d.id:null;});}
+function pgPagar(){
+  var sv=PG.sv,G=perGente(),T=pgTotales(),L=G.filter(function(e){return T[e.id].n;}),fecha=(document.getElementById('pg-fecha')||{}).value||todayStr();
+  var b=document.getElementById('pg-go');if(b){b.disabled=true;b.textContent='Pagando…';}
+  var hechos=[],errs=[];
+  var uno=function(i){
+    if(i>=L.length)return Promise.resolve();
+    var e=L[i],V=T[e.id].V,cta=(document.getElementById('pg-cta-'+e.id)||{}).value||'Efectivo',it={};
+    PG_K.forEach(function(q){var k=q[0],x=V[k];if(x&&!x.pag&&PG.sel[pgKey(e.id,k)])it[k]=pgMonto(e.id,k,x);});
+    var nom=pgR2(['sem','vac','ext','pri','agu','otr'].reduce(function(s,k){return s+(it[k]||0);},0)),com=pgR2(it.com||0),tot=pgR2(nom+com);
+    var id='p'+Date.now().toString(36)+e.id,nm=perCorto(e),semN=semanaNum(sv),zib=/zib/i.test(e.suc||'');
+    var partes=[];if(it.sem!=null)partes.push('Semana '+semN);if(it.pri!=null)partes.push('prima vacacional');if(it.agu!=null)partes.push('aguinaldo '+sv.slice(0,4));if(it.otr!=null)partes.push((PG.otro[e.id]||{}).t||'otro');
+    var desc=(it.sem!=null?'Pago de nomina '+(zib?'Zibata ':'')+'Semana '+semN+' ('+e.nombre+')'+(partes.length>1?' + '+partes.slice(1).join(' + '):''):'Pago '+partes.join(' + ')+' ('+e.nombre+')');
+    var ent={id:id,emp:e.id,nombre:e.nombre,sv:sv,fecha:fecha,cuenta:cta,items:it,total:tot,otrTxt:(PG.otro[e.id]||{}).t||'',mov_ids:[],ts:new Date().toISOString(),anio:sv.slice(0,4)};
+    var p1=nom!==0?pgMov({tipo:'Salida',concepto:'Nómina',desc:desc,cuenta:cta,cta_destino:'',monto:nom,fecha:fecha,mes:parseInt(fecha.split('-')[1],10)-1}):Promise.resolve(null);
+    return p1.then(function(mid){if(mid)ent.mov_ids.push(mid);
+      return com>0?pgMov({tipo:'Salida',concepto:'Comisiones',desc:'COMISION '+V.com.vend+' — '+PG_MES[V.com.mes].toUpperCase()+' '+sv.slice(0,4),cuenta:cta,cta_destino:'',socio:'',monto:com,fecha:fecha,mes:parseInt(fecha.split('-')[1],10)-1}):null;})
+    .then(function(mid){if(mid)ent.mov_ids.push(mid);
+      // marcas en los datos de siempre
+      if(it.sem!=null){
+        ent.prevAgu=(NOM_AGU[sv]||{})[String(e.id)]||'';
+        if(!NOM_AGU[sv])NOM_AGU[sv]={};if(it.agu!=null)NOM_AGU[sv][String(e.id)]='dic';else delete NOM_AGU[sv][String(e.id)];
+        if(!NOM_PAGOS[sv])NOM_PAGOS[sv]={};
+        NOM_PAGOS[sv][String(e.id)]={fecha:fecha,monto:nom,cuenta:cta,concepto:'Nómina',desc:desc,mov_id:ent.mov_ids[0]||null,prima:it.pri||0,vac:it.pri!=null?V.pri.ids:[],agu:it.agu!=null?'dic':'',sel:id};
+      }
+      if(it.pri!=null){ent.vacIds=V.pri.ids;(vacEmp(e.id).salidas||[]).forEach(function(x){if(V.pri.ids.indexOf(x.id)>=0){x.pagada=true;x.fpago=fecha;x.cuenta=cta;x.mov_id=ent.mov_ids[0]||null;x.nom=it.sem!=null?sv:'sel';x.sel=id;}});}
+      if(it.com!=null){ent.comKey=V.com.vend+'_'+V.com.mes;COM_PAGADAS[ent.comKey]={fecha:fecha,monto:com,sel:id};}
+      PAGOS_SEL[id]=ent;hechos.push(ent);
+    }).catch(function(er){errs.push(nm+': '+er.message);}).then(function(){return uno(i+1);});
+  };
+  uno(0).then(function(){
+    try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}
+    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL)]);
+  }).then(function(){
+    var m=document.getElementById('pg-modal');if(m)m.remove();
+    hechos.forEach(function(p){if(typeof logActivity==='function')logActivity('Pagó desde Personal',p.nombre+' — '+fmt(p.total)+' desde '+p.cuenta);});
+    PG.sel={};PG.ov={};PG.otro={};PG.sv=null;
+    if(errs.length)alert('⚠️ No se pudo pagar a:\n'+errs.join('\n')+'\n\nA los demás sí. Vuelve a intentar con los que faltan.');
+    if(hechos.length)pgImprimir(hechos);
+    rPer();
+  });
+}
+function pgDeshacer(pid){
+  var p=PAGOS_SEL[pid];if(!p)return;
+  if(!confirm('¿Deshacer el pago de '+p.nombre+' por '+fmt(p.total)+'?\n\nSe BORRAN sus salidas en Movimientos y todo vuelve a quedar por pagar.'))return;
+  Promise.all((p.mov_ids||[]).map(function(id){return fetch('/api/movimientos/'+id,{method:'DELETE',credentials:'include'}).then(function(){movs=movs.filter(function(m){return m.id!==id;});});}))
+  .then(function(){
+    if(p.items.sem!=null){var cur=pagoDe(p.sv,p.emp);if(cur&&cur.sel===pid)delete NOM_PAGOS[p.sv][String(p.emp)];
+      if(!NOM_AGU[p.sv])NOM_AGU[p.sv]={};if(p.prevAgu)NOM_AGU[p.sv][String(p.emp)]=p.prevAgu;else delete NOM_AGU[p.sv][String(p.emp)];}
+    (vacEmp(p.emp).salidas||[]).forEach(function(x){if(x.sel===pid){x.pagada=false;x.fpago='';x.cuenta='';x.mov_id=null;delete x.nom;delete x.sel;}});
+    if(p.comKey&&COM_PAGADAS[p.comKey]&&COM_PAGADAS[p.comKey].sel===pid){delete COM_PAGADAS[p.comKey];try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}}
+    delete PAGOS_SEL[pid];
+    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL)]);
+  }).then(function(){if(typeof logActivity==='function')logActivity('Deshizo pago desde Personal',p.nombre+' — '+fmt(p.total));PG.sv=null;rPer();})
+  .catch(function(er){alert('No se pudo deshacer: '+er.message);});
+}
+function pgReimprimir(pid){var p=PAGOS_SEL[pid];if(p)pgImprimir([p]);}
+// ── recibos: el recibo semanal de siempre + renglones de lo demás ──
+function pgCapturar(fn){var docs=[],oo=window.open,oc=URL.createObjectURL;
+  URL.createObjectURL=function(b){docs.push(b);return 'about:blank';};window.open=function(){return {close:function(){}};};
+  try{fn();}finally{URL.createObjectURL=oc;window.open=oo;}return docs[0]?docs[0].text():Promise.resolve('');}
+function pgRow(t,m){return '<div class="r"><span>'+t+'</span><span>'+(m<0?'- '+fmt(-m):'+ '+fmt(m))+'</span></div>';}
+function pgReciboHTML(p){
+  var e=(EMPLEADOS||[]).find(function(x){return String(x.id)===String(p.emp);});if(!e)return Promise.resolve('');
+  var it=p.items,sv=p.sv,r=nomFila(e,sv),M=PG_MES;
+  return pgCapturar(function(){genReciboNom(e.id,sv,p.total,r.f,r.desc);}).then(function(html){
+    var extra='',base=0;
+    if(it.sem!=null){
+      // lo que el recibo semanal ya trae impreso
+      base=r.base-r.desc+r.px.monto+(nomAgu(e,sv).monto||0);
+      var pvR=nomPrimas(e,sv);
+      if(it.pri==null)html=html.replace(/<div class="r"><span>Prima vacacional 25%[\s\S]*?ya está incluido en el salario semanal\.<\/div>/,'');else base+=pvR.monto;
+    }else{
+      var cab=html.split('<div class="g2">')[0];
+      html=cab+'<div class="g2"><div><div class="lbl">Empleado</div><b>'+ptEsc(e.nombre)+'</b></div><div><div class="lbl">Puesto</div>'+ptEsc(e.puesto||'')+'</div><div><div class="lbl">Fecha de pago</div>'+vacFF(p.fecha)+'</div><div><div class="lbl">Metodo pago</div>'+ptEsc(p.cuenta||e.metpago||'')+'</div></div>'+
+        '<div style="background:var(--surface2);padding:8px 10px;border-radius:6px"><div class="r t"><span>TOTAL A PAGAR</span><span style="color:#1A5C3A">'+fmt(p.total)+'</span></div></div>'+
+        '<div style="display:flex;justify-content:space-between;margin-top:1.3rem;padding-top:8px;border-top:1px solid #eee"><div style="width:160px;border-top:1px solid #999;padding-top:4px;text-align:center;font-size:10px;color:#aaa">Firma autorizada</div><div style="width:160px;border-top:1px solid #999;padding-top:4px;text-align:center;font-size:10px;color:#aaa">Firma del empleado</div></div></body></html>';
+      if(it.pri!=null){var s=(vacEmp(e.id).salidas||[]).filter(function(x){return x.sel===p.id||(p.vacIds||[]).indexOf(x.id)>=0;});
+        extra+=pgRow('Prima vacacional 25% ('+s.map(function(x){return vacFC(x.del)+' al '+vacFC(x.al);}).join(', ')+')',it.pri);base+=it.pri;}
+      if(it.agu!=null){extra+=pgRow('Aguinaldo '+p.anio+' (completo a diciembre · art. 87 LFT)',it.agu);base+=it.agu;}
+    }
+    if(it.com!=null){var mm=p.comKey?+p.comKey.split('_').pop():pgComMes(sv);extra+=pgRow('Comisiones de '+M[mm]+' (notas con su nombre)',it.com);base+=it.com;}
+    if(it.otr!=null){extra+=pgRow(ptEsc(p.otrTxt||'Otro'),it.otr);base+=it.otr;}
+    var dif=pgR2(p.total-base);if(Math.abs(dif)>=0.5)extra+=pgRow('Ajuste acordado',dif);
+    return html.replace('<div class="r t"><span>TOTAL A PAGAR</span>',extra+'<div class="r t"><span>TOTAL A PAGAR</span>');
+  });
+}
+function pgImprimir(L){
+  var w=window.open('','_blank');if(!w){alert('Permite ventanas emergentes para imprimir los recibos.');return;}
+  w.document.write('<p style="font-family:sans-serif">Preparando recibos…</p>');
+  Promise.all(L.map(pgReciboHTML)).then(function(T){T=T.filter(Boolean);
+    var head=(T[0]||'').match(/<head>[\s\S]*?<\/head>/i);head=head?head[0]:'<head><meta charset="utf-8"></head>';
+    var cuerpos=T.map(function(t){var m=t.match(/<body[^>]*>([\s\S]*?)(<\/body>|$)/i);return (m?m[1]:t).replace(/<scr[\s\S]*?<\/script>/gi,'');});
+    w.document.open();w.document.write('<!DOCTYPE html><html>'+head+'<body>'+cuerpos.map(function(c,i){return '<div style="'+(i<cuerpos.length-1?'page-break-after:always;break-after:page':'')+'">'+c+'</div>';}).join('')+
+      '<scr'+'ipt>window.onload=function(){window.print();}<'+'/scr'+'ipt></body></html>');w.document.close();
+  });
+}
+// El aguinaldo pagado desde aquí sin la semana también cuenta como pagado
+(function(){var o=window.perAguAnio;if(typeof o!=='function')return;window.perAguAnio=function(e,anio){var r=o(e,anio);if(r&&r.pagada)return r;
+  var p=Object.keys(PAGOS_SEL||{}).map(function(k){return PAGOS_SEL[k];}).find(function(p){return String(p.emp)===String(e.id)&&p.anio===anio&&p.items&&p.items.agu!=null;});
+  return p?{sv:p.sv,tipo:'dic',pagada:true}:r;};})();
+
 function rPer(){
   var el=document.getElementById('per-root');if(!el)return;
   if(!PER.sv)PER.sv=nomLunes();if(!PER.mes)PER.mes=todayStr().slice(0,7);
   if(!PER.ok){el.innerHTML='<div class="per-sub" style="padding:40px 0">Cargando…</div>';perCargar().then(rPer).catch(function(){PER.ok=true;rPer();});return;}
-  el.innerHTML=PER.v==='mes'?perMes():PER.v==='per'?perPersona():perSemana();
+  el.innerHTML=PER.v==='mes'?perMes():PER.v==='per'?perPersona():PER.v==='pag'?perPagar():perSemana();
 }
 // Al pagar o deshacer desde el modal de siempre, también se refresca Personal
 (function(){var o=window.rNom;if(typeof o!=='function')return;window.rNom=function(){var r=o.apply(this,arguments);try{if(document.querySelector('#page-per.active'))rPer();}catch(e){}return r;};})();
