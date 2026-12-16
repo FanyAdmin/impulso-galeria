@@ -1292,6 +1292,37 @@ body{background:#fff;color:var(--text)}
 #page-hoy .hoy-pie{text-align:center;font-size:14px;font-weight:600;color:#fff;opacity:.9;margin-top:20px}
 #page-hoy .hoy-ok{background:#fff;border-radius:24px;padding:3.5rem 1rem;text-align:center}
 @media(max-width:600px){#page-hoy .hoy-h1{font-size:40px}#page-hoy .hoy-wrap{padding:22px 16px 30px}}
+
+/* ── MENÚ IZQUIERDO · blanco con pincelada (16-dic) ── */
+.sidebar{background:#fff!important;border-right:1px solid #EEF1F5!important;position:relative}
+.sidebar .sb-logo{border-bottom:none;padding-bottom:.4rem;position:relative}
+#activity-badge-wrap{position:absolute;top:18px;right:16px;z-index:2}
+.sb-bell{position:relative;font-size:16px;cursor:pointer;padding:4px}
+.sb-bell #activity-badge{position:absolute;top:-4px;right:-8px;background:#F6D776;color:#1E2430;font:700 9.5px 'Outfit',var(--ui);border-radius:99px;padding:1px 5px}
+.sbn{padding:4px 10px 8px}
+.sidebar .sb-item,.sidebar .sbg{display:flex;align-items:center;gap:11px;margin:1px 0;padding:8px 10px;border-radius:12px;font:600 14.5px 'Outfit',var(--ui);color:#1E2430;cursor:pointer;box-shadow:none;background:none;letter-spacing:0;text-transform:none}
+.sidebar .sbg::after{display:none}
+.sidebar .sb-item:hover,.sidebar .sbg:hover{background:#F7F9FC;color:#1E2430}
+.sidebar .sb-item.active{background:none;box-shadow:none;color:#1E2430;border-radius:12px}
+.sidebar .sb-item.active::before{display:none}
+.sbi{width:20px;height:20px;flex:none;color:#7C8DA6}
+.sbl{flex:none}
+.sbc{margin-left:auto;font-size:13px;color:#98A2B3;transition:transform .15s}
+.sbb{font:700 10.5px 'Outfit',var(--ui);border-radius:99px;padding:1px 7px;margin-left:auto;display:none}
+.sbb.on{display:inline-block}.sbg .sbb.on+.sbc{margin-left:6px}
+.sbb.c{background:#FCE6E0;color:#B4432B}.sbb.m{background:#FCF3D2;color:#6B5510}.sbb.n{background:#E8EFF8;color:#1F3A5F}
+.sidebar .sb-top.active .sbl,.sidebar .sbg.cur .sbl{background:linear-gradient(transparent 58%,#F6D776 58%);padding:0 3px;margin:0 -3px}
+.sidebar .sb-top.active .sbi,.sidebar .sbg.cur .sbi,.sidebar .sbg.open .sbi{color:#1F3A5F}
+.sidebar .sbg.open .sbc{transform:rotate(90deg)}
+.sidebar .sbg-it{font:500 13.5px 'Outfit',var(--ui)!important;color:#475467!important;padding:6px 10px 6px 12px!important;margin:0 0 0 30px!important;border-left:2px solid #F6D776;border-radius:0 10px 10px 0!important}
+.sidebar .sbg-it.active{color:#1F3A5F!important;font-weight:800!important}
+.sidebar .sbg-it.active .sbl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#1F3A5F;margin:0 8px 2px 0;vertical-align:middle}
+.sidebar .sbg-it.active .sbl{background:none!important}
+.sidebar .sbg-it .sbb{font-size:10px}
+.sidebar:not(.o-not) .g-not,.sidebar:not(.o-cli) .g-cli,.sidebar:not(.o-com) .g-com,.sidebar:not(.o-din) .g-din,.sidebar:not(.o-res) .g-res,.sidebar:not(.o-per) .g-per,.sidebar:not(.o-aju) .g-aju{display:none!important}
+.sidebar .sbg-aju{margin-top:12px;border-top:1px solid #EEF1F5;border-radius:0;padding-top:12px;font:500 13px 'Outfit',var(--ui);color:#667085}
+.sidebar .sbg-aju .sbi{width:18px;height:18px}
+.sidebar .sb-item #aud2-badge,.sidebar .sb-item #activity-badge{margin-left:auto}
 </style>
 </head>
 <body>
@@ -1847,55 +1878,52 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 16-dic · cuentas por cobrar nueva</div>
+    <div class="sb-ver">versión 16-dic · menú nuevo</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
-  <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
-  <div class="sb-section">Ventas</div>
-  <div class="sb-item active" onclick="go('tab')" id="nav-tab" style="font-weight:700">🏁 Mi tablero</div>
-  <div class="sb-item" onclick="go('rec')" id="nav-rec">📦 Recepción</div>
-  <div class="sb-item" onclick="go('cal')" id="nav-cal" style="display:none">📆 Calendario</div>
-  <div class="sb-item" onclick="go('cot')" id="nav-cot">🧮 Cotizador</div>
-  <div class="sb-item" onclick="go('ped')" id="nav-ped">📋 Pedidos</div>
-  <div class="sb-item" onclick="go('cx')" id="nav-cxc">💰 Cuentas x cobrar</div>
-  <div class="sb-item" onclick="go('md')" id="nav-dia">📊 Mi día</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go(czEsAdm()?'cb':'cob')" id="nav-cob">💵 Cobranza</div>
-  <div class="sb-item" onclick="go('ord')" id="nav-ord">🛒 Órdenes de compra</div>
-  <div class="sb-item" onclick="go('pend');rPend()" id="nav-pend">📌 Pendientes</div>
-  <div class="sb-item admin-only" onclick="go('vip');rVIP()" id="nav-vip">⭐ Clientes VIP</div>
-
-  <div class="sb-section">Catálogo</div>
-  <div class="sb-item" onclick="go('cat')" id="nav-cat">🗂 Molduras</div>
-
-  <div class="sb-section admin-only" style="display:none">Admin</div>
-  <div class="sb-item owner-only" style="display:none"  onclick="go('dash')" id="nav-dash">📈 Dashboard</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('mov')" id="nav-mov">🔄 Movimientos</div>
-  <div class="sb-item owner-only" style="display:none"  onclick="go('cxp')" id="nav-cxp">📤 Cuentas x pagar</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('er')" id="nav-er">📉 Estado de resultados</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('ban')" id="nav-ban">🏦 Bancos</div>
-  <div class="sb-item" onclick="go('fx')" id="nav-fac">📄 Facturacion</div>
-
-  <div class="sb-section">Auditoría</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('conban')" id="nav-conban">🧮 Conciliación bancaria</div>
-  <div class="sb-item owner-only" style="display:none" onclick="go('tdc')" id="nav-tdc">💳 Tarjeta de crédito</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('cuadre')" id="nav-cuadre">⚖️ Cuadre de banco</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('audit2')" id="nav-audit2">🔎 Revisión automática <span id="aud2-badge" style="background:#D81B60;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span></div>
-  <div class="sb-item" onclick="go('rev')" id="nav-rev">🔍 Revisión de notas</div>
-  <div class="sb-item owner-only" style="display:none" onclick="go('audit')" id="nav-audit">🔍 Auditoría Efectivo</div>
-  <div class="sb-item owner-only" style="display:none" onclick="go('activity');clearActivityBadge()" id="nav-activity">🔔 Actividad <span id="activity-badge" style="background:#dc2626;color:white;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span></div>
-
-  <div class="sb-section admin-only" style="display:none">Recursos Humanos</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('per')" id="nav-per">👥 Personal</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('rh')" id="nav-rh">👥 Empleados</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('asist')" id="nav-asist">📅 Asistencias</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('nom')" id="nav-nom">💵 Nomina semanal</div>
-  <div class="sb-item owner-only" style="display:none" onclick="go('com')" id="nav-com">💸 Comisiones</div>
-  <div class="sb-item owner-only" style="display:none"  onclick="go('lft')" id="nav-lft">🧮 Calculadora LFT</div>
-
-  <div class="sb-section admin-only" style="display:none">Config</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('vends')" id="nav-vends">🏷 Vendedores</div>
-  <div class="sb-item owner-only" style="display:none" onclick="go('usr')" id="nav-usr">👤 Usuarios</div>
-
+  <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
+  <nav class="sbn">
+  <div class="sb-item active sb-top" onclick="go('tab')" id="nav-tab"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="sbl">Inicio</span><span class="sbb" id="b-nav-tab"></span></div>
+  <div class="sb-item sb-top" onclick="go('md')" id="nav-dia"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sbl">Mi día</span><span class="sbb" id="b-nav-dia"></span></div>
+  <div class="sb-section sbg" data-g="not" onclick="sbTog('not')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="sbl">Notas</span><span class="sbb" id="bg-not"></span><span class="sbc">›</span></div>
+  <div class="sb-item sbg-it g-not" onclick="go('cot')" id="nav-cot"><span class="sbl">Cotizador</span><span class="sbb" id="b-nav-cot"></span></div>
+  <div class="sb-item sbg-it g-not" onclick="go('ped')" id="nav-ped"><span class="sbl">Pedidos</span><span class="sbb" id="b-nav-ped"></span></div>
+  <div class="sb-item sbg-it g-not" onclick="go('pend');rPend()" id="nav-pend"><span class="sbl">Pendientes</span><span class="sbb" id="b-nav-pend"></span></div>
+  <div class="sb-item sbg-it g-not" onclick="go('rec')" id="nav-rec"><span class="sbl">Recepción</span><span class="sbb" id="b-nav-rec"></span></div>
+  <div class="sb-item sbg-it g-not" onclick="go('cal')" id="nav-cal" style="display:none"><span class="sbl">Calendario</span><span class="sbb" id="b-nav-cal"></span></div>
+  <div class="sb-section sbg" data-g="cli" onclick="sbTog('cli')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.4 2 5 5.4"/></svg><span class="sbl">Clientes</span><span class="sbb" id="bg-cli"></span><span class="sbc">›</span></div>
+  <div class="sb-item sbg-it g-cli" onclick="go('cx')" id="nav-cxc"><span class="sbl">Cuentas por cobrar</span><span class="sbb" id="b-nav-cxc"></span></div>
+  <div class="sb-item admin-only sbg-it g-cli" onclick="go('vip');rVIP()" id="nav-vip"><span class="sbl">Clientes VIP</span><span class="sbb" id="b-nav-vip"></span></div>
+  <div class="sb-section sbg" data-g="com" onclick="sbTog('com')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="sbl">Compras</span><span class="sbb" id="bg-com"></span><span class="sbc">›</span></div>
+  <div class="sb-item sbg-it g-com" onclick="go('ord')" id="nav-ord"><span class="sbl">Órdenes de compra</span><span class="sbb" id="b-nav-ord"></span></div>
+  <div class="sb-item sbg-it g-com" onclick="go('cat')" id="nav-cat"><span class="sbl">Molduras</span><span class="sbb" id="b-nav-cat"></span></div>
+  <div class="sb-section sbg" data-g="din" onclick="sbTog('din')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14.5" r="1.3"/></svg><span class="sbl">Dinero</span><span class="sbb" id="bg-din"></span><span class="sbc">›</span></div>
+  <div class="sb-item admin-only sbg-it g-din" style="display:none" onclick="go(czEsAdm()?'cb':'cob')" id="nav-cob"><span class="sbl">Cobranza</span><span class="sbb" id="b-nav-cob"></span></div>
+  <div class="sb-item admin-only sbg-it g-din" style="display:none" onclick="go('mov')" id="nav-mov"><span class="sbl">Movimientos</span><span class="sbb" id="b-nav-mov"></span></div>
+  <div class="sb-item admin-only sbg-it g-din" style="display:none" onclick="go('ban')" id="nav-ban"><span class="sbl">Bancos</span><span class="sbb" id="b-nav-ban"></span></div>
+  <div class="sb-item sbg-it g-din" onclick="go('fx')" id="nav-fac"><span class="sbl">Facturación</span><span class="sbb" id="b-nav-fac"></span></div>
+  <div class="sb-item owner-only sbg-it g-din" style="display:none"  onclick="go('cxp')" id="nav-cxp"><span class="sbl">Cuentas por pagar</span><span class="sbb" id="b-nav-cxp"></span></div>
+  <div class="sb-section sbg" data-g="res" onclick="sbTog('res')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="sbl">Resultados</span><span class="sbb" id="bg-res"></span><span class="sbc">›</span></div>
+  <div class="sb-item admin-only sbg-it g-res" style="display:none" onclick="go('er')" id="nav-er"><span class="sbl">Estado de resultados</span><span class="sbb" id="b-nav-er"></span></div>
+  <div class="sb-item owner-only sbg-it g-res" style="display:none"  onclick="go('dash')" id="nav-dash"><span class="sbl">Dashboard</span><span class="sbb" id="b-nav-dash"></span></div>
+  <div class="sb-section sbg" data-g="per" onclick="sbTog('per')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6.2 7-6.2s6.2 2.2 7 6.2"/></svg><span class="sbl">Personal</span><span class="sbb" id="bg-per"></span><span class="sbc">›</span></div>
+  <div class="sb-item admin-only sbg-it g-per" style="display:none" onclick="go('per')" id="nav-per"><span class="sbl">Personal</span><span class="sbb" id="b-nav-per"></span></div>
+  <div class="sb-item owner-only sbg-it g-per" style="display:none" onclick="go('com')" id="nav-com"><span class="sbl">Comisiones</span><span class="sbb" id="b-nav-com"></span></div>
+  <div class="sb-item owner-only sbg-it g-per" style="display:none"  onclick="go('lft')" id="nav-lft"><span class="sbl">Calculadora LFT</span><span class="sbb" id="b-nav-lft"></span></div>
+  <div class="sb-section sbg sbg-aju" data-g="aju" onclick="sbTog('aju')"><svg class="sbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="sbl">Ajustes y revisión</span><span class="sbb" id="bg-aju"></span><span class="sbc">›</span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('conban')" id="nav-conban"><span class="sbl">Conciliación bancaria</span><span class="sbb" id="b-nav-conban"></span></div>
+  <div class="sb-item owner-only sbg-it g-aju" style="display:none" onclick="go('tdc')" id="nav-tdc"><span class="sbl">Tarjeta de crédito</span><span class="sbb" id="b-nav-tdc"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('cuadre')" id="nav-cuadre"><span class="sbl">Cuadre de banco</span><span class="sbb" id="b-nav-cuadre"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('audit2')" id="nav-audit2"><span class="sbl">Revisión automática</span> <span id="aud2-badge" style="background:#D81B60;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span><span class="sbb" id="b-nav-audit2"></span></div>
+  <div class="sb-item sbg-it g-aju" onclick="go('rev')" id="nav-rev"><span class="sbl">Revisión de notas</span><span class="sbb" id="b-nav-rev"></span></div>
+  <div class="sb-item owner-only sbg-it g-aju" style="display:none" onclick="go('audit')" id="nav-audit"><span class="sbl">Auditoría efectivo</span><span class="sbb" id="b-nav-audit"></span></div>
+  <div class="sb-item owner-only sbg-it g-aju" style="display:none" onclick="go('activity');clearActivityBadge()" id="nav-activity"><span class="sbl">Actividad</span> <span id="activity-badge" style="background:#dc2626;color:white;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;margin-left:4px"></span><span class="sbb" id="b-nav-activity"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('rh')" id="nav-rh"><span class="sbl">Empleados</span><span class="sbb" id="b-nav-rh"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('asist')" id="nav-asist"><span class="sbl">Asistencias</span><span class="sbb" id="b-nav-asist"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('nom')" id="nav-nom"><span class="sbl">Nómina semanal</span><span class="sbb" id="b-nav-nom"></span></div>
+  <div class="sb-item admin-only sbg-it g-aju" style="display:none" onclick="go('vends')" id="nav-vends"><span class="sbl">Vendedores</span><span class="sbb" id="b-nav-vends"></span></div>
+  <div class="sb-item owner-only sbg-it g-aju" style="display:none" onclick="go('usr')" id="nav-usr"><span class="sbl">Usuarios</span><span class="sbb" id="b-nav-usr"></span></div>
+  </nav>
   <div id="sb-vertodo" onclick="toggleMenuDueno()" style="display:none;margin:12px 8px 4px;padding:8px 10px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--text3);background:rgba(20,24,31,.045);cursor:pointer;text-align:center;user-select:none">⋯ Ver todo el menú</div>
 
   <div class="sb-foot">
@@ -3275,7 +3303,7 @@ function doLogin(){
       ['nav-pend','nav-ord'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='';});
     }
     // Pantallas retiradas: no se muestran a nadie (se esconden, no se borran)
-    ['nav-cal','nav-hoy','nav-cuadre','nav-audit2','nav-rec','nav-rh','nav-asist','nav-nom','nav-lft'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+    ['nav-cal','nav-hoy','nav-cuadre','nav-audit2','nav-rec','nav-asist','nav-nom'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
     // Revisión de notas: solo la dueña, la dirección y admin
     (function(){var r=document.getElementById('nav-rev');if(r&&['owner','admin','dueno'].indexOf(u.role)<0)r.style.display='none';})();
     // Una sección solo se ve si le quedó al menos un renglón visible
@@ -18471,6 +18499,35 @@ function cxEdoCliente(clave){
 // Al registrar un abono o cancelar se refresca también esta vista
 (function(){var o=window.rCxC;if(typeof o!=='function')return;window.rCxC=function(){var r;try{r=o.apply(this,arguments);}catch(e){console.error(e);}try{if(document.querySelector('#page-cx.active'))rCx();}catch(e){}return r;};})();
 
+
+// ═══ MENÚ IZQUIERDO: áreas que se abren y cierran ═══════════════════════════
+// Las áreas son .sb-section (así la lógica de siempre por rol las oculta solas
+// si no les queda ningún renglón). Abierta = la del lugar donde estás + las que abras.
+var SB_OPEN={},SB_CUR='';try{SB_OPEN=JSON.parse(localStorage.getItem('sb_open')||'{}')||{};}catch(e){}
+function sbAbierta(g){return Object.prototype.hasOwnProperty.call(SB_OPEN,g)?!!SB_OPEN[g]:g===SB_CUR;}
+function sbPinta(){var sb=document.querySelector('.sidebar');if(!sb)return;
+  ['not','cli','com','din','res','per','aju'].forEach(function(g){var on=sbAbierta(g);sb.classList.toggle('o-'+g,on);var h=sb.querySelector('.sbg[data-g="'+g+'"]');if(h)h.classList.toggle('open',on);});}
+function sbTog(g){SB_OPEN[g]=!sbAbierta(g);try{localStorage.setItem('sb_open',JSON.stringify(SB_OPEN));}catch(e){}sbPinta();sbBadges();}
+function sbSync(){
+  var sb=document.querySelector('.sidebar');if(!sb)return;
+  sb.querySelectorAll('.sbg').forEach(function(h){h.classList.remove('cur');});
+  var a=sb.querySelector('.sb-item.active.sbg-it'),g=a?((a.className.match(/\bg-([a-z]+)/)||[])[1]||''):'';
+  if(g!==SB_CUR){SB_CUR=g;if(g&&Object.prototype.hasOwnProperty.call(SB_OPEN,g)&&!SB_OPEN[g]){delete SB_OPEN[g];try{localStorage.setItem('sb_open',JSON.stringify(SB_OPEN));}catch(e){}}}
+  if(g){var h=sb.querySelector('.sbg[data-g="'+g+'"]');if(h)h.classList.add('cur');}
+  sbPinta();sbBadges();
+}
+// Números: solo cuando algo espera acción (coral = vencido, mantequilla = por hacer, azul = por revisar)
+function sbB(id,n,c){var e=document.getElementById(id);if(!e)return;n=+n||0;e.textContent=n>99?'99+':n;e.className='sbb'+(n>0?' on '+c:'');}
+function sbBadges(){
+  var G={};var put=function(nav,g,n,c){sbB('b-'+nav,n,c);if(n>0){G[g]=G[g]||{n:0,c:c};G[g].n+=n;if(c==='c')G[g].c='c';}};
+  try{if(typeof CX!=='undefined'&&CX.ok)put('nav-cxc','cli',cxHoy(cxGrupos()).length,'c');}catch(e){}
+  try{if(document.getElementById('nav-cob').style.display!=='none'&&typeof cbDias==='function'&&typeof CONCIL!=='undefined'&&CONCIL&&CONCIL.lineas)put('nav-cob','din',cbDias().filter(function(d){return d.est==='ok'||d.est==='no';}).length,'n');}catch(e){}
+  try{if(typeof fgPorFacturar==='function'){var f=fgPorFacturar();put('nav-fac','din',Array.isArray(f)?f.length:0,'n');}}catch(e){}
+  try{if(typeof tbEtapas==='function'){var E=tbEtapas();put('nav-ord','com',E&&E.pedir?E.pedir.length:0,'m');}}catch(e){}
+  ['not','cli','com','din','res','per','aju'].forEach(function(g){var x=G[g];sbB('bg-'+g,x&&!sbAbierta(g)?x.n:0,x?x.c:'n');});
+}
+(function(){var o=window.go;if(typeof o!=='function')return;window.go=function(){var r=o.apply(this,arguments);try{sbSync();}catch(e){}return r;};})();
+setInterval(function(){try{sbBadges();}catch(e){}},60000);
 function rPer(){
   var el=document.getElementById('per-root');if(!el)return;
   if(!PER.sv)PER.sv=nomLunes();if(!PER.mes)PER.mes=todayStr().slice(0,7);
