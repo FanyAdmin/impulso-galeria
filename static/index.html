@@ -1047,6 +1047,37 @@ body{background:#fff;color:var(--text)}
 .kpz.on .l,.kpz.on .c{color:#C9D6EA}
 .lect{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 14px;background:#F7F6F6;border-left:3px solid var(--ciruela);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.5}
 .cta-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;flex:none}
+/* ── MI DÍA (vista nueva) · azul polvo y mantequilla ── */
+#page-md{font-family:'Plus Jakarta Sans',var(--ui)}
+#page-md .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
+.md-chips{display:flex;gap:6px;margin-top:18px}.md-chips span{padding:7px 15px;border-radius:99px;font:600 13px 'Outfit',var(--ui);color:#667085;cursor:pointer}.md-chips span.on{background:#E8EFF8;color:#1F3A5F}
+.md-fol{font-size:12.5px;color:#667085;margin-top:14px}.md-bien{color:#2F6B4F}.md-mal{color:#B4432B}
+.md-kp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border:1px solid #EEF1F5;border-radius:20px;overflow:hidden;background:#fff}
+.md-kp>div{padding:16px 20px;border-left:1px solid #EEF1F5;cursor:pointer}.md-kp>div:first-child{border-left:none}.md-kp>div:hover{background:#F7F9FC}
+.md-kp .k{font:600 12.5px 'Outfit',var(--ui);color:#667085}
+.md-big{font:800 28px 'Outfit',var(--ui);color:#1E2430;font-variant-numeric:tabular-nums}
+.md-ks{font-size:12.5px;color:#667085;margin-top:2px}
+.md-sec{font:800 22px 'Outfit',var(--ui);margin:34px 0 0;color:#1E2430}.md-sec u{text-decoration:none;background:linear-gradient(transparent 62%,#F6D776 62%);padding:0 3px}
+.md-tw{overflow-x:auto}
+#page-md .md-t{min-width:980px}#page-md .md-t td{padding:12px 8px;font-size:13px}#page-md .md-t th{padding:0 8px 8px}#page-md .md-t td.r{text-align:right}#page-md .md-t td.l{text-align:left}
+.md-hl td{background:#FFFBF0}
+.md-tag{display:inline-block;font:600 11.5px 'Outfit',var(--ui);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.md-az{background:#E8EFF8;color:#1F3A5F}.md-man{background:#FCF3D2;color:#6B5510}.md-cor{background:#FCE6E0;color:#B4432B}.md-ok{background:#E3F1EA;color:#2F6B4F}
+.md-s{display:block;font-size:11.5px;margin-top:2px}
+.md-mini{border:none;border-radius:10px;padding:6px 11px;font:600 12px 'Outfit',var(--ui);cursor:pointer;background:#E8EFF8;color:#1F3A5F}
+.md-ed{border:none;background:none;cursor:pointer;color:#667085;font-size:13px;padding:4px 5px}
+.md-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:12px 0 4px;background:#EEF1F5}.md-bar i{display:block}
+.md-ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:10px}
+.md-cta{border:1px solid #EEF1F5;border-radius:18px;padding:14px 18px;background:#fff}.md-cta-x{border-color:#F3B7A8}
+.md-cta h4{margin:0;display:flex;align-items:center;gap:8px;font:700 14px 'Outfit',var(--ui);color:#1E2430}.md-cta h4 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.md-cl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:5px 0;border-top:1px solid #EEF1F5}.md-g{color:#667085}
+.md-card{border:1px solid #EEF1F5;border-radius:18px;padding:14px 20px;margin-top:10px;background:#fff}.md-card.on{border-color:#B9CCE4;box-shadow:0 6px 18px -10px rgba(31,58,95,.25)}
+.md-row{display:flex;align-items:center;gap:16px;cursor:pointer}
+.md-ico{width:34px;height:34px;border-radius:11px;background:#E8EFF8;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.md-rt{flex:1}.md-rt b{font:700 15px 'Outfit',var(--ui)}.md-rt div{font-size:12.5px;color:#667085;margin-top:2px}
+.md-chev{color:#667085;width:14px;text-align:center}
+.md-body{margin-top:14px;padding-top:6px;border-top:1px dashed #DCE3EC}
+@media(max-width:900px){.md-kp{grid-template-columns:1fr 1fr}.md-kp>div:nth-child(3){border-left:none}}
 /* ── PERSONAL (RH en una pantalla) · azul polvo y mantequilla ── */
 #page-per{--pz:#B9CCE4;--pzs:#E8EFF8;--pn:#1F3A5F;--pm:#F6D776;--pms:#FCF3D2;--pc:#B4432B;--pcs:#FCE6E0;--pl:#EEF1F5;--pt2:#667085;font-family:'Plus Jakarta Sans',var(--ui)}
 #page-per .per-hd,#page-fx .per-hd,#page-cb .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
@@ -1685,7 +1716,7 @@ body{background:#fff;color:var(--text)}
     <div id="cs-otros" style="font-size:11.5px;color:var(--text3);margin:2px 0 10px"></div>
     <div id="cs-cont-wrap" class="field"><label>¿Cuánto efectivo de ese día contaste? <span style="font-weight:400;color:var(--text3)">(sin el fondo de caja ni lo de días anteriores)</span></label><input type="number" step="0.01" id="cs-cont" oninput="cieCalc()"></div>
     <div id="cs-dif" style="font-size:13px;margin:6px 0 10px"></div>
-    <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="cs-noab" onchange="cieCalc()"> Ese día la sucursal no abrió</label>
+    <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="cs-noab" onchange="cieCalc()" style="width:auto"> Ese día la sucursal no abrió</label>
     <label id="cs-limpio-wrap" style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:4px 0 10px;padding:9px 11px;background:var(--menta-l);border-radius:10px;cursor:pointer"><input type="checkbox" id="cs-limpio" style="width:17px;height:17px"> 🧹 Dejé limpio y ordenado mi lugar de trabajo</label>
     <div class="field"><label>Comentario para Estefania</label><input id="cs-com" placeholder="Obligatorio si hay diferencia o si no abrió"></div>
   </div>
@@ -1767,7 +1798,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 15-dic · cobranza nueva</div>
+    <div class="sb-ver">versión 15-dic · mi día nuevo</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -1778,7 +1809,7 @@ body{background:#fff;color:var(--text)}
   <div class="sb-item" onclick="go('cot')" id="nav-cot">🧮 Cotizador</div>
   <div class="sb-item" onclick="go('ped')" id="nav-ped">📋 Pedidos</div>
   <div class="sb-item" onclick="go('cxc')" id="nav-cxc">💰 Cuentas x cobrar</div>
-  <div class="sb-item" onclick="go('dia')" id="nav-dia">📊 Mi día</div>
+  <div class="sb-item" onclick="go('md')" id="nav-dia">📊 Mi día</div>
   <div class="sb-item admin-only" style="display:none" onclick="go(czEsAdm()?'cb':'cob')" id="nav-cob">💵 Cobranza</div>
   <div class="sb-item" onclick="go('ord')" id="nav-ord">🛒 Órdenes de compra</div>
   <div class="sb-item" onclick="go('pend');rPend()" id="nav-pend">📌 Pendientes</div>
@@ -2385,6 +2416,7 @@ body{background:#fff;color:var(--text)}
   </div>
 </div>
 <div class="page" id="page-cb"><div id="cb-root"></div></div>
+<div class="page" id="page-md"><div id="md-root"></div></div>
 <div class="page" id="page-cob">
   <div id="cz2" style="display:none;margin-bottom:12px"></div>
   <div id="cob-fijo" style="position:sticky;top:0;z-index:20;background:var(--surface);padding-top:2px;margin:-2px -2px 0;box-shadow:0 6px 12px -8px rgba(16,24,40,.25)">
@@ -3451,10 +3483,11 @@ function go(id){
   document.getElementById('page-'+id).classList.add('active');
   const nav=document.getElementById('nav-'+id);if(nav)nav.classList.add('active');
   if(id==='cb'||id==='cob'){var _nc=document.getElementById('nav-cob');if(_nc)_nc.classList.add('active');if(id==='cob'&&czEsAdm()){var _pc=document.getElementById('page-cob');if(_pc&&!_pc.querySelector(':scope > .per-back'))_pc.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'cb\')">‹ Volver a Cobranza</div>');}}
+  if(id==='md'||id==='dia'){var _nd=document.getElementById('nav-dia');if(_nd)_nd.classList.add('active');if(id==='dia'){var _pd=document.getElementById('page-dia');if(_pd&&!_pd.querySelector(':scope > .per-back'))_pd.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'md\')">‹ Volver a Mi día</div>');}}
   if(id==='fx'||id==='fac'){var _nf=document.getElementById('nav-fac');if(_nf)_nf.classList.add('active');if(id==='fac'){var _pf=document.getElementById('page-fac');if(_pf&&!_pf.querySelector(':scope > .per-back'))_pf.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'fx\')">‹ Volver a Facturación</div>');}}
   if(['per','rh','asist','nom','lft'].indexOf(id)>=0){var _np=document.getElementById('nav-per');if(_np)_np.classList.add('active');
     if(id!=='per'){var _pg=document.getElementById('page-'+id);if(_pg&&!_pg.querySelector(':scope > .per-back'))_pg.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'per\')">‹ Volver a Personal</div>');}}
-  ({ped:rPed2,cxc:rCxC2,dia:()=>{cargarMapaCta().then(rDia);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
+  ({ped:rPed2,cxc:rCxC2,dia:()=>{cargarMapaCta().then(rDia);},md:()=>{cargarMapaCta().then(rMd,rMd);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
     fx:rFx,per:rPer,rh:rEmps,asist:()=>{initAsistSels();rAsist();},nom:()=>{initNomSems();cargarNomPagos().then(rNom);},
     lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cb:rCb,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
   })[id]?.();
@@ -5064,6 +5097,189 @@ function rDia(){
     return `<tr><td class="mono" style="font-weight:600">${p.folio}</td><td>${p.cli}</td><td>${sucBadge(p.suc||'—')}</td><td>${metCell}</td><td class="mono">${fmt(p.total)}</td><td class="mono">${fmt(dejoHoy)}${((p.ant||0)-dejoHoy)>0.5?'<div style="font-size:10px;color:var(--text3)">pagado a la fecha: '+fmt(p.ant)+'</div>':''}</td><td>${dl}</td><td>${badge}</td><td>${btn}</td><td>${USERS.find(x=>x.key===CU)?.role==='owner'?`<button onclick="editPed(${idx})" style="padding:3px 7px;border:1px solid #ccc;border-radius:4px;cursor:pointer;font-size:11px;margin-right:3px">✏️</button>`:''}${(USERS.find(x=>x.key===CU)?.role==='admin'||USERS.find(x=>x.key===CU)?.role==='owner')?`<button onclick="delPed(${idx})" style="padding:3px 7px;border:1px solid #fca5a5;border-radius:4px;cursor:pointer;font-size:11px;color:#991B1B">🗑</button>`:''}</td></tr>`;
   }).join('');
 }
+
+// ═══ MI DÍA (vista nueva) ════════════════════════════════════════════════════
+// Lo mismo que se veía antes (notas que entraron, dinero por cuenta, liquidaciones)
+// más lo que se entregó ese día, avisos por nota y lo que falta para cerrar.
+var MD={suc:'Ambas',dia:null,open:{}};
+var MD_DS=['dom','lun','mar','mié','jue','vie','sáb'],MD_MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function mdF(f){f=String(f||'').slice(0,10);if(!f)return '';var d=new Date(f+'T12:00:00');if(isNaN(d))return f;return MD_DS[d.getDay()]+' '+d.getDate()+' '+MD_MS[d.getMonth()];}
+function mdHab(a,b){a=String(a||'').slice(0,10);b=String(b||'').slice(0,10);if(!a||!b)return null;var d=new Date(a+'T12:00:00'),h=new Date(b+'T12:00:00'),n=0;if(isNaN(d)||isNaN(h))return null;while(d<h){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n++;}return n;}
+function mdAdm(){var u=_u()||{};return u.role==='admin'||u.role==='owner';}
+function mdSucU(){var u=_u()||{};return u.suc||'';}
+function mdSucOk(s){if(!mdAdm())return s===mdSucU();return MD.suc==='Ambas'||s===MD.suc;}
+function mdSinMet(m){var t=String(m||'').trim().toLowerCase();return !t||t.indexOf('no dej')>=0;}
+function mdEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function mdTagSuc(s){return '<span class="md-tag '+(/zibata/i.test(s)?'md-man':'md-az')+'">'+mdEsc(s||'—')+'</span>';}
+function mdNav(n){var d=new Date((MD.dia||todayStr())+'T12:00:00');d.setDate(d.getDate()+n);var f=dateStrLocal(d);if(f>todayStr())f=todayStr();MD.dia=f;rMd();}
+function mdIr(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+function mdToggle(k){MD.open[k]=!MD.open[k];rMd();}
+function mdVistaAnterior(){var f=document.getElementById('dia-fecha');if(f)f.value=MD.dia||todayStr();go('dia');}
+
+// Cobros del día: anticipos de las notas que entraron + abonos/liquidaciones
+function mdCobros(dia){
+  var out=[],adm=mdAdm(),u=_u()||{};
+  misP().filter(function(p){return p.fecha===dia&&mdSucOk(p.suc);}).forEach(function(p){
+    var v=antIni(p);if(v<=0.5)return;
+    out.push({key:'ped:'+p.id,tipo:'anticipo',folio:p.folio,cli:p.cli||'',suc:p.suc||'',met:p.met,monto:v,nueva:true});
+  });
+  (ABONOS||[]).filter(function(a){return a.fecha===dia&&(adm||u.role==='taller'||a.suc===u.suc)&&mdSucOk(a.suc);}).forEach(function(a){
+    out.push({key:'ab:'+a.id,id:a.id,tipo:a.tipo==='Liquidacion'?'liquidación':'abono',folio:a.folio,cli:a.cli||'',suc:a.suc||'',met:a.met,monto:+a.monto||0,nueva:false});
+  });
+  out.forEach(function(c){c.cta=mdSinMet(c.met)?'Sin método':(ctaSugerida(c.met,c.suc)||c.met);});
+  return out;
+}
+// ¿Los folios del día van seguidos?
+function mdFolios(L){
+  var por={};L.forEach(function(p){var n=folioNum(p);if(n==null)return;(por[p.suc||'—']=por[p.suc||'—']||[]).push(n);});
+  var ks=Object.keys(por).sort();if(!ks.length)return '';
+  return 'Folios del día · '+ks.map(function(s){
+    var ns=por[s].sort(function(a,b){return a-b;}),mn=ns[0],mx=ns[ns.length-1];
+    var todos={};(pedidos||[]).forEach(function(p){if((p.suc||'—')===s){var n=folioNum(p);if(n!=null)todos[n]=1;}});
+    var falta=[];for(var i=mn+1;i<mx&&falta.length<6;i++)if(!todos[i])falta.push(i);
+    return mdEsc(s)+' '+(mn===mx?mn:mn+' a '+mx)+' '+(falta.length?'<b class="md-mal">falta '+falta.join(', ')+'</b>':'<b class="md-bien">sin saltos ✓</b>');
+  }).join(' · ');
+}
+// Aviso de cada nota que entró
+function mdAviso(p){
+  var dejo=antIni(p),tot=+p.total||0,debe=pzDebe(p);
+  if(tot>0&&debe<=0.5)return ['md-ok','pagada',false];
+  if(dejo<=0.5)return mdSinMet(p.met)?['md-cor','no dejó anticipo',true]:['md-cor','dice '+String(p.met).trim().split(/\s+/)[0].toLowerCase()+', sin pago',true];
+  var pc=tot>0?Math.round(dejo/tot*100):0;
+  return [pc<50?'md-man':'md-az','dejó '+pc+'%',false];
+}
+
+function rMd(){
+  var el=document.getElementById('md-root');if(!el)return;
+  var hoy=todayStr();if(!MD.dia)MD.dia=hoy;
+  var dia=MD.dia,adm=mdAdm(),u=_u()||{},esOwner=u.role==='owner';
+  var L=misP().filter(function(p){return p.fecha===dia&&mdSucOk(p.suc);}).sort(function(a,b){return (folioNum(b)||0)-(folioNum(a)||0);});
+  var E=misP().filter(function(p){return pzEntregado(p)&&String(p.entrega_real||p.entregaF||'').slice(0,10)===dia&&mdSucOk(p.suc);});
+  var C=mdCobros(dia);
+  var vend=L.reduce(function(s,p){return s+(+p.total||0);},0);
+  var cobN=C.filter(function(c){return c.nueva;}).reduce(function(s,c){return s+c.monto;},0);
+  var cobA=C.filter(function(c){return !c.nueva;}).reduce(function(s,c){return s+c.monto;},0);
+  var porCob=L.reduce(function(s,p){return s+pzDebe(p);},0);
+  var eLiq=E.filter(function(p){return pzDebe(p)<=0.5;}).length;
+  var dObj=new Date(dia+'T12:00:00');
+  var fTxt=dObj.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});fTxt=fTxt.charAt(0).toUpperCase()+fTxt.slice(1);
+
+  var h='<div class="per-hd"><div><h1 class="per-h1">Mi <span>día</span></h1><div class="per-sub">'+fTxt+(adm?'':' · '+mdEsc(mdSucU()))+'</div></div>'+
+    '<div class="per-wk" style="margin:0"><i onclick="mdNav(-1)">‹</i><label style="cursor:pointer;position:relative">'+(dia===hoy?'Hoy':mdF(dia))+
+    '<input type="date" value="'+dia+'" max="'+hoy+'" onchange="if(this.value){MD.dia=this.value;rMd();}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>'+
+    (dia<hoy?'<i onclick="mdNav(1)">›</i><span class="per-hoy" style="cursor:pointer" onclick="MD.dia=todayStr();rMd()">ir a hoy</span>':'<i style="opacity:.35;cursor:default">›</i>')+'</div></div>';
+  if(adm)h+='<div class="md-chips">'+['Ambas','Jardines','Zibata'].map(function(s){return '<span class="'+(MD.suc===s?'on':'')+'" onclick="MD.suc=\''+s+'\';rMd()">'+(s==='Ambas'?'Las dos':s)+'</span>';}).join('')+'</div>';
+  var fol=mdFolios(L);if(fol)h+='<div class="md-fol">'+fol+'</div>';
+
+  h+='<div class="md-kp">'+
+    '<div onclick="mdIr(\'md-ent\')"><div class="k">Entraron</div><div class="md-big">'+L.length+' nota'+(L.length===1?'':'s')+'</div><div class="md-ks">'+fmt(vend)+' vendido</div></div>'+
+    '<div onclick="mdIr(\'md-sal\')"><div class="k">Se entregaron</div><div class="md-big">'+E.length+' nota'+(E.length===1?'':'s')+'</div><div class="md-ks">'+(E.length?(eLiq===E.length?(E.length===1?'liquidada ✓':'todas liquidadas ✓'):(E.length-eLiq)+' se fue'+(E.length-eLiq===1?'':'ron')+' debiendo'):'—')+'</div></div>'+
+    '<div onclick="mdIr(\'md-din\')"><div class="k">Cobrado</div><div class="md-big" style="color:#2F6B4F">'+fmt(cobN+cobA)+'</div><div class="md-ks">'+fmt(cobN)+' de notas nuevas · '+fmt(cobA)+' de anteriores</div></div>'+
+    '<div onclick="mdIr(\'md-ent\')"><div class="k">Quedó por cobrar</div><div class="md-big" style="color:#8A6A10">'+fmt(porCob)+'</div><div class="md-ks">de las notas de este día</div></div></div>';
+
+  // ── Notas que entraron
+  var nRev=L.filter(function(p){return mdAviso(p)[2];}).length;
+  h+='<div class="md-sec" id="md-ent">Notas que <u>entraron</u></div><div class="per-sub" style="margin:2px 0 8px">'+(L.length?L.length+' nota'+(L.length===1?'':'s')+(nRev?' · '+nRev+' sin pago registrado':''):(dia===hoy?'Todavía no entra ninguna nota hoy.':'Ese día no entró ninguna nota.'))+'</div>';
+  if(L.length){
+    h+='<div class="md-tw"><table class="per-t md-t"><thead><tr><th class="l" style="width:62px">Nota</th><th class="l">Cliente</th><th class="l" style="width:92px">Sucursal</th><th class="r" style="width:96px">Total</th><th class="r" style="width:96px">Dejó</th><th class="l" style="width:130px">Método</th><th class="r" style="width:96px">Debe</th><th class="l" style="width:104px">Entrega</th><th class="l" style="width:170px"></th><th style="width:124px"></th></tr></thead><tbody>'+
+    L.map(function(p){
+      var idx=pedidos.indexOf(p),av=mdAviso(p),ent=pzEntregado(p),debe=pzDebe(p),fe=String(p.entrega||'').slice(0,10);
+      var late=!ent&&fe&&fe<hoy;
+      var entC=ent?'<span class="md-ok md-tag">entregada '+mdF(p.entrega_real||p.entregaF).replace(/^\S+ /,'')+'</span>':(fe?mdF(fe)+(late?'<span class="md-s md-mal">atrasada</span>':''):'—');
+      var acts=(ent?'':'<button class="md-mini" onclick="openEnt('+idx+')">Entregar</button>')+
+        (esOwner?'<button class="md-ed" title="Editar" onclick="editPed('+idx+')">✎</button>':'')+
+        (adm?'<button class="md-ed" title="Borrar" onclick="delPed('+idx+')">🗑</button>':'');
+      return '<tr'+(av[2]?' class="md-hl"':'')+'><td class="l"><b>'+mdEsc(p.folio)+'</b></td><td class="l">'+mdEsc(p.cli)+'</td><td class="l">'+mdTagSuc(p.suc)+'</td>'+
+        '<td class="r">'+fmt(+p.total||0)+'</td><td class="r">'+fmt(antIni(p))+'</td><td class="l">'+(mdSinMet(p.met)?'—':mdEsc(p.met))+'</td><td class="r">'+(debe>0.5?fmt(debe):'—')+'</td>'+
+        '<td class="l">'+entC+'</td><td class="l"><span class="md-tag '+av[0]+'">'+mdEsc(av[1])+'</span></td><td class="r" style="white-space:nowrap">'+acts+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+  }
+
+  // ── Se entregaron
+  h+='<div class="md-sec" id="md-sal">Se <u>entregaron</u></div><div class="per-sub" style="margin:2px 0 8px">'+(E.length?'Las obras que salieron este día y si el cliente quedó pagado':'Este día no se marcó ninguna nota como entregada.')+'</div>';
+  if(E.length){
+    h+='<div class="md-tw"><table class="per-t md-t"><thead><tr><th class="l" style="width:62px">Nota</th><th class="l">Cliente</th><th class="l" style="width:92px">Sucursal</th><th class="l" style="width:100px">Entró</th><th class="l" style="width:130px">Tardó</th><th class="r" style="width:110px">Pagó este día</th><th class="l" style="width:130px">Método</th><th class="l" style="width:170px"></th><th style="width:40px"></th></tr></thead><tbody>'+
+    E.map(function(p){
+      var idx=pedidos.indexOf(p),ab=cobrosDe(p).filter(function(a){return a.fecha===dia;});
+      var pago=ab.reduce(function(s,a){return s+(+a.monto||0);},0),mets=ab.map(function(a){return a.met;}).filter(function(m,i,A){return m&&A.indexOf(m)===i;}).join(', ');
+      var td=mdHab(p.fecha,dia),debe=pzDebe(p);
+      var tdC=td==null?'—':'<span class="'+(td>20?'md-mal':'')+'">'+td+' día'+(td===1?'':'s')+' hábil'+(td===1?'':'es')+'</span>';
+      return '<tr><td class="l"><b>'+mdEsc(p.folio)+'</b></td><td class="l">'+mdEsc(p.cli)+'</td><td class="l">'+mdTagSuc(p.suc)+'</td><td class="l">'+mdF(p.fecha)+'</td><td class="l">'+tdC+'</td>'+
+        '<td class="r">'+(pago>0?fmt(pago):'—')+'</td><td class="l">'+(mets?mdEsc(mets):'—')+'</td>'+
+        '<td class="l">'+(debe>0.5?'<span class="md-tag md-cor">se fue debiendo '+fmt(debe)+'</span>':'<span class="md-tag md-ok">liquidada ✓</span>')+'</td>'+
+        '<td class="r">'+(esOwner?'<button class="md-ed" title="Editar" onclick="editPed('+idx+')">✎</button>':'')+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+  }
+
+  // ── El dinero de hoy
+  h+='<div class="md-sec" id="md-din">El <u>dinero</u> '+(dia===hoy?'de hoy':'de ese día')+'</div><div class="per-sub" style="margin:2px 0 8px">Lo que entró a cada cuenta, cobro por cobro: anticipos de las notas nuevas y pagos de notas anteriores</div>';
+  if(!C.length)h+='<div class="per-sub" style="padding:6px 0">Sin cobros registrados '+(dia===hoy?'todavía':'ese día')+'.</div>';
+  else{
+    var G={};C.forEach(function(c){(G[c.cta]=G[c.cta]||{t:0,L:[]});G[c.cta].t+=c.monto;G[c.cta].L.push(c);});
+    var tot=cobN+cobA,ks=Object.keys(G).sort(function(a,b){if(a==='Sin método')return 1;if(b==='Sin método')return -1;var ea=/efectivo/i.test(a),eb=/efectivo/i.test(b);if(ea!==eb)return ea?-1:1;return G[b].t-G[a].t;});
+    var PAL=['#B9CCE4','#1F3A5F','#8FA9CB','#D6E2F0','#5E7FA8'],pi=0,col={};
+    ks.forEach(function(k){col[k]=k==='Sin método'?'#F3B7A8':/efectivo/i.test(k)?'#F6D776':PAL[(pi++)%PAL.length];});
+    h+='<div class="md-bar">'+ks.map(function(k){return '<i style="width:'+(G[k].t/tot*100).toFixed(2)+'%;background:'+col[k]+'" title="'+mdEsc(k)+' '+fmt(G[k].t)+'"></i>';}).join('')+'</div>';
+    h+='<div class="md-ctas">'+ks.map(function(k){
+      return '<div class="md-cta'+(k==='Sin método'?' md-cta-x':'')+'"><h4><i style="background:'+col[k]+'"></i>'+mdEsc(k)+'</h4><div class="md-big" style="font-size:26px">'+fmt(G[k].t)+'</div>'+
+        (k==='Sin método'?'<div class="md-ks" style="margin:-2px 0 6px">No entra a ninguna cuenta hasta que se capture el método.</div>':'')+
+        G[k].L.sort(function(a,b){return b.monto-a.monto;}).map(function(c){
+          return '<div class="md-cl"><span>'+mdEsc(c.folio)+' · '+mdEsc(c.cli||'—')+' <span class="md-g">· '+c.tipo+(MD.suc==='Ambas'&&adm?' · '+mdEsc(c.suc):'')+'</span></span><span style="white-space:nowrap"><b>'+fmt(c.monto)+'</b>'+(adm&&c.id?'<button class="md-ed" title="Editar cobro" onclick="openEditAbono('+c.id+')">✎</button>':'')+'</span></div>';
+        }).join('')+'</div>';
+    }).join('')+'</div>';
+  }
+
+  // ── Para cerrar
+  h+='<div class="md-sec">Para <u>cerrar</u></div>';
+  var sucs=adm?(MD.suc==='Ambas'?['Jardines','Zibata']:[MD.suc]):[cieSucDe()||mdSucU()];
+  var cieTx=function(s){var c=(typeof CIERRES==='object'&&CIERRES)?CIERRES[s+'|'+dia]:null;
+    if(!c)return {ok:false,t:s+': '+(dia===hoy?'pendiente (antes de las 7)':'sin cierre')};
+    if(c.noab)return {ok:true,t:s+': no abrió'+(c.com?' · '+c.com:'')};
+    return {ok:true,dif:Math.abs(+c.dif||0)>=1,t:s+': ✓ '+c.hora+(Math.abs(+c.dif||0)>=1?' · '+(c.dif>0?'sobraron ':'faltaron ')+fmt(Math.abs(c.dif)):' · cuadró')+(c.com?' · "'+c.com+'"':'')};};
+  var cx=sucs.map(cieTx),pendC=cx.filter(function(x){return !x.ok;}).length,difC=cx.filter(function(x){return x.dif;}).length;
+  var body='';
+  if(adm){body=cx.map(function(x){return '<div class="cb-li"><span>'+mdEsc(x.t)+'</span></div>';}).join('')+sucs.map(function(s){try{return cajaHTMLDueña(s);}catch(e){return '';}}).join('');}
+  else{var s0=sucs[0],c0=CIERRES&&CIERRES[s0+'|'+dia];
+    body='<div class="cb-li"><span>'+mdEsc(cx[0].t)+'</span>'+(!c0&&dia===hoy&&s0?'<button class="per-btn p" onclick="cieAbrir(\''+s0+'\',todayStr(),false)">🌙 Cerrar mi día</button>':'')+'</div>'+
+      '<div class="md-ks" style="margin-top:6px">Primero cuentas tu efectivo; después la plataforma te dice cuánto marcan las notas.</div>'+(function(){try{return cajaHTMLSuc(s0);}catch(e){return '';}})();}
+  h+=mdCard('cie','🌙','Cierre de caja',cx.map(function(x){return x.t;}).join(' · '),pendC?'<span class="md-tag md-man">'+pendC+' pendiente'+(pendC===1?'':'s')+'</span>':difC?'<span class="md-tag md-cor">con diferencia</span>':'<span class="md-tag md-ok">cerrado ✓</span>',body);
+  if(adm){
+    var R=cobrosDelDia(dia,MD.suc),P=R.filter(function(c){return !yaRegistrado(c);}),pt=P.reduce(function(s,c){return s+c.monto;},0);
+    var porC={};P.forEach(function(c){var k=ctaSugerida(c.met,c.suc)||'sin cuenta';porC[k]=(porC[k]||0)+c.monto;});
+    h+=mdCard('mov','🔄','Pasar los cobros a Movimientos','Uno por cobro, cada uno con su cuenta ya puesta',
+      P.length?'<span class="md-tag md-az">'+P.length+' cobro'+(P.length===1?'':'s')+' · '+fmt(pt)+'</span>':(R.length?'<span class="md-tag md-ok">todo registrado ✓</span>':'<span class="md-tag md-az">sin cobros</span>'),
+      P.length?'<div class="cb-li"><span>'+Object.keys(porC).map(function(k){return mdEsc(k)+' '+fmt(porC[k]);}).join(' · ')+'</span><span style="display:flex;gap:6px"><button class="per-btn s" onclick="mdVistaAnterior()">Ver uno por uno</button><button class="per-btn p" id="md-reg" onclick="mdRegistrar()">Registrar '+P.length+'</button></span></div>':'<div class="md-ks">No hay nada por registrar.</div>');
+  }
+  h+='<div class="per-sub" style="margin-top:30px"><a href="#" onclick="mdVistaAnterior();return false" style="color:#1F3A5F">Vista anterior</a> · la tabla de antes, por si la necesitas</div>';
+  el.innerHTML=h;
+}
+function mdCard(k,ico,t,sub,pill,body){
+  var on=!!MD.open[k];
+  return '<div class="md-card'+(on?' on':'')+'"><div class="md-row" onclick="mdToggle(\''+k+'\')"><div class="md-ico">'+ico+'</div><div class="md-rt"><b>'+t+'</b><div>'+mdEsc(sub)+'</div></div>'+pill+'<span class="md-chev">'+(on?'▴':'▾')+'</span></div>'+
+    (on?'<div class="md-body">'+body+'</div>':'')+'</div>';
+}
+// Registrar en Movimientos los cobros del día que falten (uno por cobro)
+function mdRegistrar(){
+  var dia=MD.dia||todayStr(),P=cobrosDelDia(dia,MD.suc).filter(function(c){return !yaRegistrado(c);});
+  if(!P.length)return;
+  var sin=P.filter(function(c){return !ctaSugerida(c.met,c.suc);});
+  if(sin.length){alert(sin.length+' cobro(s) no tienen cuenta sugerida. Usa "Ver uno por uno" para elegirla.');return;}
+  var tot=P.reduce(function(a,b){return a+b.monto;},0);
+  if(!confirm('Se van a crear '+P.length+' movimiento(s) de entrada del '+dia+',\nuno por cada cobro, por '+fmt(tot)+'.\n\n¿Continuar?'))return;
+  var b=document.getElementById('md-reg');if(b){b.disabled=true;b.textContent='Registrando…';}
+  var hechos=0,err=0;
+  var uno=function(i){
+    if(i>=P.length){alert('✅ '+hechos+' cobro(s) registrados'+(err?'\n⚠️ '+err+' fallaron':'')+'.');rMd();return;}
+    var c=P[i],cta=ctaSugerida(c.met,c.suc);
+    var mv={tipo:'Entrada',concepto:cta.toUpperCase().indexOf('EFECTIVO')>=0?'EFECTIVO':(ER_CATS.ingresos.indexOf(cta.toUpperCase())>=0?cta.toUpperCase():'INGRESO POR TERMINAL'),
+      desc:'Nota '+(c.folio||'')+' · '+(c.cli||'')+' · '+c.tipo+' ('+c.met+') #'+c.key,cuenta:cta,cta_destino:'',monto:Math.round(c.monto*100)/100,fecha:dia,mes:parseInt(dia.split('-')[1],10)-1,suc:c.suc};
+    fetch('/api/movimientos',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(mv)})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(d){movs.unshift(d);hechos++;}).catch(function(){err++;}).then(function(){uno(i+1);});
+  };
+  uno(0);
+}
+(function(){var o=window.rDia;if(typeof o!=='function')return;window.rDia=function(){var r;try{r=o.apply(this,arguments);}catch(e){console.error(e);}try{if(document.querySelector('#page-md.active'))rMd();}catch(e){}return r;};})();
 
 // ═══ CIERRE DEL DÍA: UN MOVIMIENTO POR COBRO ═══════════════════════════════
 // El banco deposita cobro por cobro. Si en Movimientos queda la venta del día
@@ -9770,13 +9986,13 @@ function cieEfectivoNotas(suc,f){
   return {ef:Math.round(ef*100)/100,otros:otros};
 }
 function cieAbrir(suc,f,bloquea){
-  CIE_SUC_CTX={suc:suc,f:f,bloquea:!!bloquea};
+  CIE_SUC_CTX={suc:suc,f:f,bloquea:!!bloquea,ver:false};
   var c=cieEfectivoNotas(suc,f),hoy=f===todayStr();
   document.getElementById('cs-ttl').textContent='🌙 Cierre de '+suc+' · '+ptFec(f);
   document.getElementById('cs-aviso').innerHTML=bloquea?'<div style="background:var(--borgona-l);color:var(--borgona);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:10px">El '+ptFec(f)+' quedó sin cerrar. Para seguir trabajando hoy, primero cierra ese día.</div>':'';
   document.getElementById('cs-ef').textContent=fmt(c.ef);
   document.getElementById('cs-otros').textContent=c.otros.length?'Además, cobrado por otros medios: '+c.otros.join(' · '):'';
-  document.getElementById('cs-cont').value='';document.getElementById('cs-com').value='';document.getElementById('cs-noab').checked=false;
+  document.getElementById('cs-cont').value='';document.getElementById('cs-cont').readOnly=false;document.getElementById('cs-com').value='';document.getElementById('cs-noab').checked=false;
   document.getElementById('cs-limpio').checked=false;
   document.getElementById('cs-x').style.display=bloquea?'none':'';
   cieCalc();OM('mod-cie-suc');
@@ -9786,7 +10002,12 @@ function cieCalc(){
   var v=parseFloat(document.getElementById('cs-cont').value),r=document.getElementById('cs-dif');
   document.getElementById('cs-cont-wrap').style.display=noab?'none':'';
   document.getElementById('cs-limpio-wrap').style.display=noab?'none':'flex';
+  // Conteo a ciegas: lo que dicen las notas se ve hasta después de contar
+  var efRow=document.getElementById('cs-ef').parentNode,ot=document.getElementById('cs-otros');
+  efRow.style.display=CIE_SUC_CTX.ver?'':'none';ot.style.display=CIE_SUC_CTX.ver?'':'none';
   if(noab){r.innerHTML='Se registra que la sucursal no abrió. Escribe el motivo.';return;}
+  if(!CIE_SUC_CTX.ver){r.innerHTML=isNaN(v)?'<span style="color:var(--text3)">Cuenta primero tu efectivo. Cuando lo escribas, te decimos cuánto marcan las notas.</span>':
+    '<button class="btn btn-s" style="font-size:13.5px" onclick="CIE_SUC_CTX.ver=true;document.getElementById(\'cs-cont\').readOnly=true;cieCalc()">Comparar con las notas</button>';return;}
   if(isNaN(v)){r.innerHTML='';return;}
   var d=Math.round((v-c.ef)*100)/100;
   r.innerHTML=Math.abs(d)<1?'<span style="color:#12724C;font-weight:700">✓ Cuadra con lo cobrado en efectivo.</span>':
@@ -9797,6 +10018,7 @@ function cieGuardar(){
   var c=cieEfectivoNotas(x.suc,x.f),noab=document.getElementById('cs-noab').checked;
   var v=parseFloat(document.getElementById('cs-cont').value),com=document.getElementById('cs-com').value.trim();
   if(!noab&&isNaN(v)){alert('Escribe cuánto efectivo contaste en caja.');return;}
+  if(!noab&&!x.ver){x.ver=true;document.getElementById('cs-cont').readOnly=true;cieCalc();return;}
   var dif=noab?0:Math.round((v-c.ef)*100)/100;
   if((noab||Math.abs(dif)>=1)&&!com){alert(noab?'Escribe por qué no abrió la sucursal.':'Hay diferencia: escribe qué pasó.');return;}
   if(!noab&&!document.getElementById('cs-limpio').checked){alert('Antes de irte: deja tu lugar limpio y palomea "Dejé limpio y ordenado mi lugar de trabajo".');return;}
