@@ -1105,6 +1105,28 @@ body{background:#fff;color:var(--text)}
 .pg-box h3{font:800 20px 'Outfit',var(--ui);margin:0 0 4px}
 .pg-cl{display:grid;grid-template-columns:1fr 110px 170px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F5;font-size:13.5px}.pg-cl>span:first-child{display:flex;align-items:center;gap:8px}.pg-cl b:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 .pg-cl select{border:1px solid #B9CCE4;border-radius:10px;padding:6px 8px;font:500 13px var(--ui)}
+/* ── CUENTAS POR COBRAR (desde cero) ── */
+#page-cx{font-family:'Plus Jakarta Sans',var(--ui)}
+#page-cx .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
+.cx-srch{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}.cx-srch input{flex:0 1 320px;border:1px solid #B9CCE4;border-radius:12px;padding:9px 14px;font:500 13.5px var(--ui)}
+.cx-st3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:20px}
+.cx-sb{border-radius:20px;padding:16px 20px;border:1px solid #EEF1F5;cursor:pointer}.cx-sb.on{box-shadow:0 0 0 2px #1F3A5F inset}
+.cx-sb .k,.cx-eh2 .k{font:600 12.5px 'Outfit',var(--ui);color:#667085}
+.cx-big{font:800 28px 'Outfit',var(--ui);font-variant-numeric:tabular-nums;color:#1E2430}.cx-ss{font-size:12.5px;color:#667085;margin-top:3px}
+.cx-sb.c1{background:#FCE6E0;border-color:#F3C9BE}.cx-sb.c1 .cx-big{color:#B4432B}.cx-sb.c2{background:#FCF3D2;border-color:#F1DE9E}.cx-sb.c2 .cx-big{color:#7A5C0C}.cx-sb.c3{background:#F7F9FC}
+.cx-tot{margin-top:10px;font-size:13px;color:#667085}.cx-tot b{color:#1E2430;font-family:'Outfit',var(--ui)}
+.cx-amt{font:700 15px 'Outfit',var(--ui);font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.cx-g{color:#667085}.cx-a{color:#1F3A5F}
+.cx-edo{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.cx-bx{border:1px solid #EEF1F5;border-radius:14px;padding:8px 14px}.cx-bh{display:flex;justify-content:space-between;font:700 13.5px 'Outfit',var(--ui);padding:4px 0 6px}
+.cx-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #EEF1F5;font-size:12.5px}.cx-li .md-tag{margin-left:4px}
+.cx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.cx-seg{margin-top:14px;font-size:12.5px}.cx-seg>b{font:700 13px 'Outfit',var(--ui)}
+.cx-prom{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.cx-prom input{border:1px solid #B9CCE4;border-radius:10px;padding:7px 10px;font:500 12.5px var(--ui);width:160px!important;flex:none}.cx-prom input:first-child{flex:1 1 220px;width:auto!important;min-width:220px}.cx-prom .per-btn{flex:none}
+.cx-eh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.cx-en{font:800 22px 'Outfit',var(--ui)}.cx-eh2{display:flex;gap:26px;text-align:right}
+#page-cx .md-t td{padding:11px 8px;font-size:13px}#page-cx .md-t th{padding:0 8px 8px}#page-cx .md-t td.r{text-align:right}#page-cx .md-t td.l{text-align:left}
+#page-cx .md-t tr:hover td{background:#F7F9FC}
+@media(max-width:900px){.cx-st3,.cx-edo{grid-template-columns:1fr}}
 /* ── PERSONAL (RH en una pantalla) · azul polvo y mantequilla ── */
 #page-per{--pz:#B9CCE4;--pzs:#E8EFF8;--pn:#1F3A5F;--pm:#F6D776;--pms:#FCF3D2;--pc:#B4432B;--pcs:#FCE6E0;--pl:#EEF1F5;--pt2:#667085;font-family:'Plus Jakarta Sans',var(--ui)}
 #page-per .per-hd,#page-fx .per-hd,#page-cb .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
@@ -1825,7 +1847,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 16-dic · pagar varias cosas a la vez</div>
+    <div class="sb-ver">versión 16-dic · cuentas por cobrar nueva</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -1835,7 +1857,7 @@ body{background:#fff;color:var(--text)}
   <div class="sb-item" onclick="go('cal')" id="nav-cal" style="display:none">📆 Calendario</div>
   <div class="sb-item" onclick="go('cot')" id="nav-cot">🧮 Cotizador</div>
   <div class="sb-item" onclick="go('ped')" id="nav-ped">📋 Pedidos</div>
-  <div class="sb-item" onclick="go('cxc')" id="nav-cxc">💰 Cuentas x cobrar</div>
+  <div class="sb-item" onclick="go('cx')" id="nav-cxc">💰 Cuentas x cobrar</div>
   <div class="sb-item" onclick="go('md')" id="nav-dia">📊 Mi día</div>
   <div class="sb-item admin-only" style="display:none" onclick="go(czEsAdm()?'cb':'cob')" id="nav-cob">💵 Cobranza</div>
   <div class="sb-item" onclick="go('ord')" id="nav-ord">🛒 Órdenes de compra</div>
@@ -2444,6 +2466,7 @@ body{background:#fff;color:var(--text)}
 </div>
 <div class="page" id="page-cb"><div id="cb-root"></div></div>
 <div class="page" id="page-md"><div id="md-root"></div></div>
+<div class="page" id="page-cx"><div id="cx-root"></div></div>
 <div class="page" id="page-cob">
   <div id="cz2" style="display:none;margin-bottom:12px"></div>
   <div id="cob-fijo" style="position:sticky;top:0;z-index:20;background:var(--surface);padding-top:2px;margin:-2px -2px 0;box-shadow:0 6px 12px -8px rgba(16,24,40,.25)">
@@ -3504,17 +3527,19 @@ function rielAplazar(idx,notaPrevia){
 }
 
 function go(id){
+  if(id==='cxc'&&!CX_VIEJA)id='cx';if(id!=='cxc')CX_VIEJA=false;
   if((id==='com'||id==='usr'||id==='audit')&&!esOwnerCU())return; // páginas exclusivas de la dueña
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   const nav=document.getElementById('nav-'+id);if(nav)nav.classList.add('active');
   if(id==='cb'||id==='cob'){var _nc=document.getElementById('nav-cob');if(_nc)_nc.classList.add('active');if(id==='cob'&&czEsAdm()){var _pc=document.getElementById('page-cob');if(_pc&&!_pc.querySelector(':scope > .per-back'))_pc.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'cb\')">‹ Volver a Cobranza</div>');}}
+  if(id==='cx'||id==='cxc'){var _nx=document.getElementById('nav-cxc');if(_nx)_nx.classList.add('active');if(id==='cxc'){var _px=document.getElementById('page-cxc');if(_px&&!_px.querySelector(':scope > .per-back'))_px.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'cx\')">‹ Volver a Cuentas por cobrar</div>');}}
   if(id==='md'||id==='dia'){var _nd=document.getElementById('nav-dia');if(_nd)_nd.classList.add('active');if(id==='dia'){var _pd=document.getElementById('page-dia');if(_pd&&!_pd.querySelector(':scope > .per-back'))_pd.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'md\')">‹ Volver a Mi día</div>');}}
   if(id==='fx'||id==='fac'){var _nf=document.getElementById('nav-fac');if(_nf)_nf.classList.add('active');if(id==='fac'){var _pf=document.getElementById('page-fac');if(_pf&&!_pf.querySelector(':scope > .per-back'))_pf.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'fx\')">‹ Volver a Facturación</div>');}}
   if(['per','rh','asist','nom','lft'].indexOf(id)>=0){var _np=document.getElementById('nav-per');if(_np)_np.classList.add('active');
     if(id!=='per'){var _pg=document.getElementById('page-'+id);if(_pg&&!_pg.querySelector(':scope > .per-back'))_pg.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'per\')">‹ Volver a Personal</div>');}}
-  ({ped:rPed2,cxc:rCxC2,dia:()=>{cargarMapaCta().then(rDia);},md:()=>{cargarMapaCta().then(rMd,rMd);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
+  ({ped:rPed2,cxc:rCxC2,cx:rCx,dia:()=>{cargarMapaCta().then(rDia);},md:()=>{cargarMapaCta().then(rMd,rMd);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
     fx:rFx,per:rPer,rh:rEmps,asist:()=>{initAsistSels();rAsist();},nom:()=>{initNomSems();cargarNomPagos().then(rNom);},
     lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cb:rCb,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
   })[id]?.();
@@ -18195,6 +18220,256 @@ function pgImprimir(L){
 (function(){var o=window.perAguAnio;if(typeof o!=='function')return;window.perAguAnio=function(e,anio){var r=o(e,anio);if(r&&r.pagada)return r;
   var p=Object.keys(PAGOS_SEL||{}).map(function(k){return PAGOS_SEL[k];}).find(function(p){return String(p.emp)===String(e.id)&&p.anio===anio&&p.items&&p.items.agu!=null;});
   return p?{sv:p.sv,tipo:'dic',pagada:true}:r;};})();
+
+// ═══ CUENTAS POR COBRAR (desde cero) ══════════════════════════════════════════
+// Separa lo que se debe por CÓMO VA LA OBRA y no por la fecha de la nota:
+//   se la llevó (cuenta desde la entrega) · lista (desde que quedó lista) · en taller.
+// Una cuenta por cobrar existe cuando ya entregaste (NIF D-1/C-3); antes es anticipo.
+// "A quién cobrarle hoy": promesa rota → se la llevó → lista sin recoger.
+// Usa los datos de siempre: pedidos, ABONOS, cxc_seg (seguimiento con fecha
+// prometida), CXC_CANC (incobrable = cancelación con motivo), tb_seg.lf (fecha lista).
+// Datos de transferencia para el cliente: config cobro_datos {banco,clabe,titular}.
+var CX={tab:'cl',sel:null,q:'',st:'',open:{},verTodos:false,lim:365,mas:false,ok:false},CX_PAGO={};
+var CX_MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function cxF(f){f=String(f||'').slice(0,10);if(!f)return '';var d=new Date(f+'T12:00:00');return d.getDate()+' '+CX_MS[d.getMonth()]+(f.slice(0,4)!==todayStr().slice(0,4)?' '+f.slice(0,4):'');}
+function cxE(s){return ptEsc(s==null?'':String(s));}
+function cxCargar(){
+  if(CX.ok)return Promise.resolve();
+  return Promise.all([kzSegCargar(),cfgGet('cobro_datos',{}).then(function(v){CX_PAGO=(v&&typeof v==='object')?v:{};}),
+    cfgGet('tb_seg',{}).then(function(v){var lf=(v&&v.lf)||{};(pedidos||[]).forEach(function(p){if(lf[p.id]&&!p.lista_f)p.lista_f=lf[p.id];});})]).then(function(){CX.ok=true;});
+}
+// Etapa de una nota con saldo
+function cxEtapa(p){
+  var hoy=todayStr();
+  if(pzEntregado(p)){var f=String(p.entrega_real||p.entregaF||'').slice(0,10)||p.fecha;return {k:'ent',f:f,d:diasDe(f),t:'se la llevó'};}
+  if(pzLista(p)){var f2=String(p.lista_f||'').slice(0,10)||p.fecha;return {k:'lis',f:f2,d:diasDe(f2),t:'lista'};}
+  var fe=String(p.entrega||'').slice(0,10);return {k:'tal',f:fe,d:0,t:'en taller',tarde:fe&&fe<hoy};
+}
+function cxVieja(p){if(diasDe(p.fecha)<=CX.lim)return false;var k=p.folio+'|'+(p.suc||'');return !(CXC_SEG[normNom(p.cli)]||[]).some(function(x){return x.sg===k;});}
+function cxNotas(){
+  return (pedidos||[]).filter(function(p){return pzDebe(p)>0.5&&!cxcCancelada(p)&&edoVisible(p)&&normNom(p.cli);});
+}
+function cxGrupos(){
+  var G={};cxNotas().forEach(function(p){var k=normNom(p.cli);if(!G[k])G[k]={clave:k,ps:[],saldo:0,sucs:{}};G[k].ps.push(p);G[k].saldo+=pzDebe(p);if(p.suc)G[k].sucs[p.suc]=1;});
+  return Object.keys(G).map(function(k){var g=G[k];g.cli=mejorNombre(g.ps)||g.ps[0].cli;
+    var S=CXC_SEG[k]||[];g.seg=S.length?S[S.length-1]:null;
+    var vivas=g.ps.filter(function(p){return !cxVieja(p);});g.viejas=g.ps.length-vivas.length;
+    var orden={ent:0,lis:1,tal:2},peor=null;
+    vivas.forEach(function(p){var e=cxEtapa(p);if(!peor||orden[e.k]<orden[peor.k]||(e.k===peor.k&&e.d>peor.d))peor=e;});
+    g.et=peor;g.saldoViva=vivas.reduce(function(s,p){return s+pzDebe(p);},0);
+    var prom=null;for(var i=S.length-1;i>=0;i--){if(S[i].p){prom=S[i];break;}}
+    g.prom=prom;g.rota=!!(prom&&prom.p<todayStr()&&!cxAbonoDesde(g,prom.f));
+    return g;});
+}
+function cxAbonoDesde(g,f){return (ABONOS||[]).some(function(a){return String(a.fecha||'')>=f&&g.ps.some(function(p){return a.pedido_id?a.pedido_id===p.id:(a.folio===p.folio&&a.suc===p.suc);});});}
+function cxPagado(g){var t=0;try{pedsDeCliente(g.clave).forEach(function(p){if(cxcCancelada(p))return;t+=Math.max(0,(+p.total||0)-pzDebe(p));});}catch(e){}return t;}
+function cxHoy(G){
+  var hoy=todayStr(),L=[];
+  G.forEach(function(g){if(g.saldoViva<0.5||!g.et)return;
+    var ult=g.seg?g.seg.f:'',reciente=ult&&diasDe(ult)<3;
+    if(g.rota){L.push({g:g,t:0,s:g.saldoViva,why:'Prometió pagar el '+cxF(g.prom.p)+' y no ha pagado',pill:['md-cor','promesa rota']});return;}
+    if(g.prom&&g.prom.p>=hoy)return;                 // ya prometió una fecha que no ha llegado
+    if(reciente)return;                              // ya se le habló hace menos de 3 días
+    if(g.et.k==='ent'){L.push({g:g,t:1,s:g.saldoViva*Math.max(1,g.et.d),why:'Se llevó la obra hace '+g.et.d+' día'+(g.et.d===1?'':'s')+(ult?' · último seguimiento '+cxF(ult):' · nadie le ha escrito'),pill:['md-cor','se la llevó']});return;}
+    if(g.et.k==='lis'&&g.et.d>=7)L.push({g:g,t:2,s:g.et.d,why:'Lista desde hace '+g.et.d+' días · no ha venido por ella',pill:['md-man','lista']});
+  });
+  return L.sort(function(a,b){return a.t-b.t||b.s-a.s;});
+}
+function cxIr(clave){CX.sel=clave;CX.tab='ed';rCx();setTimeout(function(){var e=document.getElementById('cx-todos');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},30);}
+function cxTog(k){CX.open[k]=!CX.open[k];rCx();}
+function cxIdx(p){return misC().findIndex(function(c){return c.folio===p.folio&&c.suc===p.suc;});}
+function cxAbono(clave){var g=cxGrupos().find(function(x){return x.clave===clave;});if(!g)return;
+  var ps=g.ps.slice().sort(function(a,b){return String(a.fecha).localeCompare(String(b.fecha));});var ix=cxIdx(ps[0]);if(ix>=0)openAbCxC(ix);}
+function cxSeg(clave,id){
+  var t=(document.getElementById('cx-st-'+id)||{}).value||'',p=(document.getElementById('cx-sp-'+id)||{}).value||'';t=t.trim();
+  if(!t){alert('Escribe qué te dijo el cliente.');return;}
+  var nuevo={f:todayStr(),u:((_u()||{}).display||(_u()||{}).name||CU||''),t:t};if(p)nuevo.p=p;
+  cfgGet('cxc_seg',{}).then(function(v){if(v&&typeof v==='object')CXC_SEG=v;(CXC_SEG[clave]=CXC_SEG[clave]||[]).push(nuevo);rCx();return cfgSet('cxc_seg',CXC_SEG);})
+  .then(function(){try{logActivity('Seguimiento de cobranza',clave+' — '+t+(p?' (promete '+p+')':''));}catch(e){}});
+}
+// ── bloque de estado de cuenta (se usa en la tarjeta de "hoy" y en la pestaña) ──
+function cxEdoHTML(g,id){
+  var adm=edoAdm(),ver=!soloMira(),hoy=todayStr();
+  var debe=g.ps.slice().sort(function(a,b){return String(a.fecha).localeCompare(String(b.fecha));});
+  var pagos=[];try{pedsDeCliente(g.clave).forEach(function(p){if(cxcCancelada(p))return;var ab=abonosDePed(p),sa=ab.reduce(function(s,a){return s+(+a.monto||0);},0),ant=Math.max(0,(+p.total||0)-pzDebe(p)-sa);
+    if(ant>0.5)pagos.push({f:p.fecha,t:'Anticipo',m:ant,fol:p.folio,met:p.met});ab.forEach(function(a){pagos.push({f:a.fecha,t:a.tipo==='Liquidacion'?'Liquidación':'Abono',m:+a.monto||0,fol:p.folio,met:a.met});});});}catch(e){}
+  pagos.sort(function(a,b){return String(b.f).localeCompare(String(a.f));});
+  var tp=pagos.reduce(function(s,x){return s+x.m;},0),P=CX.open['pg'+id]?pagos:pagos.slice(0,6);
+  var tag=function(p){var e=cxEtapa(p);if(cxVieja(p))return '<span class="md-tag md-az">más de un año</span>';
+    return e.k==='ent'?'<span class="md-tag md-cor">se la llevó '+cxF(e.f)+'</span>':e.k==='lis'?'<span class="md-tag md-man">lista</span>':'<span class="md-tag md-az">en taller'+(e.f?' · entrega '+cxF(e.f):'')+'</span>';};
+  var h='<div class="cx-edo"><div class="cx-bx"><div class="cx-bh"><span>Lo que debe</span><span>'+fmt(g.saldo)+'</span></div>'+
+    debe.map(function(p){return '<div class="cx-li"><span><b>'+cxE(p.folio)+'</b> · '+cxF(p.fecha)+' · '+cxE(descPed(p)).slice(0,60)+' '+tag(p)+'</span><b>'+fmt(pzDebe(p))+'</b></div>';}).join('')+'</div>'+
+    '<div class="cx-bx"><div class="cx-bh"><span>Lo pagado</span><span>'+fmt(tp)+'</span></div>'+
+    (P.length?P.map(function(x){return '<div class="cx-li"><span class="cx-g">'+cxF(x.f)+' · '+x.t+(x.met?' · '+cxE(String(x.met).replace(/^\w/,function(c){return c.toUpperCase();})):'')+' · '+cxE(x.fol)+'</span><span>'+fmt(x.m)+'</span></div>';}).join(''):'<div class="cx-li cx-g">Todavía no hay pagos.</div>')+
+    (pagos.length>6?'<div class="cx-li"><a href="#" onclick="cxTog(\'pg'+id+'\');return false" class="cx-a">'+(CX.open['pg'+id]?'ver menos':'ver los '+pagos.length+' pagos')+'</a></div>':'')+'</div></div>';
+  h+='<div class="cx-acts">'+(ver?'<button class="per-btn p" onclick="cxAbono(\''+kzK(g.clave)+'\')">Registrar abono</button>':'')+
+    '<button class="per-btn s" onclick="cxWA(\''+kzK(g.clave)+'\')">Mandar por WhatsApp</button><button class="per-btn s" onclick="edoCuenta(\''+kzK(g.clave)+'\',false)">PDF para el cliente</button>'+
+    (adm?'<button class="per-btn s" onclick="edoCuenta(\''+kzK(g.clave)+'\',true)">PDF completo</button>':'')+'</div>';
+  var S=CXC_SEG[g.clave]||[];
+  h+='<div class="cx-seg"><b>Seguimiento</b>'+(S.length?S.slice().reverse().slice(0,6).map(function(x){
+      var rota=x.p&&x.p<hoy&&!cxAbonoDesde(g,x.f);
+      return '<div class="cx-li"><span><span class="cx-g">'+cxF(x.f)+' · '+cxE(x.u||'')+' ·</span> '+cxE(x.t)+'</span>'+(x.p?'<span class="md-tag '+(rota?'md-cor':'md-man')+'">prometió '+cxF(x.p)+(rota?' · no pagó':'')+'</span>':'<span></span>')+'</div>';}).join(''):'<div class="cx-li cx-g">Nadie ha anotado nada todavía.</div>')+'</div>'+
+    '<div class="cx-prom"><input id="cx-st-'+id+'" placeholder="¿Qué te dijo? ej. llamé, paga el viernes"><input id="cx-sp-'+id+'" type="date" title="¿Cuándo promete pagar? (opcional)"><button class="per-btn s" onclick="cxSeg(\''+kzK(g.clave)+'\',\''+id+'\')">Anotar</button></div>'+
+    '<div class="cx-g" style="font-size:11.5px;margin-top:4px">Si pone fecha en que promete pagar y no paga, el cliente sube solo hasta arriba de "A quién cobrarle hoy".</div>';
+  return h;
+}
+function rCx(){
+  var el=document.getElementById('cx-root');if(!el)return;
+  if(!CX.ok){el.innerHTML='<div class="per-sub" style="padding:40px 0">Cargando…</div>';cxCargar().then(rCx,function(){CX.ok=true;rCx();});return;}
+  var adm=edoAdm(),G=cxGrupos(),N=cxNotas(),q=normNom(CX.q),u=_u()||{};
+  var sum={ent:[0,{}],lis:[0,{}],tal:[0,0]},vie=[0,{}],T=0;
+  N.forEach(function(p){var s=pzDebe(p);T+=s;if(cxVieja(p)){vie[0]+=s;vie[1][normNom(p.cli)]=1;return;}var e=cxEtapa(p);if(e.k==='tal'){sum.tal[0]+=s;sum.tal[1]++;}else{sum[e.k][0]+=s;sum[e.k][1][normNom(p.cli)]=1;}});
+  var nK=function(o){return Object.keys(o).length;};
+  var dTxt=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});dTxt=dTxt.charAt(0).toUpperCase()+dTxt.slice(1);
+  var h='<div class="per-hd"><div><h1 class="per-h1">Cuentas por <span>cobrar</span></h1><div class="per-sub">'+dTxt+(adm?'':' · '+cxE(u.suc||''))+' · quién te debe, desde cuándo y a quién cobrarle hoy</div></div>'+
+    (adm?'<div style="display:flex;gap:8px"><button class="per-btn s" onclick="cxDatosPago()">Datos de transferencia</button><button class="per-btn s" onclick="galAbrir()">Cuenta con Galería</button></div>':'')+'</div>';
+  h+='<div class="cx-srch"><input id="cx-q" value="'+cxE(CX.q)+'" placeholder="Buscar cliente o folio" oninput="CX.q=this.value;if(CX.tab===\'ed\')CX.tab=\'cl\';rCx();var i=document.getElementById(\'cx-q\');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}">'+
+    (adm?'<div class="md-chips" style="margin:0">'+['Todas','Jardines','Zibata'].map(function(s){return '<span class="'+(EDO_SUC===s?'on':'')+'" onclick="EDO_SUC=\''+s+'\';CX.sel=null;rCx()">'+(s==='Todas'?'Las dos':s)+'</span>';}).join('')+'</div>':'')+'</div>';
+  var card=function(k,c,t,m,sub){return '<div class="cx-sb '+c+(CX.st===k?' on':'')+'" onclick="CX.st=CX.st===\''+k+'\'?\'\':\''+k+'\';CX.tab=\'no\';rCx()"><div class="k">'+t+'</div><div class="cx-big">'+fmt(m)+'</div><div class="cx-ss">'+sub+'</div></div>';};
+  h+='<div class="cx-st3">'+card('ent','c1','Ya se la llevó y debe',sum.ent[0],nK(sum.ent[1])+' cliente'+(nK(sum.ent[1])===1?'':'s')+' · cuenta desde que se entregó')+
+    card('lis','c2','Lista, falta que recoja y pague',sum.lis[0],nK(sum.lis[1])+' cliente'+(nK(sum.lis[1])===1?'':'s')+' · cuenta desde que quedó lista')+
+    card('tal','c3','En taller · se cobra al entregar',sum.tal[0],sum.tal[1]+' nota'+(sum.tal[1]===1?'':'s')+' · todavía no vence')+'</div>';
+  h+='<div class="cx-tot">Te deben en total <b>'+fmt(T)+'</b>'+(vie[0]>0.5?' · de eso, <b>'+fmt(vie[0])+'</b> son notas de hace más de un año ('+nK(vie[1])+' cliente'+(nK(vie[1])===1?'':'s')+'): están abajo, para ir limpiando.':'.')+'</div>';
+
+  // ── A quién cobrarle hoy
+  var H=cxHoy(G),HV=CX.verTodos?H:H.slice(0,12);
+  h+='<div class="md-sec">A quién cobrarle <u>hoy</u></div><div class="per-sub" style="margin:2px 0 8px">'+(H.length?'Primero quien prometió pagar y no pagó, luego quien ya se llevó su obra, luego obras listas que nadie recoge. Se quita de aquí 3 días cuando anotas un seguimiento.':'Nadie pendiente de llamar hoy ✓')+'</div>';
+  h+=HV.map(function(x,i){var g=x.g,k='h'+i,on=!!CX.open[k];
+    return '<div class="md-card'+(on?' on':'')+'"><div class="md-row" onclick="cxTog(\''+k+'\')"><div class="md-ico">'+(x.t===0?'⚠️':x.t===1?'📦':'🖼️')+'</div><div class="md-rt"><b>'+cxE(g.cli)+(adm&&EDO_SUC==='Todas'?' <span class="cx-g" style="font-weight:500;font-size:12.5px">· '+Object.keys(g.sucs).join(', ')+'</span>':'')+'</b><div>'+cxE(x.why)+'</div></div>'+
+      '<span class="md-tag '+x.pill[0]+'">'+x.pill[1]+'</span><span class="cx-amt">'+fmt(g.saldoViva)+'</span><span class="md-chev">'+(on?'▴':'▾')+'</span></div>'+(on?'<div class="md-body">'+cxEdoHTML(g,k)+'</div>':'')+'</div>';}).join('');
+  if(H.length>12)h+='<div class="per-sub" style="margin-top:8px"><a href="#" class="cx-a" onclick="CX.verTodos=!CX.verTodos;rCx();return false">'+(CX.verTodos?'ver menos':'ver los '+H.length)+'</a></div>';
+
+  // ── Todos los que deben
+  var GL=G.filter(function(g){return !q||normNom(g.cli).indexOf(q)>=0||g.ps.some(function(p){return normNom(p.folio).indexOf(q)>=0;});}).sort(function(a,b){return b.saldo-a.saldo;});
+  var NL=N.filter(function(p){if(q&&normNom(p.folio).indexOf(q)<0&&normNom(p.cli).indexOf(q)<0)return false;if(!CX.st)return true;if(cxVieja(p))return false;return cxEtapa(p).k===CX.st;}).sort(function(a,b){return ((+b.id||0)-(+a.id||0))||String(b.fecha).localeCompare(String(a.fecha));});
+  var gSel=CX.sel?G.find(function(g){return g.clave===CX.sel;}):null;
+  var tb=function(id,t){return '<span class="'+(CX.tab===id?'on':'')+'" onclick="CX.tab=\''+id+'\';rCx()">'+t+'</span>';};
+  h+='<div class="md-sec" id="cx-todos">Todos los que <u>deben</u></div><div class="md-chips">'+tb('cl','Por cliente · '+GL.length)+tb('no','Por nota · '+NL.length)+tb('ed','Estado de cuenta'+(gSel?' · '+cxE(gSel.cli):''))+'</div>';
+  var lim=CX.mas?99999:120;
+  if(CX.tab==='cl'){
+    h+='<div class="md-tw"><table class="per-t md-t" style="min-width:860px"><thead><tr><th class="l">Cliente</th><th class="l" style="width:140px">Cómo va</th><th class="l" style="width:120px">Desde</th><th class="l" style="width:220px">Último seguimiento</th><th class="r" style="width:120px">Pagado</th><th class="r" style="width:120px">Debe</th></tr></thead><tbody>'+
+      GL.slice(0,lim).map(function(g){var e=g.et;
+        var et=!e?'<span class="md-tag md-az">más de un año</span>':e.k==='ent'?'<span class="md-tag md-cor">se la llevó</span>':e.k==='lis'?'<span class="md-tag md-man">lista</span>':'<span class="md-tag md-az">en taller</span>';
+        var de=!e?cxF(g.ps[0].fecha):e.k==='tal'?(e.f?'entrega '+cxF(e.f):'—'):e.d+' día'+(e.d===1?'':'s');
+        var sg=g.seg?(cxF(g.seg.f)+' · '+cxE(g.seg.t).slice(0,34)+(g.rota?' <span class="md-tag md-cor">no pagó</span>':'')):(e&&e.k!=='tal'?'<span style="color:#B4432B">sin seguimiento</span>':'—');
+        return '<tr style="cursor:pointer" onclick="cxIr(\''+kzK(g.clave)+'\')"><td class="l"><b>'+cxE(g.cli)+'</b> <span class="cx-g">· '+Object.keys(g.sucs).join(', ')+' · '+g.ps.length+' nota'+(g.ps.length===1?'':'s')+'</span></td><td class="l">'+et+'</td><td class="l">'+de+'</td><td class="l" style="font-size:12.5px">'+sg+'</td><td class="r" style="color:#2F6B4F">'+fmt(cxPagado(g))+'</td><td class="r"><b>'+fmt(g.saldo)+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+    if(GL.length>lim)h+='<div class="per-sub"><a href="#" class="cx-a" onclick="CX.mas=true;rCx();return false">ver los '+GL.length+'</a></div>';
+    h+='<div class="per-sub" style="margin-top:6px">Toca un cliente para abrir su estado de cuenta.</div>';
+  }else if(CX.tab==='no'){
+    h+='<div class="md-chips" style="margin-top:8px">'+[['','Todas'],['ent','Se la llevó'],['lis','Lista'],['tal','En taller']].map(function(s){return '<span class="'+(CX.st===s[0]?'on':'')+'" onclick="CX.st=\''+s[0]+'\';rCx()">'+s[1]+'</span>';}).join('')+'</div>';
+    h+='<div class="md-tw"><table class="per-t md-t" style="min-width:900px"><thead><tr><th class="l" style="width:70px">Nota</th><th class="l">Cliente</th><th class="l" style="width:90px">Fecha</th><th class="l" style="width:200px">Cómo va</th><th class="r" style="width:110px">Total</th><th class="r" style="width:110px">Pagado</th><th class="r" style="width:110px">Debe</th><th style="width:80px"></th></tr></thead><tbody>'+
+      NL.slice(0,lim).map(function(p){var e=cxEtapa(p),ix=cxIdx(p),deb=pzDebe(p),tot=+p.total||0;
+        var et=cxVieja(p)?'<span class="md-tag md-az">más de un año</span>':e.k==='ent'?'<span class="md-tag md-cor">se la llevó hace '+e.d+' día'+(e.d===1?'':'s')+'</span>':e.k==='lis'?'<span class="md-tag md-man">lista hace '+e.d+' día'+(e.d===1?'':'s')+'</span>':'<span class="md-tag md-az">en taller'+(e.f?' · entrega '+cxF(e.f):'')+'</span>';
+        return '<tr style="cursor:pointer" onclick="cxIr(\''+kzK(normNom(p.cli))+'\')"><td class="l"><b>'+cxE(p.folio)+'</b></td><td class="l">'+cxE(p.cli)+' <span class="cx-g">· '+cxE(p.suc||'')+'</span></td><td class="l">'+cxF(p.fecha)+'</td><td class="l">'+et+'</td><td class="r">'+fmt(tot)+'</td><td class="r" style="color:#2F6B4F">'+fmt(Math.max(0,tot-deb))+'</td><td class="r"><b>'+fmt(deb)+'</b></td><td class="r">'+(ix>=0&&!soloMira()?'<button class="md-mini" onclick="event.stopPropagation();openAbCxC('+ix+')">Abono</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';
+    if(NL.length>lim)h+='<div class="per-sub"><a href="#" class="cx-a" onclick="CX.mas=true;rCx();return false">ver las '+NL.length+'</a></div>';
+    h+='<div class="per-sub" style="margin-top:6px">La última nota registrada va hasta arriba.</div>';
+  }else{
+    if(!gSel&&GL.length){gSel=GL[0];CX.sel=gSel.clave;}
+    if(!gSel)h+='<div class="per-sub" style="padding:20px 0">Escoge un cliente en "Por cliente" o "Por nota".</div>';
+    else{var D=null;try{D=edoDatos(gSel.clave,false);}catch(e){}
+      h+='<div class="md-card on" style="margin-top:10px"><div class="cx-eh"><div><div class="cx-en">'+cxE(gSel.cli)+'</div><div class="cx-g">Estado de cuenta al '+ptFec(todayStr())+' · '+Object.keys(gSel.sucs).join(', ')+(D&&D.tel?' · Tel. '+cxE(D.tel):'')+'</div></div>'+
+        '<div class="cx-eh2"><div><div class="k">Pagado</div><div class="cx-big" style="font-size:24px;color:#2F6B4F">'+fmt(cxPagado(gSel))+'</div></div><div><div class="k">Debe</div><div class="cx-big" style="font-size:24px;color:#B4432B">'+fmt(gSel.saldo)+'</div></div></div></div>'+cxEdoHTML(gSel,'ed')+'</div>';}
+  }
+
+  // ── Saldos viejos para limpiar
+  var VL=G.filter(function(g){return g.viejas>0;});
+  if(VL.length){var vk='vie',von=!!CX.open[vk],vn=0;VL.forEach(function(g){vn+=g.viejas;});
+    h+='<div class="md-card'+(von?' on':'')+'" style="margin-top:26px"><div class="md-row" onclick="cxTog(\''+vk+'\')"><div class="md-ico">🧹</div><div class="md-rt"><b>Saldos de más de un año para revisar</b><div>Muchos seguramente ya están pagados y no se registró el abono. Revísalos uno por uno.</div></div><span class="md-tag md-az">'+vn+' nota'+(vn===1?'':'s')+' · '+fmt(vie[0])+'</span><span class="md-chev">'+(von?'▴':'▾')+'</span></div>';
+    if(von){h+='<div class="md-body"><div class="cx-g" style="font-size:12.5px;margin-bottom:6px"><b>Ya estaba pagada</b>: registras el abono con la fecha y forma en que pagó. <b>Sigue debiendo</b>: se pasa a cobrar. <b>Incobrable</b>: sale del saldo (la nota no se borra) y queda en la lista para tu contador.</div>';
+      var NV=[];VL.forEach(function(g){g.ps.forEach(function(p){if(cxVieja(p))NV.push(p);});});NV.sort(function(a,b){return String(a.fecha).localeCompare(String(b.fecha));});
+      h+=NV.slice(0,CX.open.vmas?9999:40).map(function(p){var ix=cxIdx(p),pi=pedidos.indexOf(p);
+        return '<div class="cx-li"><span><b>'+cxE(p.cli)+'</b> · nota '+cxE(p.folio)+' · '+cxF(p.fecha)+' · '+cxE(p.suc||'')+(pzEntregado(p)?' · entregada':'')+'</span><span class="cx-acts" style="margin:0"><b style="margin-right:8px">'+fmt(pzDebe(p))+'</b>'+
+          (ix>=0&&!soloMira()?'<button class="md-mini" onclick="openAbCxC('+ix+')">Ya estaba pagada</button>':'')+'<button class="md-mini" onclick="cxSigue('+p.id+')">Sigue debiendo</button>'+(adm?'<button class="md-mini" onclick="cxIncob('+pi+')">Incobrable</button>':'')+'</span></div>';}).join('');
+      if(NV.length>40&&!CX.open.vmas)h+='<div class="cx-li"><a href="#" class="cx-a" onclick="CX.open.vmas=1;rCx();return false">ver las '+NV.length+'</a></div>';
+      h+='</div>';}
+    h+='</div>';}
+  // incobrables para el contador
+  if(adm){var IN=Object.keys(CXC_CANC||{}).map(function(k){return CXC_CANC[k];}).filter(function(x){return x&&x.incob;});
+    if(IN.length){var ik='inc',ion=!!CX.open[ik],it=IN.reduce(function(s,x){return s+(+x.saldo||0);},0);
+      h+='<div class="md-card'+(ion?' on':'')+'"><div class="md-row" onclick="cxTog(\''+ik+'\')"><div class="md-ico">📁</div><div class="md-rt"><b>Incobrables, para tu contador</b><div>Notas que diste por perdidas, con su fecha y motivo</div></div><span class="md-tag md-az">'+IN.length+' · '+fmt(it)+'</span><span class="md-chev">'+(ion?'▴':'▾')+'</span></div>'+
+        (ion?'<div class="md-body">'+IN.map(function(x){return '<div class="cx-li"><span>nota '+cxE(x.folio||'')+' · '+cxE(x.cli||'')+' · marcada '+cxF(x.fecha)+' · '+cxE(x.motivo||'')+'</span><b>'+fmt(+x.saldo||0)+'</b></div>';}).join('')+'</div>':'')+'</div>';}}
+  h+='<div class="per-sub" style="margin-top:28px"><a href="#" class="cx-a" onclick="CX_VIEJA=true;go(\'cxc\');return false">Vista anterior</a></div>';
+  el.innerHTML=h;
+}
+var CX_VIEJA=false;
+function cxSigue(pid){
+  var p=(pedidos||[]).find(function(x){return x.id===pid;});if(!p)return;
+  var k=normNom(p.cli);
+  cfgGet('cxc_seg',{}).then(function(v){if(v&&typeof v==='object')CXC_SEG=v;(CXC_SEG[k]=CXC_SEG[k]||[]).push({f:todayStr(),u:((_u()||{}).display||(_u()||{}).name||CU||''),t:'Revisado: la nota '+p.folio+' sigue debiendo',sg:p.folio+'|'+(p.suc||'')});rCx();return cfgSet('cxc_seg',CXC_SEG);});
+}
+function cxIncob(pi){
+  var p=pedidos[pi];if(!p)return;
+  if(!confirm('¿Dar por incobrable la nota '+p.folio+' de '+(p.cli||'')+' por '+fmt(pzDebe(p))+'?\n\nSale de lo que te deben. La nota NO se borra y queda en la lista para tu contador.'))return;
+  var m=prompt('Motivo (queda guardado):','No se localizó al cliente');if(m===null)return;
+  var u=_u(),k=p.folio+'|'+(p.suc||'');
+  CXC_CANC[k]={fecha:todayStr(),motivo:'Incobrable · '+String(m||'').slice(0,180),quien:(u&&u.name)||CU,saldo:pzDebe(p),abonado:+p.ant||0,incob:true,folio:p.folio,cli:p.cli||''};
+  guardarCanceladas().then(function(){try{logActivity('Nota incobrable','Folio '+p.folio+' — '+(p.cli||'')+' — '+m);}catch(e){}rCx();})
+  .catch(function(e){delete CXC_CANC[k];alert('No se pudo guardar: '+e.message);});
+}
+function cxDatosPago(){
+  var b=prompt('Banco para transferencias (sale en el estado de cuenta del cliente):',CX_PAGO.banco||'');if(b===null)return;
+  var c=prompt('CLABE:',CX_PAGO.clabe||'');if(c===null)return;
+  var t=prompt('A nombre de:',CX_PAGO.titular||'');if(t===null)return;
+  CX_PAGO={banco:b.trim(),clabe:c.replace(/\s/g,''),titular:t.trim()};cfgSet('cobro_datos',CX_PAGO).then(function(){alert('Listo. Así sale en el estado de cuenta del cliente.');});
+}
+// ── WhatsApp: mensaje para el cliente (al número de la nota si lo hay) ──
+function cxWA(clave){
+  var D=edoDatos(clave,false);if(!D)return;
+  var ps=pedsDeCliente(clave);
+  var t='Hola 👋\nLe comparto el estado de cuenta de *'+String(D.cli||'').trim()+'* con *Impulso* al '+new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long'})+':\n\n';
+  D.filas.forEach(function(f){var p=ps.find(function(x){return x.folio===f.folio;}),e=p?cxEtapa(p):null;
+    t+='• Nota '+f.folio+(e?' · '+(e.k==='ent'?'entregada':e.k==='lis'?'lista para recoger':'en proceso'):'')+' · *'+fmt(f.saldo)+'*\n';});
+  t+='\n*Saldo: '+fmt(D.T.saldo)+'*\n\n';
+  if(CX_PAGO.clabe)t+='Puede pagar por transferencia ('+(CX_PAGO.banco||'')+' · CLABE '+CX_PAGO.clabe+(CX_PAGO.titular?' · a nombre de '+CX_PAGO.titular:'')+') o en sucursal.';
+  else t+='Puede pagar en sucursal con efectivo o tarjeta.';
+  t+=' Si ya pagó, mándenos su comprobante y lo aplicamos. ¡Gracias!';
+  var tel=String(D.tel||'').replace(/\D/g,'');if(tel.length===10)tel='52'+tel;else if(!(tel.length===12&&tel.indexOf('52')===0))tel='';
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(t),'_blank');
+}
+// ── PDF para el cliente: lo que debe, en qué va su obra, pagos y cómo pagar ──
+function cxEdoCliente(clave){
+  var D=edoDatos(clave,false);if(!D){alert('No encontré notas de ese cliente.');return;}
+  var ps=pedsDeCliente(clave),g=cxGrupos().find(function(x){return x.clave===clave;});
+  var logo='';try{var m=String(genReciboNom).match(/src="(data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+)"/);if(m)logo=m[1];}catch(e){}
+  var hv=(typeof HORARIOS!=='undefined'&&HORARIOS.ventas)?HORARIOS.ventas.dias:null;
+  var hor=hv?'Lunes a jueves '+hv[1][0]+' a '+hv[1][1]+'<br>Viernes '+hv[5][0]+' a '+hv[5][1]+' · Sábado '+hv[6][0]+' a '+hv[6][1]:'';
+  var folios=D.filas.map(function(f){return f.folio;});
+  var pagos=[];ps.forEach(function(p){if(cxcCancelada(p)||folios.indexOf(p.folio)<0)return;var ab=abonosDePed(p),sa=ab.reduce(function(s,a){return s+(+a.monto||0);},0),ant=Math.max(0,(+p.total||0)-pzDebe(p)-sa);
+    if(ant>0.5)pagos.push({f:p.fecha,t:'Anticipo nota '+p.folio,met:p.met,m:ant});ab.forEach(function(a){pagos.push({f:a.fecha,t:(a.tipo==='Liquidacion'?'Liquidación':'Abono')+' nota '+p.folio,met:a.met,m:+a.monto||0});});});
+  pagos.sort(function(a,b){return String(b.f).localeCompare(String(a.f));});
+  var fl=function(f){var d=new Date(String(f).slice(0,10)+'T12:00:00');return isNaN(d)?'':d.getDate()+' '+CX_MS[d.getMonth()]+' '+d.getFullYear();};
+  var e=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+  var h='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Estado de cuenta '+e(D.cli)+'</title><style>'+
+    '@page{size:letter;margin:14mm}body{font-family:"Segoe UI",Calibri,system-ui,sans-serif;color:#1E2430;margin:0;padding:8px 6px}'+
+    '.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1E2430;padding-bottom:10px}.hd img{height:70px;margin:-10px 0 -10px -14px}'+
+    '.dir{font-size:10.5px;color:#667085;line-height:1.55;text-align:right}h1{font-size:25px;margin:20px 0 2px}.corte{font-size:12px;color:#667085}'+
+    '.cli{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:16px}.n{font-weight:700;font-size:17px}.s{font-size:11.5px;color:#667085;margin-top:2px}'+
+    '.saldo{background:#FCF3D2;border-radius:14px;padding:12px 18px;text-align:right;-webkit-print-color-adjust:exact;print-color-adjust:exact}.saldo span{display:block;font-weight:600;font-size:10.5px;color:#6B5510;text-transform:uppercase;letter-spacing:.05em}.saldo b{font-size:25px}'+
+    'h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#1F3A5F;margin:24px 0 8px}table{width:100%;border-collapse:collapse;font-size:11.5px}'+
+    'th{font-weight:600;font-size:10px;color:#667085;text-align:left;padding:0 6px 6px;border-bottom:1px solid #D9E1EC;text-transform:uppercase;letter-spacing:.04em}td{padding:8px 6px;border-bottom:1px solid #EEF1F5;vertical-align:top}'+
+    '.r{text-align:right;white-space:nowrap}.et{display:inline-block;font-weight:600;font-size:10px;padding:2px 8px;border-radius:99px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.e1{background:#E8EFF8;color:#1F3A5F}.e2{background:#FCF3D2;color:#6B5510}.e3{background:#F2F4F7;color:#667085}'+
+    'tfoot td{border-bottom:none;border-top:2px solid #1E2430;font-weight:800;font-size:12.5px}.pagar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pg{border:1px solid #D9E1EC;border-radius:12px;padding:11px 14px;font-size:11.5px;line-height:1.6}'+
+    '.pie{margin-top:22px;border-top:1px solid #D9E1EC;padding-top:10px;font-size:10.5px;color:#667085;line-height:1.6}</style></head><body>'+
+    '<div class="hd">'+(logo?'<img src="'+logo+'" alt="Impulso">':'<b style="letter-spacing:.3em">IMPULSO</b>')+'<div class="dir">Hacienda Escolásticas 107, Jardines de la Hacienda<br>Querétaro, Qro. · Tel. (442) 216 5203<br>pedidos@impulsogaleria.com</div></div>'+
+    '<h1>Estado de cuenta</h1><div class="corte">Corte al '+fl(todayStr())+'</div>'+
+    '<div class="cli"><div><div class="n">'+e(D.cli)+'</div><div class="s">'+(D.sucs.length?'Sucursal '+D.sucs.join(' y '):'')+(D.tel?' · Tel. '+e(D.tel):'')+'</div></div><div class="saldo"><span>Saldo a pagar</span><b>'+fmt(D.T.saldo)+'</b></div></div>'+
+    '<h2>Tus notas con saldo</h2><table><thead><tr><th>Nota</th><th>Fecha</th><th>Trabajo</th><th>Tu obra</th><th class="r">Total</th><th class="r">Abonado</th><th class="r">Saldo</th></tr></thead><tbody>'+
+    D.filas.map(function(f){var p=ps.find(function(x){return x.folio===f.folio;}),et=p?cxEtapa(p):null;
+      var tx=!et?'':et.k==='ent'?'<span class="et e1">Entregada'+(et.f?' '+fl(et.f).replace(/ \d{4}$/,''):'')+'</span>':et.k==='lis'?'<span class="et e2">Lista para recoger</span>':'<span class="et e3">En proceso'+(et.f?' · entrega aprox. '+fl(et.f).replace(/ \d{4}$/,''):'')+'</span>';
+      return '<tr><td><b>'+e(f.folio)+'</b></td><td>'+fl(f.fecha)+'</td><td>'+e(f.desc)+'</td><td>'+tx+'</td><td class="r">'+fmt(f.total)+'</td><td class="r">'+fmt(f.pag)+'</td><td class="r"><b>'+fmt(f.saldo)+'</b></td></tr>';}).join('')+
+    '</tbody><tfoot><tr><td colspan="6">Saldo a pagar</td><td class="r">'+fmt(D.T.saldo)+'</td></tr></tfoot></table>'+
+    (pagos.length?'<h2>Pagos que hemos recibido</h2><table><tbody>'+pagos.slice(0,12).map(function(x){return '<tr><td>'+fl(x.f)+'</td><td>'+e(x.t)+'</td><td>'+e(String(x.met||'').replace(/^\w/,function(c){return c.toUpperCase();}))+'</td><td class="r">'+fmt(x.m)+'</td></tr>';}).join('')+'</tbody></table>':'')+
+    '<h2>¿Cómo pagar?</h2><div class="pagar">'+(CX_PAGO.clabe?'<div class="pg"><b>Transferencia</b><br>Banco: '+e(CX_PAGO.banco)+'<br>CLABE: '+e(CX_PAGO.clabe)+(CX_PAGO.titular?'<br>A nombre de: '+e(CX_PAGO.titular):'')+'<br>Concepto: nota '+folios.join(', ')+'</div>':'')+
+    '<div class="pg"'+(CX_PAGO.clabe?'':' style="grid-column:1/3"')+'><b>En sucursal</b><br>Efectivo o tarjeta en '+(D.sucs.length?D.sucs.join(' o '):'sucursal')+(hor?'<br>'+hor:'')+'</div></div>'+
+    '<div class="pie">Si ya hiciste tu pago, gracias: mándanos tu comprobante por WhatsApp al (442) 216 5203 y lo aplicamos a tu cuenta. Cualquier aclaración, con gusto te atendemos.<br>Importes con IVA incluido.</div>'+
+    '<scr'+'ipt>window.onload=function(){window.print();}<'+'/scr'+'ipt></body></html>';
+  var w=window.open(URL.createObjectURL(new Blob([h],{type:'text/html'})),'_blank');if(!w)alert('Permite ventanas emergentes para ver el estado de cuenta.');
+  try{logActivity('Estado de cuenta para cliente',D.cli+' — '+fmt(D.T.saldo));}catch(e){}
+}
+// El PDF "de lo que debe" ahora es el del cliente; el completo sigue igual
+(function(){var o=window.edoCuenta;if(typeof o!=='function')return;window.edoCuenta=function(clave,todo){if(!todo){if(!CX.ok){return cxCargar().then(function(){cxEdoCliente(clave);});}return cxEdoCliente(clave);}return o.apply(this,arguments);};})();
+// Al registrar un abono o cancelar se refresca también esta vista
+(function(){var o=window.rCxC;if(typeof o!=='function')return;window.rCxC=function(){var r;try{r=o.apply(this,arguments);}catch(e){console.error(e);}try{if(document.querySelector('#page-cx.active'))rCx();}catch(e){}return r;};})();
 
 function rPer(){
   var el=document.getElementById('per-root');if(!el)return;
