@@ -1049,7 +1049,7 @@ body{background:#fff;color:var(--text)}
 .cta-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;flex:none}
 /* ── PERSONAL (RH en una pantalla) · azul polvo y mantequilla ── */
 #page-per{--pz:#B9CCE4;--pzs:#E8EFF8;--pn:#1F3A5F;--pm:#F6D776;--pms:#FCF3D2;--pc:#B4432B;--pcs:#FCE6E0;--pl:#EEF1F5;--pt2:#667085;font-family:'Plus Jakarta Sans',var(--ui)}
-#page-per .per-hd,#page-fx .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
+#page-per .per-hd,#page-fx .per-hd,#page-cb .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
 .per-h1{font:800 46px/1 'Outfit',var(--ui);margin:0;color:#1E2430}
 .per-h1 span{background:linear-gradient(transparent 62%,#F6D776 62%);padding:0 4px}
 .per-sub{color:#667085;font-size:13px;margin-top:10px}
@@ -1137,6 +1137,27 @@ body{background:#fff;color:var(--text)}
 .fx-t td{padding:13px 4px}.fx-tr{cursor:pointer}.fx-tr:hover td,.fx-tr.on td{background:#F7F9FC}
 .fx-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EEF1F5;font-size:13px}
 @media(max-width:900px){.fx-money,.fx-form,.fx-opts{grid-template-columns:1fr 1fr}}
+/* ── COBRANZA nueva (estilo de Personal y Facturación) ── */
+#page-cb{font-family:'Plus Jakarta Sans',var(--ui)}
+.cb-kp{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin:6px 0 10px}
+.cb-kp .k{font:600 12.5px 'Outfit',var(--ui);color:#667085}
+.cb-big{font:800 32px 'Outfit',var(--ui);color:#1E2430}
+.cb-bar{height:12px;border-radius:99px;background:#EEF1F5;overflow:hidden;margin:10px 0 6px;display:flex}.cb-bar i{display:block;height:100%}
+.cb-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px;padding-top:14px;border-top:1px dashed #DCE3EC}
+.cb-h4{font:600 13px 'Outfit',var(--ui);color:#667085;margin:0 0 8px}
+.cb-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F5;font-size:13px}
+.cb-li label{display:flex;gap:8px;align-items:center;cursor:pointer}.cb-li input{width:15px;height:15px}
+.cb-sum{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:#FCF3D2;font-size:13px}
+.cb-sum b{font:800 17px 'Outfit',var(--ui)}
+.cb-note{border-left:3px solid #B9CCE4;padding:10px 16px;margin-top:18px;color:#667085;font-size:13px}
+.cb-fils{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.cb-sel{width:auto;border-radius:99px;background:#E8EFF8;color:#1F3A5F;border:none;padding:7px 12px;font:600 12.5px 'Outfit',var(--ui)}
+.cb-fl{padding:7px 13px;border-radius:99px;background:#F4F6FA;color:#667085;font:600 12.5px 'Outfit',var(--ui);cursor:pointer}.cb-fl.on{background:#1F3A5F;color:#fff}
+.cb-q{margin-left:auto;width:210px;border-radius:10px}
+.cb-t td{padding:11px 4px;font-size:13px}.cb-dh td{background:#F7F9FC;font:700 13px 'Outfit',var(--ui)}
+.cb-tr2{cursor:pointer}.cb-tr2:hover td{background:#FAFBFD}
+.cb-tr{background:#EDE6F3;color:#5B4A7A}
+@media(max-width:900px){.cb-kp,.cb-body{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1746,7 +1767,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 15-dic · movimientos en azul</div>
+    <div class="sb-ver">versión 15-dic · cobranza nueva</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none;padding:6px 12px 0"><div onclick="go('activity')" style="background:#dc2626;color:white;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">🔔 Cambios recientes <span id="activity-badge" style="background:white;color:#dc2626;border-radius:10px;padding:1px 6px;font-weight:700;display:none"></span></div></div>
@@ -1758,7 +1779,7 @@ body{background:#fff;color:var(--text)}
   <div class="sb-item" onclick="go('ped')" id="nav-ped">📋 Pedidos</div>
   <div class="sb-item" onclick="go('cxc')" id="nav-cxc">💰 Cuentas x cobrar</div>
   <div class="sb-item" onclick="go('dia')" id="nav-dia">📊 Mi día</div>
-  <div class="sb-item admin-only" style="display:none" onclick="go('cob')" id="nav-cob">💵 Cobranza</div>
+  <div class="sb-item admin-only" style="display:none" onclick="go(czEsAdm()?'cb':'cob')" id="nav-cob">💵 Cobranza</div>
   <div class="sb-item" onclick="go('ord')" id="nav-ord">🛒 Órdenes de compra</div>
   <div class="sb-item" onclick="go('pend');rPend()" id="nav-pend">📌 Pendientes</div>
   <div class="sb-item admin-only" onclick="go('vip');rVIP()" id="nav-vip">⭐ Clientes VIP</div>
@@ -2363,6 +2384,7 @@ body{background:#fff;color:var(--text)}
     </div>
   </div>
 </div>
+<div class="page" id="page-cb"><div id="cb-root"></div></div>
 <div class="page" id="page-cob">
   <div id="cz2" style="display:none;margin-bottom:12px"></div>
   <div id="cob-fijo" style="position:sticky;top:0;z-index:20;background:var(--surface);padding-top:2px;margin:-2px -2px 0;box-shadow:0 6px 12px -8px rgba(16,24,40,.25)">
@@ -3428,12 +3450,13 @@ function go(id){
   document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   const nav=document.getElementById('nav-'+id);if(nav)nav.classList.add('active');
+  if(id==='cb'||id==='cob'){var _nc=document.getElementById('nav-cob');if(_nc)_nc.classList.add('active');if(id==='cob'&&czEsAdm()){var _pc=document.getElementById('page-cob');if(_pc&&!_pc.querySelector(':scope > .per-back'))_pc.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'cb\')">‹ Volver a Cobranza</div>');}}
   if(id==='fx'||id==='fac'){var _nf=document.getElementById('nav-fac');if(_nf)_nf.classList.add('active');if(id==='fac'){var _pf=document.getElementById('page-fac');if(_pf&&!_pf.querySelector(':scope > .per-back'))_pf.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'fx\')">‹ Volver a Facturación</div>');}}
   if(['per','rh','asist','nom','lft'].indexOf(id)>=0){var _np=document.getElementById('nav-per');if(_np)_np.classList.add('active');
     if(id!=='per'){var _pg=document.getElementById('page-'+id);if(_pg&&!_pg.querySelector(':scope > .per-back'))_pg.insertAdjacentHTML('afterbegin','<div class="per-back" onclick="go(\'per\')">‹ Volver a Personal</div>');}}
   ({ped:rPed2,cxc:rCxC2,dia:()=>{cargarMapaCta().then(rDia);},cat:()=>{catPage=0;rCat()},dash:rDash,ord:rOrd2,mov:rMovs2,er:rER,ban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(rBancos);},conban:()=>{cargarBcoOK().then(function(){banInitCta();return cargarEdoCta(vgCtaBan());}).then(function(){rBancos();banPinta();});},usr:rUsuarios,activity:rActivity,
     fx:rFx,per:rPer,rh:rEmps,asist:()=>{initAsistSels();rAsist();},nom:()=>{initNomSems();cargarNomPagos().then(rNom);},
-    lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
+    lft:populateLFT,pend:()=>{rPend();},vip:()=>{rVIP();},vends:rVends,com:rCom,fac:rFac2,audit:rAudit,cob:rCob2,cb:rCb,cxp:()=>{loadCxP().then(rCxP);cargarFP();},hoy:()=>{cargarAuditOK().then(rHoy);},cal:()=>{cargarCalNotas().then(cargarAuditOK).then(rCal);},rec:rRec,tab:()=>{rTab();cargarAuditOK().then(function(){try{pintaAvisoAudit();}catch(e){}try{pintaAvisoTerceros();}catch(e){}});},audit2:()=>{cargarAuditOK().then(rAudit2);},rev:rRev2,cuadre:()=>{cargarBcoOK().then(rCuadre);}
   })[id]?.();
   if(id==='cot'){try{qtPinta();}catch(e){console.error(e);}}
   if(id==='tdc'){try{rTdc();}catch(e){console.error(e);}}
@@ -10501,7 +10524,7 @@ function czCobros(){
     R.push({k:'a'+(a.id||a.folio+'_'+a.fecha+'_'+a.monto),fecha:String(a.fecha||'').slice(0,10),folio:a.folio,cli:a.cli||(ped?ped.cli:''),suc:a.suc,met:a.met||'',monto:+a.monto||0,fac:ped?facDeCobro(ped,'a'+(a.id||a.folio+'_'+a.fecha+'_'+a.monto)):'',tipo:a.tipo||'Abono'});});
   return R.filter(function(r){var g=metGrupoCob(r.met);return r.monto>0&&(g==='Tarjeta'||g==='Transferencia');});
 }
-function czGrupoDeLinea(k){return (CONCIL.grupos||[]).find(function(g){return g.dep===k;})||null;}
+function czGrupoDeLinea(k){return (CONCIL.grupos||[]).find(function(g){return g.dep===k||(g.deps&&g.deps.indexOf(k)>=0);})||null;}
 function czCobroCasado(k){return concilDe(k);}
 function czHabilAnterior(f){var d=new Date(f+'T12:00:00');do{d.setDate(d.getDate()-1);}while(d.getDay()===0||d.getDay()===6);return dateStrLocal(d);}
 // Días que le tocan a un depósito: del día hábil anterior hasta un día antes del depósito
@@ -10642,6 +10665,251 @@ function czPinta(){
   if(CZ.tab==='rev'&&CZ.sel&&(CONCIL.revisar||{})[CZ.sel]&&(CONCIL.revisar[CZ.sel].n))h+='<div style="font-size:12px;color:var(--text2);margin-top:6px">Nota: '+ptEsc(CONCIL.revisar[CZ.sel].n)+'</div>';
   el.innerHTML=h;
 }
+// ═══ COBRANZA (desde cero) ═══════════════════════════════════════════════════
+// Una pregunta: ¿todo lo que cobramos ya llegó al banco? Día por día.
+//   Tarjeta        · cobrado del día (o viernes+sábado) contra el depósito de la
+//                    terminal del siguiente día hábil. La plataforma propone, ella valida.
+//   Transferencias · cada SPEI del estado de cuenta con la nota que probablemente paga.
+//   Sábana         · todos los cobros del mes, de solo lectura (su Excel).
+// Usa lo mismo de siempre: CONCIL (concil_v1: lineas.INBURSA y grupos), czCobros,
+// czVentana, czSubset, facDeCobro. Un día validado = un grupo con deps:[líneas].
+var CB={v:'tar',mes:null,open:null,chk:{},fm:'',fs:'',ff:{},q:'',ok:false};
+function cbMes(){if(!CB.mes)CB.mes=todayStr().slice(0,7);return CB.mes;}
+function cbNav(n){var p=cbMes().split('-'),d=new Date(+p[0],+p[1]-1+n,1);CB.mes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');CB.open=null;CB.chk={};rCb();}
+function cbHabil(d){return d.getDay()!==0&&d.getDay()!==6&&!vacFestivo(d);}
+function cbSigHabil(f){var d=new Date(f+'T12:00:00');do{d.setDate(d.getDate()+1);}while(!cbHabil(d));return dateStrLocal(d);}
+function cbFC(f){var d=new Date(f+'T12:00:00');return ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()]+' '+d.getDate();}
+function cbFL(f){var d=new Date(f+'T12:00:00');return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]+' '+d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()];}
+function cbK(s){return String(s).replace(/[^A-Za-z0-9]/g,'_');}
+// el grupo de una línea del banco (acepta grupos viejos por línea y nuevos por día)
+function cbGrupoLinea(k){return (CONCIL.grupos||[]).find(function(g){return g.dep===k||(g.deps&&g.deps.indexOf(k)>=0);})||null;}
+function cbLineas(){return czLineas().map(function(l){return {k:l.k,fecha:czISO(l.fecha),monto:+l.monto||0,det:l.det||'',tipo:czTipo(l)};});}
+function cbUltimaLinea(){var u='';cbLineas().forEach(function(l){if(l.fecha>u)u=l.fecha;});return u;}
+function cbTarjeta(){return czCobros().filter(function(c){return metGrupoCob(c.met)==='Tarjeta';});}
+// ── días de tarjeta ──
+function cbDias(){
+  var M=cbMes(),L=cbLineas().filter(function(l){return l.tipo!=='SPEI';}),porD={},T=cbTarjeta(),usados={},R=[];
+  L.forEach(function(l){(porD[l.fecha]=porD[l.fecha]||[]).push(l);});
+  Object.keys(porD).sort().forEach(function(D){
+    var Ls=porD[D],v=czVentana({fecha:D,det:'',tipo:''},0);
+    if(v.fin.slice(0,7)!==M&&D.slice(0,7)!==M)return;
+    var gk={};Ls.forEach(function(l){var g=cbGrupoLinea(l.k);if(g)g.keys.forEach(function(k){gk[k]=1;});});
+    var val=Ls.every(function(l){return !!cbGrupoLinea(l.k);});
+    var cand=T.filter(function(c){if(gk[c.k])return true;if(val)return false;if(c.fecha<v.ini||c.fecha>v.fin)return false;return !concilDe(c.k);});
+    cand.forEach(function(c){usados[c.k]=1;});
+    var dep=Ls.reduce(function(s,l){return s+l.monto;},0),cob=cand.reduce(function(s,c){return s+c.monto;},0);
+    var est=val?'val':Math.abs(dep-cob)<0.01?'ok':'no';
+    var dias=[];cand.forEach(function(c){if(dias.indexOf(c.fecha)<0)dias.push(c.fecha);});dias.sort();
+    R.push({id:'d'+D,D:D,Ls:Ls,cand:cand,dep:Math.round(dep*100)/100,cob:Math.round(cob*100)/100,est:est,ini:v.ini,fin:v.fin,dias:dias,rev:Ls.some(function(l){return (CONCIL.revisar||{})[l.k];})});
+  });
+  // cobros sin depósito todavía (o que nunca llegó)
+  var ult=cbUltimaLinea(),hoy=todayStr(),sinD={};
+  T.forEach(function(c){if(usados[c.k]||concilDe(c.k)||c.fecha.slice(0,7)!==M)return;var E=cbSigHabil(c.fecha);(sinD[E]=sinD[E]||[]).push(c);});
+  Object.keys(sinD).forEach(function(E){var C=sinD[E],cob=C.reduce(function(s,c){return s+c.monto;},0),dias=[];C.forEach(function(c){if(dias.indexOf(c.fecha)<0)dias.push(c.fecha);});dias.sort();
+    R.push({id:'e'+E,D:E,Ls:[],cand:C,dep:0,cob:Math.round(cob*100)/100,est:(E>ult||E>=hoy)?'cam':'sin',dias:dias});});
+  return R.sort(function(a,b){var o={no:0,sin:1,ok:2,cam:3,val:4};return (o[a.est]-o[b.est])||b.D.localeCompare(a.D);});
+}
+function cbChk(d){
+  if(!CB.chk[d.id]){var s={};
+    if(d.est==='val'){d.Ls.forEach(function(l){var g=cbGrupoLinea(l.k);if(g)g.keys.forEach(function(k){s[k]=1;});});}
+    else if(d.est==='ok')d.cand.forEach(function(c){s[c.k]=1;});
+    else{var sub=d.dep?czSubset(d.cand,d.dep):null;(sub||d.cand).forEach(function(c){s[c.k]=1;});}
+    CB.chk[d.id]=s;}
+  return CB.chk[d.id];
+}
+function cbTog(id,k){var D=cbDias().find(function(x){return x.id===id;});if(!D)return;var s=cbChk(D);if(s[k])delete s[k];else s[k]=1;rCb();}
+function cbValidar(id){
+  var d=cbDias().find(function(x){return x.id===id;});if(!d||!d.Ls.length)return;
+  var s=cbChk(d),keys=Object.keys(s).filter(function(k){return d.cand.some(function(c){return c.k===k;});});
+  if(!keys.length){alert('Palomea los cobros que vienen en este depósito.');return;}
+  var sum=d.cand.filter(function(c){return s[c.k];}).reduce(function(a,c){return a+c.monto;},0),dif=Math.round((d.dep-sum)*100)/100;
+  if(Math.abs(dif)>=0.01&&!confirm('Lo palomeado ('+fmt(sum)+') no es igual al depósito ('+fmt(d.dep)+'). Diferencia '+fmt(dif)+'.\n\n¿Validar de todos modos?'))return;
+  var dk=d.Ls.map(function(l){return l.k;});
+  CONCIL.grupos=(CONCIL.grupos||[]).filter(function(g){return !(dk.indexOf(g.dep)>=0||(g.deps||[]).some(function(k){return dk.indexOf(k)>=0;}));});
+  CONCIL.grupos.forEach(function(g){g.keys=g.keys.filter(function(k){return keys.indexOf(k)<0;});});
+  CONCIL.grupos=CONCIL.grupos.filter(function(g){return g.keys.length;});
+  CONCIL.grupos.push({ref:'Tarjeta '+cbFL(d.D)+' '+fmt(d.dep),monto:Math.round(sum*100)/100,keys:keys,fecha:todayStr(),dep:dk[0],deps:dk,depMonto:d.dep,depF:d.D});
+  if(CONCIL.revisar)dk.forEach(function(k){delete CONCIL.revisar[k];});
+  delete CB.chk[id];CB.open=null;
+  saveConcil().then(function(){logActivity('Concilió día de tarjeta',cbFL(d.D)+' · '+fmt(d.dep)+' · '+keys.length+' cobros');rCb();});
+}
+function cbDeshacer(id){
+  var d=cbDias().find(function(x){return x.id===id;});if(!d)return;if(!confirm('¿Deshacer la validación de este día? Sus cobros vuelven a quedar libres.'))return;
+  var dk=d.Ls.map(function(l){return l.k;});
+  CONCIL.grupos=(CONCIL.grupos||[]).filter(function(g){return !(dk.indexOf(g.dep)>=0||(g.deps||[]).some(function(k){return dk.indexOf(k)>=0;}));});
+  delete CB.chk[id];saveConcil().then(function(){logActivity('Deshizo día de tarjeta',cbFL(d.D));rCb();});
+}
+function cbRevisar(keys){var n=prompt('¿Qué hay que revisar? (opcional)');if(n===null)return;CONCIL.revisar=CONCIL.revisar||{};keys.forEach(function(k){CONCIL.revisar[k]={f:todayStr(),n:n||''};});saveConcil().then(rCb);}
+function cbHead(k,t,sub,mini,chip,on){
+  return '<div class="fx-card'+(on?' on':'')+'"><div class="fx-ch fx-click" onclick="CB.open=CB.open===\''+k+'\'?null:\''+k+'\';rCb()"><div style="min-width:150px"><div class="fx-pn">'+t+'</div><div class="per-ps">'+sub+'</div></div>'+mini+'<div style="display:flex;align-items:center;gap:10px">'+chip+'<span class="fx-chev">'+(on?'▴':'▾')+'</span></div></div>';
+}
+function cbDiaCard(d){
+  var on=CB.open===d.id,diasTxt=d.dias.length>1?(function(t){return t.charAt(0).toUpperCase()+t.slice(1);})(d.dias.map(cbFC).join(' y ')):d.dias.length?cbFL(d.dias[0]):cbFL(d.ini);
+  var chip={val:'<span class="per-pill per-inc">✓ validado</span>',ok:'<span class="per-pill fx-ok">✓ cuadra · validar</span>',no:'<span class="per-pill per-f">no cuadra · '+(d.cob>d.dep?'sobran ':'faltan ')+fmt(Math.abs(d.cob-d.dep))+'</span>',cam:'<span class="per-pill per-lib">en camino</span>',sin:'<span class="per-pill per-f">no llegó el depósito</span>'}[d.est];
+  var mini='<div class="fx-mini" style="flex:1;justify-content:flex-start;margin-left:20px"><span>Cobrado <b>'+fmt(d.cob)+'</b></span><span style="color:#C4CDD9">→</span>'+(d.Ls.length?'<span>Depósito del '+cbFC(d.D)+' <b>'+fmt(d.dep)+'</b></span>':'<span>Depósito esperado el '+cbFC(d.D)+'</span>')+'</div>';
+  var h=cbHead(d.id,diasTxt,d.cand.length+' cobro'+(d.cand.length===1?'':'s')+(d.rev?' · en revisión':''),mini,chip,on);
+  if(!on)return h+'</div>';
+  var s=d.Ls.length?cbChk(d):{},sum=d.cand.filter(function(c){return s[c.k];}).reduce(function(a,c){return a+c.monto;},0);
+  h+='<div class="cb-body"><div><div class="cb-h4">'+(d.Ls.length?'Cobros con tarjeta (palomea los que vienen en el depósito)':'Cobros con tarjeta sin depósito')+'</div>';
+  h+=d.cand.map(function(c){return '<div class="cb-li"><label>'+(d.Ls.length&&d.est!=='val'?'<input type="checkbox" '+(s[c.k]?'checked':'')+' onchange="cbTog(\''+d.id+'\',\''+c.k.replace(/'/g,"\\'")+'\')">':'')+'<span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · '+cbFC(c.fecha)+' · '+ptEsc(c.tipo||'')+'</span></span></label><b>'+fmt(c.monto)+'</b></div>';}).join('');
+  if(d.est==='no'||d.est==='sin')h+='<div class="per-ps" style="margin-top:8px">Si un cobro no es de tarjeta (fue efectivo o transferencia) o tiene otra fecha, corrígelo en la nota y el día se acomoda solo.</div>';
+  h+='</div><div><div class="cb-h4">Lo que depositó el banco</div>';
+  if(d.Ls.length){h+=d.Ls.map(function(l){return '<div class="cb-li"><span>'+cbFC(l.fecha)+' · '+ptEsc(l.tipo)+'</span><b>'+fmt(l.monto)+'</b></div>';}).join('');
+    var dif=Math.round((d.dep-sum)*100)/100;
+    h+='<div class="cb-sum"><span>Palomeado <b>'+fmt(sum)+'</b> · Depósito <b>'+fmt(d.dep)+'</b></span>'+(Math.abs(dif)<0.01?'<span class="per-pill fx-ok">✓ cuadra</span>':'<span class="per-pill per-f">'+(dif>0?'faltan ':'sobran ')+fmt(Math.abs(dif))+'</span>')+'</div>';
+    h+='<div class="fx-act">'+(d.est==='val'?'<button class="per-btn s" onclick="cbDeshacer(\''+d.id+'\')">Deshacer</button>':'<button class="per-btn s" onclick="cbRevisar('+JSON.stringify(d.Ls.map(function(l){return l.k;})).replace(/"/g,'&quot;')+')">Dejar pendiente</button><button class="per-btn p" onclick="cbValidar(\''+d.id+'\')">Validar</button>')+'</div>';}
+  else h+='<div class="per-sub" style="margin:0">'+(d.est==='cam'?'La terminal deposita el siguiente día hábil. Cuando subas el estado de cuenta que lo traiga, este día se acomoda solo.':'Ya subiste estados de cuenta posteriores y este depósito no aparece. Revisa si se cobró con otra terminal o con otro método.')+'</div>';
+  return h+'</div></div></div>';
+}
+function cbKpis(){
+  var M=cbMes(),T=cbTarjeta().filter(function(c){return c.fecha.slice(0,7)===M;}),ult=cbUltimaLinea(),hoy=todayStr();
+  var tot=0,ok=0,cam=0;T.forEach(function(c){tot+=c.monto;if(concilDe(c.k))ok+=c.monto;else{var E=cbSigHabil(c.fecha);if(E>ult||E>=hoy)cam+=c.monto;}});
+  var no=Math.max(0,tot-ok-cam),D=cbDias(),nr=D.filter(function(d){return d.est==='no'||d.est==='sin';}).length,nv=D.filter(function(d){return d.est==='ok';}).length;
+  var pc=function(x){return tot?(x/tot*100).toFixed(1):0;};
+  return '<div class="cb-kp"><div><div class="k">Cobrado con tarjeta en '+fzMesTxt(M).split(' ')[0]+'</div><div class="cb-big">'+fmt(tot)+'</div>'+
+    '<div class="cb-bar"><i style="width:'+pc(ok)+'%;background:#2F6B4F"></i><i style="width:'+pc(cam)+'%;background:#F6D776"></i><i style="width:'+pc(no)+'%;background:#FCE6E0"></i></div>'+
+    '<div class="per-ps">Llegó y está validado '+fmt(ok)+' · en camino '+fmt(cam)+' · sin validar '+fmt(no)+'</div></div>'+
+    '<div><div class="k">En camino</div><div class="cb-big" style="color:#8A6A10">'+fmt(cam)+'</div><div class="per-ps">La terminal deposita el siguiente día hábil.'+(ult?' Último estado de cuenta: '+cbFL(ult)+'.':'')+'</div></div>'+
+    '<div><div class="k">Te toca</div><div class="cb-big" style="color:'+(nr?'#B4432B':'#1E2430')+'">'+nr+' por revisar</div><div class="per-ps">'+nv+' día'+(nv===1?'':'s')+' que cuadra'+(nv===1?'':'n')+' y solo falta validar.</div></div></div>';
+}
+function cbTarjetaHtml(){
+  var D=cbDias();
+  var h=cbKpis();
+  if(!czLineas().length)h+='<div class="per-sub" style="padding:20px 0">Sube el estado de cuenta de INBURSA para empezar.</div>';
+  h+=D.length?D.map(cbDiaCard).join(''):'<div class="per-sub" style="padding:20px 0">Sin cobros con tarjeta este mes.</div>';
+  return h+'<div class="cb-note">Las comisiones de la terminal no se mezclan aquí: el banco las cobra aparte y se registran en Movimientos.</div>';
+}
+// ── transferencias ──
+function cbSpeis(){
+  var M=cbMes();return cbLineas().filter(function(l){return l.tipo==='SPEI'&&l.fecha.slice(0,7)===M;}).sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
+}
+function cbSugSpei(l){
+  var C=czCandidatos({k:l.k,fecha:l.fecha,det:'SPEI '+l.det,tipo:'spei'},5),det=normNom(l.det),best=null,niv=0;
+  C.forEach(function(c){var mm=Math.abs(c.monto-l.monto)<0.01,toks=String(c.cli||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z]+/).filter(function(t){return t.length>=4;});
+    var nm=toks.some(function(t){return det.indexOf(t)>=0;}),n=(mm?2:0)+(nm?1:0);if(n>niv&&mm){niv=n;best=c;}});
+  return {c:best,niv:niv,C:C};
+}
+function cbSpeiCard(l){
+  var g=cbGrupoLinea(l.k),k='s'+cbK(l.k),on=CB.open===k,sg=g?null:cbSugSpei(l),C=czCobros();
+  var quien=String(l.det||'').replace(/^.*?(SPEI|DEPOSITO)\s*/i,'').slice(0,40)||'transferencia';
+  var cob=g?g.keys.map(function(x){return C.find(function(c){return c.k===x;});}).filter(Boolean):[];
+  var mini='<div class="fx-mini" style="flex:1;justify-content:flex-start;margin-left:20px"><span>SPEI de <b>'+ptEsc(quien)+'</b> <b>'+fmt(l.monto)+'</b></span><span style="color:#C4CDD9">→</span>'+
+    (g?'<span>'+cob.map(function(c){return 'Nota '+ptEsc(c.folio)+' · '+ptEsc(c.cli||'');}).join(', ')+'</span>':sg.c?'<span>Nota '+ptEsc(sg.c.folio)+' · '+ptEsc(sg.c.cli||'')+'</span>':'<span>sin nota que coincida</span>')+'</div>';
+  var chip=g?'<span class="per-pill per-inc">✓ validado</span>':(CONCIL.revisar||{})[l.k]?'<span class="per-pill per-lib">en revisión</span>':sg.c?(sg.niv>=3?'<span class="per-pill fx-ok">mismo monto y nombre</span>':'<span class="per-pill per-lib">mismo monto</span>'):'<span class="per-pill per-f">¿qué es?</span>';
+  var h=cbHead(k,cbFL(l.fecha),'transferencia',mini,chip,on);if(!on)return h+'</div>';
+  h+='<div class="cb-body" style="grid-template-columns:1fr"><div>';
+  if(g){h+='<div class="fx-act" style="justify-content:flex-start"><button class="per-btn s" onclick="cbSpeiDeshacer(\''+l.k.replace(/'/g,"\\'")+'\')">Deshacer</button></div>';}
+  else{var sel=CB.chk[k]||(sg.c?(function(){var o={};o[sg.c.k]=1;return o;})():{});CB.chk[k]=sel;
+    var L=sg.C.length?sg.C:[];
+    h+='<div class="cb-h4">Transferencias cobradas cerca de esa fecha (palomea la que paga)</div>'+(L.length?L.map(function(c){return '<div class="cb-li"><label><input type="checkbox" '+(sel[c.k]?'checked':'')+' onchange="cbSpeiTog(\''+k+'\',\''+c.k.replace(/'/g,"\\'")+'\')"><span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · '+cbFC(c.fecha)+'</span></span></label><b>'+fmt(c.monto)+'</b></div>';}).join(''):'<div class="per-sub" style="margin:0">No hay transferencias capturadas sin conciliar cerca de esa fecha. Si es un pago de una nota, regístralo en Cuentas x cobrar con método transferencia.</div>');
+    h+='<div class="fx-act"><button class="per-btn s" onclick="cbRevisar([\''+l.k.replace(/'/g,"\\'")+'\'])">Dejar pendiente</button>'+(L.length?'<button class="per-btn p" onclick="cbSpeiValidar(\''+l.k.replace(/'/g,"\\'")+'\')">Validar</button>':'')+'</div>';}
+  return h+'</div></div></div>';
+}
+function cbSpeiTog(k,ck){var s=CB.chk[k]||{};if(s[ck])delete s[ck];else s[ck]=1;CB.chk[k]=s;rCb();}
+function cbSpeiValidar(lk){
+  var l=cbLineas().find(function(x){return x.k===lk;});if(!l)return;var k='s'+cbK(lk),s=CB.chk[k]||{},keys=Object.keys(s);
+  if(!keys.length){alert('Palomea la nota que paga esta transferencia.');return;}
+  var C=czCobros(),sum=keys.reduce(function(a,x){var c=C.find(function(z){return z.k===x;});return a+(c?c.monto:0);},0);
+  if(Math.abs(sum-l.monto)>=0.01&&!confirm('Lo palomeado ('+fmt(sum)+') no es igual a la transferencia ('+fmt(l.monto)+'). ¿Validar de todos modos?'))return;
+  CONCIL.grupos.forEach(function(g){g.keys=g.keys.filter(function(x){return keys.indexOf(x)<0;});});
+  CONCIL.grupos=CONCIL.grupos.filter(function(g){return g.keys.length&&g.dep!==lk;});
+  CONCIL.grupos.push({ref:'SPEI '+cbFL(l.fecha)+' '+fmt(l.monto),monto:Math.round(sum*100)/100,keys:keys,fecha:todayStr(),dep:lk,depMonto:l.monto,depF:l.fecha});
+  if(CONCIL.revisar)delete CONCIL.revisar[lk];delete CB.chk[k];CB.open=null;
+  saveConcil().then(function(){logActivity('Concilió transferencia',cbFL(l.fecha)+' '+fmt(l.monto));rCb();});
+}
+function cbSpeiDeshacer(lk){if(!confirm('¿Deshacer?'))return;CONCIL.grupos=(CONCIL.grupos||[]).filter(function(g){return g.dep!==lk;});saveConcil().then(rCb);}
+function cbTransHtml(){
+  var L=cbSpeis();
+  var h='<div class="per-sub" style="margin:4px 0 8px">Cada transferencia que llegó a INBURSA, con la nota que probablemente paga. Tú validas.</div>';
+  if(!L.length)return h+'<div class="per-sub" style="padding:20px 0">'+(czLineas().length?'Sin transferencias este mes en el estado de cuenta.':'Sube el estado de cuenta de INBURSA para empezar.')+'</div>';
+  var pend=L.filter(function(l){return !cbGrupoLinea(l.k);}),val=L.filter(function(l){return cbGrupoLinea(l.k);});
+  return h+pend.map(cbSpeiCard).join('')+val.map(cbSpeiCard).join('')+'<div class="cb-note">Si una transferencia lleva casi 30 días sin aclararse, aparece en Por cobrar para que no se olvide.</div>';
+}
+// ── sábana ──
+function cbCobrosMes(){
+  var M=cbMes(),R=[];
+  (pedidos||[]).forEach(function(p){var ao=antIni(p),k='p'+(p.id||p.folio);if(ao>0&&String(p.fecha||'').slice(0,7)===M)R.push({k:k,p:p,fecha:String(p.fecha||'').slice(0,10),folio:p.folio,cli:p.cli,suc:p.suc,vend:p.vend||p.vendedor||'',met:p.met||'',monto:ao,tipo:'anticipo'});});
+  (ABONOS||[]).forEach(function(a){if(String(a.fecha||'').slice(0,7)!==M)return;var p=(pedidos||[]).find(function(x){return x.folio===a.folio;}),k='a'+(a.id||a.folio+'_'+a.fecha+'_'+a.monto);
+    R.push({k:k,p:p,fecha:String(a.fecha||'').slice(0,10),folio:a.folio,cli:a.cli||(p?p.cli:''),suc:a.suc||(p?p.suc:''),vend:a.por||'',met:a.met||'',monto:+a.monto||0,tipo:String(a.tipo||'abono').toLowerCase().indexOf('liq')>=0?'liquidación':'abono'});});
+  return R.filter(function(r){return r.monto>0&&!(r.p&&pzCanc(r.p));});
+}
+function cbFacEstado(r){
+  var p=r.p;if(!p)return {t:'—',c:''};var f=facDeCobro(p,r.k);
+  if(f&&f!=='pend'){var F=(FACTURAS||[]).find(function(x){return x.num===String(f).split(',')[0].trim();});
+    if(F&&facMetodo(F)==='PPD'&&r.fecha>String(F.fecha).slice(0,10)){var c=(F.comp||{})[r.k];return c&&c.folio?{t:c.folio+' complemento',c:'folio'}:{t:'falta complemento',c:'f'};}
+    return {t:String(f),c:'folio'};}
+  if(p.tipo_venta==='factura'){
+    var m=r.fecha.slice(0,7),hoy=todayStr(),cm=hoy.slice(0,7),prev=fzMesAnt();
+    if(m<cm&&!(m===prev&&+hoy.slice(8,10)<=2))return {t:'fuera de tiempo',c:'fuera'};
+    return fxListo(p.cli)?{t:'por facturar',c:'lib'}:{t:'pidió factura · faltan datos',c:'f'};}
+  return {t:'global',c:'inc'};
+}
+function cbBancoEstado(r){
+  var g=metGrupoCob(r.met);
+  if(g==='Efectivo')return {t:'cierre del día',c:'txt'};
+  if(g!=='Tarjeta'&&g!=='Transferencia')return {t:'—',c:'txt'};
+  var cc=concilDe(r.k);if(cc)return {t:'✓ '+cbFC(cc.g.depF||cc.g.fecha),c:'ok'};
+  var E=g==='Tarjeta'?cbSigHabil(r.fecha):r.fecha,ult=cbUltimaLinea();
+  if(g==='Transferencia'&&/hsbc/i.test(r.met))return {t:'HSBC',c:'txt'};
+  return (E>ult||E>=todayStr())?{t:'en camino',c:'lib'}:{t:'no aparece',c:'f'};
+}
+function cbSabanaFiltrada(){
+  var q=normNom(CB.q);
+  return cbCobrosMes().map(function(r){r.fe=cbFacEstado(r);r.be=cbBancoEstado(r);r.mg=metGrupoCob(r.met);return r;}).filter(function(r){
+    if(CB.fm&&r.mg!==CB.fm)return false;if(CB.fs&&!new RegExp(CB.fs,'i').test(r.suc||''))return false;
+    if(CB.ff.fac&&!(r.p&&r.p.tipo_venta==='factura'))return false;
+    if(CB.ff.sin&&!(r.be.c==='f'||r.be.c==='lib'))return false;
+    if(CB.ff.fue&&r.fe.c!=='fuera')return false;
+    if(q&&normNom([r.folio,r.cli].join(' ')).indexOf(q)<0)return false;return true;
+  }).sort(function(a,b){return b.fecha.localeCompare(a.fecha)||String(b.folio).localeCompare(String(a.folio));});
+}
+function cbIr(i){var r=(CB._sab||[])[i];if(!r)return;
+  if(r.fe.c==='f'||r.fe.c==='lib'){FX.f=r.fe.c==='f'?'datos':'listos';go('fx');return;}
+  if(r.be.c==='f'||r.be.c==='lib'){CB.v='tar';var D=cbDias().find(function(d){return d.cand.some(function(c){return c.k===r.k;});});CB.open=D?D.id:null;rCb();return;}
+  if(r.p&&r.p.id&&typeof fgAbrePed==='function')fgAbrePed(r.p.id,r.folio);}
+function cbSabanaHtml(){
+  var R=cbSabanaFiltrada();CB._sab=R;
+  var sel=function(id,v,ops,ph){return '<select onchange="CB.'+id+'=this.value;rCb()" class="cb-sel">'+'<option value="">'+ph+'</option>'+ops.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>';};
+  var fl=function(k,t){return '<span class="cb-fl'+(CB.ff[k]?' on':'')+'" onclick="CB.ff.'+k+'=!CB.ff.'+k+';rCb()">'+t+'</span>';};
+  var h='<div class="cb-fils">'+sel('fm',CB.fm,[['Efectivo','Efectivo'],['Tarjeta','Tarjeta'],['Transferencia','Transferencia']],'Todos los métodos')+sel('fs',CB.fs,[['jard','Jardines'],['zib','Zibata']],'Las dos sucursales')+
+    fl('fac','Requiere factura')+fl('sin','Sin conciliar')+fl('fue','Fuera de tiempo')+
+    '<input id="cb-q" class="cb-q" value="'+ptEsc(CB.q)+'" placeholder="Buscar nota o cliente" oninput="CB.q=this.value;clearTimeout(window._cbq);window._cbq=setTimeout(function(){rCb();var e=document.getElementById(\'cb-q\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>';
+  if(!R.length)return h+'<div class="per-sub" style="padding:24px 0">Sin cobros con esos filtros.</div>';
+  var tot=R.reduce(function(a,r){return a+r.monto;},0);
+  h+='<div class="per-sub" style="margin:0 0 8px">'+R.length+' cobro'+(R.length===1?'':'s')+' · '+fmt(tot)+'</div>';
+  h+='<table class="per-t cb-t"><colgroup><col style="width:80px"><col><col style="width:95px"><col style="width:120px"><col style="width:130px"><col style="width:200px"><col style="width:110px"></colgroup><tr><th class="l">Nota</th><th class="l">Cliente</th><th class="l">Cobro</th><th class="l">Método</th><th class="l">¿Llegó al banco?</th><th class="l">Factura</th><th class="r">Monto</th></tr>';
+  var dia='';
+  R.forEach(function(r,i){
+    if(r.fecha!==dia){dia=r.fecha;var Dd=R.filter(function(x){return x.fecha===dia;}),sm=function(g){return Dd.filter(function(x){return x.mg===g;}).reduce(function(a,x){return a+x.monto;},0);};
+      h+='<tr class="cb-dh"><td colspan="6" class="l">'+new Date(dia+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+' <span class="per-ps" style="font-weight:400">· efectivo '+fmt(sm('Efectivo'))+' · tarjeta '+fmt(sm('Tarjeta'))+' · transferencia '+fmt(sm('Transferencia'))+'</span></td><td style="text-align:right">'+fmt(Dd.reduce(function(a,x){return a+x.monto;},0))+'</td></tr>';}
+    var mc={Efectivo:'per-lib',Tarjeta:'per-vac',Transferencia:'cb-tr'}[r.mg]||'per-inc';
+    var be=r.be.c==='txt'?'<span class="per-ps">'+ptEsc(r.be.t)+'</span>':'<span class="per-pill '+({ok:'fx-ok',lib:'per-lib',f:'per-f'}[r.be.c])+'">'+ptEsc(r.be.t)+'</span>';
+    var fe=r.fe.c==='folio'?'<b>'+ptEsc(r.fe.t)+'</b>':r.fe.c==='fuera'?'<span class="per-pill per-inc" style="text-decoration:line-through;color:#98A2B3">fuera de tiempo</span>':r.fe.c?'<span class="per-pill '+({f:'per-f',lib:'per-lib',inc:'per-inc'}[r.fe.c])+'">'+ptEsc(r.fe.t)+'</span>':'—';
+    h+='<tr class="cb-tr2" onclick="cbIr('+i+')"><td class="l">'+ptEsc(r.folio)+'</td><td class="l">'+ptEsc(r.cli||'')+'<div class="per-ps">'+ptEsc(r.suc||'')+(r.vend?' · '+ptEsc(r.vend):'')+'</div></td><td class="l">'+r.tipo+'</td><td class="l"><span class="per-pill '+mc+'">'+ptEsc(r.mg)+'</span></td><td class="l">'+be+'</td><td class="l">'+fe+'</td><td style="text-align:right"><b>'+fmt(r.monto)+'</b></td></tr>';
+  });
+  return h+'</table><div class="cb-note">Solo se ve, no se edita. Toca un renglón y te lleva a donde se resuelve: si es de factura, a Facturación; si no llegó al banco, a su día en Tarjeta.</div>';
+}
+function cbExcel(){
+  var R=CB._sab||cbSabanaFiltrada();
+  var t='Fecha,Nota,Cliente,Sucursal,Cobro,Metodo,Banco,Factura,Monto\n'+R.map(function(r){return [r.fecha,r.folio,'"'+String(r.cli||'').replace(/"/g,'')+'"',r.suc,r.tipo,r.mg,r.be.t,'"'+r.fe.t+'"',r.monto.toFixed(2)].join(',');}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='cobros_'+cbMes()+'.csv';a.click();
+}
+function rCb(){
+  var el=document.getElementById('cb-root');if(!el)return;
+  if(!czEsAdm()){go('cob');return;}
+  if(!CB.ok){el.innerHTML='<div class="per-sub" style="padding:40px 0">Cargando…</div>';
+    Promise.all([loadConcil(),typeof fzCargar==='function'?fzCargar().catch(function(){}):0,fxCargar().catch(function(){})]).then(function(){CB.ok=true;rCb();}).catch(function(){CB.ok=true;rCb();});return;}
+  var T={tar:['La','cobranza','¿Todo lo que cobramos ya llegó al banco? Día por día.'],tra:['Las','transferencias','Cada SPEI con la nota que paga.'],sab:['La','sábana','Todos los cobros del mes, como tu Excel.']}[CB.v];
+  var h='<div class="per-hd"><div><h1 class="per-h1">'+T[0]+' <span>'+T[1]+'</span></h1><div class="per-sub">'+T[2]+'</div></div>'+
+    '<div class="per-tabs">'+[['tar','Tarjeta'],['tra','Transferencias'],['sab','Sábana']].map(function(t){return '<span class="'+(CB.v===t[0]?'on':'')+'" onclick="CB.v=\''+t[0]+'\';CB.open=null;rCb()">'+t[1]+'</span>';}).join('')+'</div></div>';
+  h+='<div class="per-wk"><i onclick="cbNav(-1)">‹</i>'+fgCap(fzMesTxt(cbMes()))+'<i onclick="cbNav(1)">›</i><span style="margin-left:auto;display:flex;gap:8px">'+
+    (CB.v==='sab'?'<button class="per-btn s" onclick="cbExcel()">Excel</button>':'<button class="per-btn s" onclick="openCierre()">Cierre del día</button><label class="per-btn s" style="display:inline-flex;align-items:center" id="cz-sub-lbl">Subir estado de cuenta<input type="file" accept="application/pdf" style="display:none" onchange="czSubir(this);setTimeout(function(){CB.ok=false;},50)"></label>')+'</span></div>';
+  h+=CB.v==='tra'?cbTransHtml():CB.v==='sab'?cbSabanaHtml():cbTarjetaHtml();
+  h+='<div class="per-sub" style="margin-top:30px"><a href="#" onclick="go(\'cob\');return false" style="color:#1F3A5F">Vista anterior</a> · conciliación depósito por depósito y sábana de antes</div>';
+  el.innerHTML=h;
+}
+
+(function(){var o=window.czPinta;if(typeof o!=='function')return;window.czPinta=function(){var r=o.apply(this,arguments);try{if(document.querySelector('#page-cb.active')){CB.ok=true;rCb();}}catch(e){}return r;};})();
 function rCob2(){
   if(!czEsAdm()){rCob();return;}
   var pg=document.getElementById('page-cob');if(pg&&CZ.tab!=='sab')pg.classList.add('cz-on');
