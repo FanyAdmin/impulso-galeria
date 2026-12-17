@@ -1108,7 +1108,7 @@ body{background:#fff;color:var(--text)}
 .pg-cl{display:grid;grid-template-columns:1fr 110px 170px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F5;font-size:13.5px}.pg-cl>span:first-child{display:flex;align-items:center;gap:8px}.pg-cl b:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 .pg-cl select{border:1px solid #B9CCE4;border-radius:10px;padding:6px 8px;font:500 13px var(--ui)}
 /* ── CUENTAS POR COBRAR (desde cero) ── */
-#page-cx{font-family:'Plus Jakarta Sans',var(--ui)}
+#page-cx{font-family:'Plus Jakarta Sans',var(--ui);min-width:0;max-width:100%;overflow-x:hidden}#cx-root{min-width:0;max-width:100%}#page-cx .md-card,#page-cx .md-tw{max-width:100%;box-sizing:border-box}#page-cx .md-rt{min-width:0}
 #page-cx .per-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 4px}
 .cx-srch{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}.cx-srch input{flex:0 1 320px;border:1px solid #B9CCE4;border-radius:12px;padding:9px 14px;font:500 13.5px var(--ui)}
 .cx-st3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:20px}
@@ -1905,7 +1905,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 17-dic · títulos en borgoña</div>
+    <div class="sb-ver">versión 17-dic · buscar nota en cuentas por cobrar</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -18387,19 +18387,36 @@ function rCx(){
     card('tal','c3','En taller · se cobra al entregar',sum.tal[0],sum.tal[1]+' nota'+(sum.tal[1]===1?'':'s')+' · todavía no vence')+'</div>';
   h+='<div class="cx-tot">Te deben en total <b>'+fmt(T)+'</b>'+(vie[0]>0.5?' · de eso, <b>'+fmt(vie[0])+'</b> son notas de hace más de un año ('+nK(vie[1])+' cliente'+(nK(vie[1])===1?'':'s')+'): están abajo, para ir limpiando.':'.')+'</div>';
 
+  // ── Búsqueda: cualquier nota (también pagadas o canceladas) y cualquier cliente
+  if(q){
+    var R=(pedidos||[]).filter(function(p){return edoVisible(p)&&(normNom(p.folio).indexOf(q)>=0||normNom(p.cli).indexOf(q)>=0);})
+      .sort(function(a,b){var ea=normNom(a.folio)===q?0:1,eb=normNom(b.folio)===q?0:1;return ea-eb||((+b.id||0)-(+a.id||0));});
+    h+='<div class="md-sec">Buscando <u>“'+cxE(CX.q)+'”</u></div><div class="per-sub" style="margin:2px 0 8px">'+(R.length?R.length+' nota'+(R.length===1?'':'s')+(R.length>40?' · se muestran las primeras 40':'')+'. Toca una para ver el estado de cuenta del cliente.':'No encontré ninguna nota ni cliente con eso.')+'</div>';
+    if(R.length){h+='<div class="md-tw"><table class="per-t md-t" style="min-width:820px"><thead><tr><th class="l" style="width:70px">Nota</th><th class="l">Cliente</th><th class="l" style="width:90px">Fecha</th><th class="l" style="width:210px">Cómo va</th><th class="r" style="width:110px">Total</th><th class="r" style="width:110px">Debe</th></tr></thead><tbody>'+
+      R.slice(0,40).map(function(p){var deb=pzDebe(p),canc=cxcCancelada(p),e=cxEtapa(p);
+        var est=canc?'<span class="md-tag md-az">cancelada</span>':deb<=0.5?'<span class="md-tag md-ok">pagada ✓'+(pzEntregado(p)?' · entregada':'')+'</span>':
+          cxVieja(p)?'<span class="md-tag md-az">más de un año</span>':e.k==='ent'?'<span class="md-tag md-cor">se la llevó hace '+e.d+' día'+(e.d===1?'':'s')+'</span>':e.k==='lis'?'<span class="md-tag md-man">lista</span>':'<span class="md-tag md-az">en taller'+(e.f?' · entrega '+cxF(e.f):'')+'</span>';
+        return '<tr style="cursor:pointer" onclick="cxIr(\''+kzK(normNom(p.cli))+'\')"><td class="l"><b>'+cxE(p.folio)+'</b></td><td class="l">'+cxE(p.cli)+' <span class="cx-g">· '+cxE(p.suc||'')+'</span></td><td class="l">'+cxF(p.fecha)+'</td><td class="l">'+est+'</td><td class="r">'+fmt(+p.total||0)+'</td><td class="r">'+(deb>0.5&&!canc?'<b>'+fmt(deb)+'</b>':'—')+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  }
   // ── A quién cobrarle hoy
-  var H=cxHoy(G),HV=CX.verTodos?H:H.slice(0,12);
+  var H=q?[]:cxHoy(G),HV=CX.verTodos?H:H.slice(0,12);
+  if(!q){
   h+='<div class="md-sec">A quién cobrarle <u>hoy</u></div><div class="per-sub" style="margin:2px 0 8px">'+(H.length?'Primero quien prometió pagar y no pagó, luego quien ya se llevó su obra, luego obras listas que nadie recoge. Se quita de aquí 3 días cuando anotas un seguimiento.':'Nadie pendiente de llamar hoy ✓')+'</div>';
   h+=HV.map(function(x,i){var g=x.g,k='h'+i,on=!!CX.open[k];
     return '<div class="md-card'+(on?' on':'')+'"><div class="md-row" onclick="cxTog(\''+k+'\')"><div class="md-ico">'+(x.t===0?'⚠️':x.t===1?'📦':'🖼️')+'</div><div class="md-rt"><b>'+cxE(g.cli)+(adm&&EDO_SUC==='Todas'?' <span class="cx-g" style="font-weight:500;font-size:12.5px">· '+Object.keys(g.sucs).join(', ')+'</span>':'')+'</b><div>'+cxE(x.why)+'</div></div>'+
       '<span class="md-tag '+x.pill[0]+'">'+x.pill[1]+'</span><span class="cx-amt">'+fmt(g.saldoViva)+'</span><span class="md-chev">'+(on?'▴':'▾')+'</span></div>'+(on?'<div class="md-body">'+cxEdoHTML(g,k)+'</div>':'')+'</div>';}).join('');
   if(H.length>12)h+='<div class="per-sub" style="margin-top:8px"><a href="#" class="cx-a" onclick="CX.verTodos=!CX.verTodos;rCx();return false">'+(CX.verTodos?'ver menos':'ver los '+H.length)+'</a></div>';
+  }
 
   // ── Todos los que deben
   var GL=G.filter(function(g){return !q||normNom(g.cli).indexOf(q)>=0||g.ps.some(function(p){return normNom(p.folio).indexOf(q)>=0;});}).sort(function(a,b){return b.saldo-a.saldo;});
   var NL=N.filter(function(p){if(q&&normNom(p.folio).indexOf(q)<0&&normNom(p.cli).indexOf(q)<0)return false;if(!CX.st)return true;if(cxVieja(p))return false;return cxEtapa(p).k===CX.st;}).sort(function(a,b){return ((+b.id||0)-(+a.id||0))||String(b.fecha).localeCompare(String(a.fecha));});
   var gSel=CX.sel?G.find(function(g){return g.clave===CX.sel;}):null;
+  if(CX.sel&&!gSel){var PS=[];try{PS=pedsDeCliente(CX.sel).filter(edoVisible);}catch(e){}
+    if(PS.length){var sc={};PS.forEach(function(p){if(p.suc)sc[p.suc]=1;});gSel={clave:CX.sel,ps:PS.filter(function(p){return pzDebe(p)>0.5&&!cxcCancelada(p);}),saldo:0,sucs:sc,cli:mejorNombre(PS)||PS[0].cli};
+      gSel.saldo=gSel.ps.reduce(function(s,p){return s+pzDebe(p);},0);}}
   var tb=function(id,t){return '<span class="'+(CX.tab===id?'on':'')+'" onclick="CX.tab=\''+id+'\';rCx()">'+t+'</span>';};
+  if(!(q&&CX.tab!=='ed')){
   h+='<div class="md-sec" id="cx-todos">Todos los que <u>deben</u></div><div class="md-chips">'+tb('cl','Por cliente · '+GL.length)+tb('no','Por nota · '+NL.length)+tb('ed','Estado de cuenta'+(gSel?' · '+cxE(gSel.cli):''))+'</div>';
   var lim=CX.mas?99999:120;
   if(CX.tab==='cl'){
@@ -18427,6 +18444,7 @@ function rCx(){
         '<div class="cx-eh2"><div><div class="k">Pagado</div><div class="cx-big" style="font-size:24px;color:#2F6B4F">'+fmt(cxPagado(gSel))+'</div></div><div><div class="k">Debe</div><div class="cx-big" style="font-size:24px;color:#B4432B">'+fmt(gSel.saldo)+'</div></div></div></div>'+cxEdoHTML(gSel,'ed')+'</div>';}
   }
 
+  }
   // ── Saldos viejos para limpiar
   var VL=G.filter(function(g){return g.viejas>0;});
   if(VL.length){var vk='vie',von=!!CX.open[vk],vn=0;VL.forEach(function(g){vn+=g.viejas;});
