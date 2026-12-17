@@ -1323,6 +1323,19 @@ body{background:#fff;color:var(--text)}
 .sidebar .sbg-aju{margin-top:12px;border-top:1px solid #EEF1F5;border-radius:0;padding-top:12px;font:500 13px 'Outfit',var(--ui);color:#667085}
 .sidebar .sbg-aju .sbi{width:18px;height:18px}
 .sidebar .sb-item #aud2-badge,.sidebar .sb-item #activity-badge{margin-left:auto}
+
+/* Menú sin abrir/cerrar: todo a la vista (16-dic) */
+.sidebar .sbg{cursor:default;margin-top:10px;padding:6px 10px 3px;font:700 11px 'Outfit',var(--ui)!important;letter-spacing:.07em;text-transform:uppercase!important;color:#98A2B3!important}
+.sidebar .sbg:hover{background:none}
+.sidebar .sbg .sbi{width:15px;height:15px;color:#B4BDCB!important}
+.sidebar .sbg .sbc,.sidebar .sbg .sbb{display:none!important}
+.sidebar .sbg.cur .sbl{background:none!important;padding:0;margin:0}
+.sidebar .sbg-it{margin:0 0 0 6px!important;border-left:none!important;padding:6px 10px!important;font:500 14px 'Outfit',var(--ui)!important;color:#344054!important;border-radius:10px!important}
+.sidebar .sbg-it:hover{background:#F7F9FC!important}
+.sidebar .sbg-it.active{color:#1E2430!important;font-weight:700!important;background:none!important}
+.sidebar .sbg-it.active .sbl::before{display:none}
+.sidebar .sbg-it.active .sbl{background:linear-gradient(transparent 58%,#F6D776 58%)!important;padding:0 3px;margin:0 -3px}
+.sidebar .sbg-aju{margin-top:16px;border-top:1px solid #EEF1F5;padding-top:12px}
 </style>
 </head>
 <body>
@@ -1878,7 +1891,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 16-dic · menú nuevo</div>
+    <div class="sb-ver">versión 16-dic · menú todo a la vista</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -18504,10 +18517,10 @@ function cxEdoCliente(clave){
 // Las áreas son .sb-section (así la lógica de siempre por rol las oculta solas
 // si no les queda ningún renglón). Abierta = la del lugar donde estás + las que abras.
 var SB_OPEN={},SB_CUR='';try{SB_OPEN=JSON.parse(localStorage.getItem('sb_open')||'{}')||{};}catch(e){}
-function sbAbierta(g){return Object.prototype.hasOwnProperty.call(SB_OPEN,g)?!!SB_OPEN[g]:g===SB_CUR;}
+function sbAbierta(g){return true;}
 function sbPinta(){var sb=document.querySelector('.sidebar');if(!sb)return;
   ['not','cli','com','din','res','per','aju'].forEach(function(g){var on=sbAbierta(g);sb.classList.toggle('o-'+g,on);var h=sb.querySelector('.sbg[data-g="'+g+'"]');if(h)h.classList.toggle('open',on);});}
-function sbTog(g){SB_OPEN[g]=!sbAbierta(g);try{localStorage.setItem('sb_open',JSON.stringify(SB_OPEN));}catch(e){}sbPinta();sbBadges();}
+function sbTog(g){return;SB_OPEN[g]=!sbAbierta(g);try{localStorage.setItem('sb_open',JSON.stringify(SB_OPEN));}catch(e){}sbPinta();sbBadges();}
 function sbSync(){
   var sb=document.querySelector('.sidebar');if(!sb)return;
   sb.querySelectorAll('.sbg').forEach(function(h){h.classList.remove('cur');});
