@@ -1079,6 +1079,8 @@ body{background:#fff;color:var(--text)}
 .md-body{margin-top:14px;padding-top:6px;border-top:1px dashed #DCE3EC}
 @media(max-width:900px){.md-kp{grid-template-columns:1fr 1fr}.md-kp>div:nth-child(3){border-left:none}}
 /* ── PERSONAL · Pagar y fotos ── */
+.pg-ms{display:flex;align-items:center;gap:8px;margin:3px 0 1px;font-size:14px;white-space:nowrap}.pg-mn{display:inline-block;padding:0 5px;border-radius:6px;background:#E8EFF8;color:#1F3A5F;cursor:pointer;font-weight:800}.pg-mn:hover{background:#B9CCE4}
+
 .per-av{border-radius:50%;background:#E8EFF8;color:#1F3A5F;display:inline-flex;align-items:center;justify-content:center;font-family:'Outfit',var(--ui);font-weight:800;position:relative;overflow:hidden;flex:none;vertical-align:middle}
 .per-av img{width:100%;height:100%;object-fit:cover;display:block}
 .per-av.ed{cursor:pointer}.per-cam{position:absolute;inset:auto 0 0 0;background:rgba(31,58,95,.75);color:#fff;font-size:10px;text-align:center;padding:1px 0;opacity:0;transition:.15s}.per-av.ed:hover .per-cam{opacity:1}
@@ -1897,7 +1899,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 16-dic · menú con color</div>
+    <div class="sb-ver">versión 17-dic · prima y comisiones del mes</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -18025,7 +18027,8 @@ var PG_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','s
 var PG_K=[['sem','Semana'],['vac','Vacaciones'],['ext','Horas extra'],['pri','Prima vacacional 25%'],['agu','Aguinaldo'],['com','Comisiones'],['otr','Otro']];
 var PG_BUNDLE=['sem','vac','ext'];
 function pgR2(n){return Math.round((+n||0)*100)/100;}
-function pgComMes(sv){var d=perFecha(sv);return (d.getMonth()+11)%12;}
+function pgComMes(sv){if(PG.cm==null)PG.cm=new Date(todayStr()+'T12:00:00').getMonth();return PG.cm;}
+function pgMes(n){PG.cm=((pgComMes()+n)%12+12)%12;Object.keys(PG.sel).forEach(function(k){if(/\|com$/.test(k))delete PG.sel[k];});Object.keys(PG.ov).forEach(function(k){if(/\|com$/.test(k))delete PG.ov[k];});rPer();}
 function pgVend(e){var n=normNom(e.nombre||'');if(!n)return null;
   return (VENDEDORES||[]).find(function(v){var m=normNom(v.nombre||'');return m&&(m===n||n.indexOf(m)===0||m.indexOf(n)===0||m.split(' ')[0]===n.split(' ')[0]&&(m.split(' ').length===1||n.split(' ').length===1));})||null;}
 // Lo que le toca a una persona en la semana sv, concepto por concepto
@@ -18035,9 +18038,10 @@ function pgVals(e,sv){
   o.sem=pg?{pag:true}:{m:pgR2(r.base-r.desc-vacM),sub:r.f?r.f+' falta'+(r.f!==1?'s':''):(r.apl<6?r.apl+' de 6 días':'')};
   o.vac=r.nvac?(pg?{pag:true}:{m:vacM,sub:r.nvac+' día'+(r.nvac!==1?'s':'')}):null;
   o.ext=r.px.monto>0?(pg?{pag:true}:{m:pgR2(r.px.monto),sub:r.hx+' h'}):null;
-  var pv=nomPrimas(e,sv),pl=pv.lista.filter(function(x){return !x.pagada;});
-  if(pl.length)o.pri={m:pgR2(pl.reduce(function(s,x){return s+(+x.prima||0);},0)),sub:pl.reduce(function(s,x){return s+(+x.dias||0);},0)+' días',ids:pl.map(function(x){return x.id;})};
-  else if(pv.lista.length||pv.aparte.length)o.pri={pag:true};else o.pri=null;
+  var y0=sv.slice(0,4)+'-01-01',SA=(typeof VAC_OK!=='undefined'&&VAC_OK?(vacEmp(e.id).salidas||[]):[]).filter(function(x){return x.del&&x.del>=y0&&(+x.prima||0)>0;});
+  var pl=SA.filter(function(x){return !x.pagada;}).sort(function(a,b){return String(a.del).localeCompare(String(b.del));});
+  if(pl.length)o.pri={m:pgR2(pl.reduce(function(s,x){return s+(+x.prima||0);},0)),sub:pl.map(function(x){return vacFC(x.del)+(x.al&&x.al!==x.del?'–'+vacFC(x.al):'');}).join(', '),ids:pl.map(function(x){return x.id;})};
+  else if(SA.length)o.pri={pag:true};else o.pri=null;
   var yr=sv.slice(0,4),ya=perAguAnio(e,yr);
   if(ya&&ya.pagada)o.agu={pag:true};else{var v=lftVals(e);o.agu=v.aguDic>0?{m:pgR2(v.aguDic)}:null;}
   var vd=pgVend(e),mes=pgComMes(sv);
@@ -18105,7 +18109,7 @@ function perFotoPick(id){
 function perFotoQuitar(id){if(!confirm('¿Quitar la foto?'))return;cfgGet('fotos_emp',{}).then(function(v){FOTOS_EMP=(v&&typeof v==='object')?v:{};delete FOTOS_EMP[String(id)];return cfgSet('fotos_emp',FOTOS_EMP);}).then(function(){rPer();});}
 
 function perPagar(){
-  if(PG.sv!==PER.sv){PG={sv:PER.sv,sel:{},ov:{},otro:{}};
+  if(PG.sv!==PER.sv){PG={sv:PER.sv,sel:{},ov:{},otro:{},cm:PG.cm};
     perGente().forEach(function(e){var V=pgVals(e,PER.sv);PG_BUNDLE.forEach(function(k){if(V[k]&&!V[k].pag)PG.sel[pgKey(e.id,k)]=true;});});}
   var sv=PG.sv,G=perGente(),T=pgTotales(),own=esOwnerCU(),mes=pgComMes(sv),yr=sv.slice(0,4);
   var h=perHead('Pagar','hoy','Marca lo que le vas a pagar a cada quien. Sale un recibo por persona.');
@@ -18113,13 +18117,13 @@ function perPagar(){
   if(!G.length)return h+'<div class="per-sub">No hay personas activas.</div>';
   var cols='grid-template-columns:220px repeat('+G.length+',minmax(118px,1fr))';
   var lbl={sem:['Semana '+semanaNum(sv),'días trabajados · va junto con vacaciones y extras'],vac:['Vacaciones','días de vacaciones de esta semana'],ext:['Horas extra','marcadas en la semana · art. 67 y 68 LFT'],
-    pri:['Prima vacacional 25%','de las vacaciones de esta semana · art. 80 LFT'],agu:['Aguinaldo '+yr,'completo a diciembre · antes del 20 de dic · art. 87 LFT'],
-    com:['Comisiones '+PG_MES[mes],'de las notas con su nombre'],otr:['Otro','bono, préstamo, descuento…']};
+    pri:['Prima vacacional 25%','de sus vacaciones de este año que no se han pagado · art. 80 LFT'],agu:['Aguinaldo '+yr,'completo a diciembre · antes del 20 de dic · art. 87 LFT'],
+    com:['Comisiones de<span class="pg-ms"><span class="pg-mn" onclick="pgMes(-1)">‹</span>'+PG_MES[mes]+'<span class="pg-mn" onclick="pgMes(1)">›</span></span>','de las notas con su nombre'+(mes===new Date(todayStr()+'T12:00:00').getMonth()?' · lo que va del mes':'')],otr:['Otro','bono, préstamo, descuento…']};
   h+='<div class="pg-wrap"><div class="pg-grid">';
   h+='<div class="pg-r pg-hd" style="'+cols+'"><div class="pg-c0"><span class="per-sub" style="margin:0">Personal</span></div>'+G.map(function(e){
     return '<div class="pg-p">'+perAv(e,52,own)+'<div class="pg-pn">'+ptEsc(perCorto(e))+'</div><div class="pg-ps">'+ptEsc(e.puesto||e.suc||'')+'</div></div>';}).join('')+'</div>';
   PG_K.forEach(function(q){
-    var k=q[0];if(!G.some(function(e){return T[e.id].V[k];}))return;
+    var k=q[0];if(k!=='pri'&&k!=='com'&&!G.some(function(e){return T[e.id].V[k];}))return;
     var hay=G.some(function(e){var x=T[e.id].V[k];return x&&!x.pag&&!x.vacio;});
     h+='<div class="pg-r" style="'+cols+'"><div class="pg-c0"><b>'+lbl[k][0]+'</b><small>'+lbl[k][1]+'</small>'+
       (hay&&k!=='otr'?'<div class="pg-tl"><span onclick="pgFila(\''+k+'\',1)">todos</span><span onclick="pgFila(\''+k+'\',0)">nadie</span></div>':'')+'</div>';
@@ -18236,17 +18240,16 @@ function pgReciboHTML(p){
     if(it.sem!=null){
       // lo que el recibo semanal ya trae impreso
       base=r.base-r.desc+r.px.monto+(nomAgu(e,sv).monto||0);
-      var pvR=nomPrimas(e,sv);
-      if(it.pri==null)html=html.replace(/<div class="r"><span>Prima vacacional 25%[\s\S]*?ya está incluido en el salario semanal\.<\/div>/,'');else base+=pvR.monto;
+      html=html.replace(/<div class="r"><span>Prima vacacional 25%[\s\S]*?ya está incluido en el salario semanal\.<\/div>/,'');
     }else{
       var cab=html.split('<div class="g2">')[0];
       html=cab+'<div class="g2"><div><div class="lbl">Empleado</div><b>'+ptEsc(e.nombre)+'</b></div><div><div class="lbl">Puesto</div>'+ptEsc(e.puesto||'')+'</div><div><div class="lbl">Fecha de pago</div>'+vacFF(p.fecha)+'</div><div><div class="lbl">Metodo pago</div>'+ptEsc(p.cuenta||e.metpago||'')+'</div></div>'+
         '<div style="background:var(--surface2);padding:8px 10px;border-radius:6px"><div class="r t"><span>TOTAL A PAGAR</span><span style="color:#1A5C3A">'+fmt(p.total)+'</span></div></div>'+
         '<div style="display:flex;justify-content:space-between;margin-top:1.3rem;padding-top:8px;border-top:1px solid #eee"><div style="width:160px;border-top:1px solid #999;padding-top:4px;text-align:center;font-size:10px;color:#aaa">Firma autorizada</div><div style="width:160px;border-top:1px solid #999;padding-top:4px;text-align:center;font-size:10px;color:#aaa">Firma del empleado</div></div></body></html>';
-      if(it.pri!=null){var s=(vacEmp(e.id).salidas||[]).filter(function(x){return x.sel===p.id||(p.vacIds||[]).indexOf(x.id)>=0;});
-        extra+=pgRow('Prima vacacional 25% ('+s.map(function(x){return vacFC(x.del)+' al '+vacFC(x.al);}).join(', ')+')',it.pri);base+=it.pri;}
       if(it.agu!=null){extra+=pgRow('Aguinaldo '+p.anio+' (completo a diciembre · art. 87 LFT)',it.agu);base+=it.agu;}
     }
+    if(it.pri!=null){var s=(vacEmp(e.id).salidas||[]).filter(function(x){return x.sel===p.id||(p.vacIds||[]).indexOf(x.id)>=0;});
+      extra+=pgRow('Prima vacacional 25% ('+s.map(function(x){return vacFC(x.del)+' al '+vacFC(x.al);}).join(', ')+')',it.pri);base+=it.pri;}
     if(it.com!=null){var mm=p.comKey?+p.comKey.split('_').pop():pgComMes(sv);extra+=pgRow('Comisiones de '+M[mm]+' (notas con su nombre)',it.com);base+=it.com;}
     if(it.otr!=null){extra+=pgRow(ptEsc(p.otrTxt||'Otro'),it.otr);base+=it.otr;}
     var dif=pgR2(p.total-base);if(Math.abs(dif)>=0.5)extra+=pgRow('Ajuste acordado',dif);
