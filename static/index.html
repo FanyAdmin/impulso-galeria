@@ -1905,7 +1905,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 18-dic · recibos de nómina formales</div>
+    <div class="sb-ver">versión 18-dic · factura antes del pago</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -18764,7 +18764,36 @@ function fxComp(idx,k){
 function fxEsperaHtml(){
   var E=[];try{E=fgEspera(fgPorFacturar());}catch(e){}if(!E.length)return '';
   return '<div class="per-sec" style="font-size:18px">Todavía deben</div><div class="per-sub" style="margin:0 0 6px">Cuando paguen, regresan solas a tu lista.</div>'+
-    E.slice(0,15).map(function(x){return '<div class="fx-row"><span><b>'+ptEsc(x.p.cli||'')+'</b> <span class="per-ps">· nota '+ptEsc(x.p.folio)+'</span></span><span class="per-ps">'+ptEsc(x.t)+'</span><b>'+fmt(x.debe)+'</b></div>';}).join('');
+    E.slice(0,15).map(function(x){var fo=x.p.folio,k=fzK(fo),ab=FX.esp&&FX.esp[fo];
+      return '<div class="fx-row"><span><b>'+ptEsc(x.p.cli||'')+'</b> <span class="per-ps">· nota '+ptEsc(fo)+'</span></span><span class="per-ps">'+ptEsc(x.ppd?x.t.replace('al pagar va complemento','falta que pague · luego va complemento'):x.t)+'</span>'+
+        '<span style="display:flex;align-items:center;gap:10px"><b>'+fmt(x.debe)+'</b>'+(x.ppd?'':'<button class="per-btn s" style="padding:5px 10px;font-size:12px" onclick="fxEspTog(\''+k+'\')">Ya le facturé</button>')+'</span></div>'+
+        (ab?'<div class="fx-act" style="margin:0 0 10px;padding:10px 12px;background:#F7F9FC;border-radius:12px;flex-wrap:wrap"><span class="per-ps" style="flex-basis:100%">Factura que le hiciste antes de que pague (queda como <b>PPD</b>; cuando pague te pedirá el complemento)</span>'+
+          '<input id="fxef-'+k+'" placeholder="Folio Aspel" style="width:120px"><input type="date" id="fxed-'+k+'" value="'+todayStr()+'" style="width:150px">'+
+          '<input id="fxem-'+k+'" value="'+fxEspMonto(x.p).toFixed(2)+'" style="width:120px" title="Monto de la factura">'+
+          '<button class="per-btn p" onclick="fxEspReg(\''+k+'\')">Guardar factura</button><a href="#" class="per-ps" onclick="fxEspTog(\''+k+'\');return false">cancelar</a></div>':'');}).join('');
+}
+// "Ya le facturé": factura PPD de una nota que todavía no paga (el cliente la pide para poder pagar)
+function fxEspPed(k){return (pedidos||[]).find(function(p){return fzK(p.folio)===k&&p.tipo_venta==='factura'&&!pzCanc(p);});}
+function fxEspTog(k){var p=fxEspPed(k);if(!p)return;FX.esp=FX.esp||{};if(FX.esp[p.folio])delete FX.esp[p.folio];else FX.esp[p.folio]=1;rFx();}
+function fxEspMonto(p){var ya=0;try{fzFacsDe(p).forEach(function(f){var c=f.comp&&f.comp._cubre;ya+=c&&c[p.folio]!=null?(+c[p.folio]||0):((f.folios||[]).length===1?(+f.total||0):0);});}catch(e){}
+  return Math.max(0,Math.round(((+p.total||0)-ya)*100)/100);}
+function fxEspReg(k){
+  var p=fxEspPed(k);if(!p)return;
+  var num=(document.getElementById('fxef-'+k).value||'').trim(),fecha=document.getElementById('fxed-'+k).value,monto=parseFloat(String(document.getElementById('fxem-'+k).value||'').replace(/[$,\s]/g,''));
+  if(!num){alert('Escribe el folio de la factura de Aspel.');return;}if(!fecha){alert('Falta la fecha.');return;}
+  if(!(monto>0)){alert('Escribe el monto de la factura.');return;}
+  if(FACTURAS.some(function(f){return normNom(f.num)===normNom(num);})&&!confirm('Ya existe una factura '+num+'. ¿Registrarla de todos modos?'))return;
+  if(!fgDupOk([p.folio],monto,num)||!fgCierreOk(fecha))return;
+  var cub={};cub[p.folio]=monto;
+  var reg={num:num,rfc:fxRfc(p.cli),fecha:fecha,folios:[p.folio],total:monto,metodo:'PPD',comp:{_cubre:cub}};
+  var fn=p.factura_num?(String(p.factura_num).split(/\s*,\s*/).indexOf(num)>=0?p.factura_num:p.factura_num+', '+num):num;
+  fetch('/api/facturas',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(reg)})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(d){FACTURAS.unshift(d&&d.id?d:reg);p.factura_num=fn;
+      if(p.id)fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({factura_num:fn})});
+      logActivity('Registró factura antes del pago',num+' — PPD — nota '+p.folio+' — '+fmt(monto));delete FX.esp[p.folio];
+      fzToast('✓ Factura '+num+' registrada como PPD · cuando pague te pedirá el complemento');rFx();})
+    .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');});
 }
 function fxPorFacturarHtml(){
   var X=fxPorFacturar(),K=fzComps(),PD=fxPidenDatos();
