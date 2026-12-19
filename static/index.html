@@ -1227,6 +1227,10 @@ body{background:#fff;color:var(--text)}
 .cb-bar{height:12px;border-radius:99px;background:#EEF1F5;overflow:hidden;margin:10px 0 6px;display:flex}.cb-bar i{display:block;height:100%}
 .cb-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px;padding-top:14px;border-top:1px dashed #DCE3EC}
 .cb-h4{font:600 13px 'Outfit',var(--ui);color:#667085;margin:0 0 8px}
+.cb-otro{font-size:11.5px;color:#8A6A10;margin-top:2px}.cb-otro a,.cb-fue a,.cb-lk{color:#1F3A5F;text-decoration:underline;cursor:pointer}
+.cb-fue{display:flex;gap:10px;font-size:11.5px;margin-top:2px}.cb-manp .cb-fue{margin-top:0;font-size:12.5px}.cb-sug{background:#FFF8DF;border-radius:10px;padding:10px 12px;margin-top:10px}
+.cb-man{cursor:pointer;display:inline-flex;align-items:center;gap:4px}.cb-man i{font-style:normal;color:#1F3A5F;font-size:12px}
+.cb-manr td{background:#F4F7FB}.cb-manp{padding:6px 4px;font-size:13px}
 .cb-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1F5;font-size:13px}
 .cb-li label{display:flex;gap:8px;align-items:center;cursor:pointer}.cb-li input{width:15px;height:15px}
 .cb-sum{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:#FCF3D2;font-size:13px}
@@ -1905,7 +1909,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 18-dic · factura antes del pago PUE o PPD</div>
+    <div class="sb-ver">versión 19-dic · cobranza a mano + pagar cambia de semana</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -11002,7 +11006,7 @@ function czPinta(){
 //   Sábana         · todos los cobros del mes, de solo lectura (su Excel).
 // Usa lo mismo de siempre: CONCIL (concil_v1: lineas.INBURSA y grupos), czCobros,
 // czVentana, czSubset, facDeCobro. Un día validado = un grupo con deps:[líneas].
-var CB={v:'tar',mes:null,open:null,chk:{},fm:'',fs:'',ff:{},q:'',ok:false};
+var CB={v:'tar',mes:null,open:null,chk:{},fm:'',fs:'',ff:{},q:'',ok:false,add:{},busq:{},bq:'',man:null};
 function cbMes(){if(!CB.mes)CB.mes=todayStr().slice(0,7);return CB.mes;}
 function cbNav(n){var p=cbMes().split('-'),d=new Date(+p[0],+p[1]-1+n,1);CB.mes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');CB.open=null;CB.chk={};rCb();}
 function cbHabil(d){return d.getDay()!==0&&d.getDay()!==6&&!vacFestivo(d);}
@@ -11017,14 +11021,17 @@ function cbUltimaLinea(){var u='';cbLineas().forEach(function(l){if(l.fecha>u)u=
 function cbTarjeta(){return czCobros().filter(function(c){return metGrupoCob(c.met)==='Tarjeta';});}
 // ── días de tarjeta ──
 function cbDias(){
-  var M=cbMes(),L=cbLineas().filter(function(l){return l.tipo!=='SPEI';}),porD={},T=cbTarjeta(),usados={},R=[];
+  var M=cbMes(),L=cbLineas().filter(function(l){return l.tipo!=='SPEI';}),porD={},T=cbTarjeta(),usados={},R=[],AD={};
+  Object.keys(CB.add||{}).forEach(function(id){Object.keys(CB.add[id]||{}).forEach(function(k){AD[k]=id;});});
   L.forEach(function(l){(porD[l.fecha]=porD[l.fecha]||[]).push(l);});
   Object.keys(porD).sort().forEach(function(D){
     var Ls=porD[D],v=czVentana({fecha:D,det:'',tipo:''},0);
     if(v.fin.slice(0,7)!==M&&D.slice(0,7)!==M)return;
     var gk={};Ls.forEach(function(l){var g=cbGrupoLinea(l.k);if(g)g.keys.forEach(function(k){gk[k]=1;});});
     var val=Ls.every(function(l){return !!cbGrupoLinea(l.k);});
-    var cand=T.filter(function(c){if(gk[c.k])return true;if(val)return false;if(c.fecha<v.ini||c.fecha>v.fin)return false;return !concilDe(c.k);});
+    var cand=T.filter(function(c){if(gk[c.k])return true;if(val)return false;if(AD[c.k]&&AD[c.k]!=='d'+D)return false;if(c.fecha<v.ini||c.fecha>v.fin)return false;return !concilDe(c.k);});
+    if(!val)T.forEach(function(c){if(AD[c.k]==='d'+D&&!concilDe(c.k)&&cand.indexOf(c)<0)cand.push(c);});
+    cand=cand.map(function(c){return (c.fecha<v.ini||c.fecha>v.fin)?Object.assign({},c,{_otro:1}):c;});
     cand.forEach(function(c){usados[c.k]=1;});
     var dep=Ls.reduce(function(s,l){return s+l.monto;},0),cob=cand.reduce(function(s,c){return s+c.monto;},0);
     var est=val?'val':Math.abs(dep-cob)<0.01?'ok':'no';
@@ -11033,11 +11040,43 @@ function cbDias(){
   });
   // cobros sin depósito todavía (o que nunca llegó)
   var ult=cbUltimaLinea(),hoy=todayStr(),sinD={};
-  T.forEach(function(c){if(usados[c.k]||concilDe(c.k)||c.fecha.slice(0,7)!==M)return;var E=cbSigHabil(c.fecha);(sinD[E]=sinD[E]||[]).push(c);});
+  T.forEach(function(c){if(usados[c.k]||AD[c.k]||concilDe(c.k)||c.fecha.slice(0,7)!==M)return;var E=cbSigHabil(c.fecha);(sinD[E]=sinD[E]||[]).push(c);});
   Object.keys(sinD).forEach(function(E){var C=sinD[E],cob=C.reduce(function(s,c){return s+c.monto;},0),dias=[];C.forEach(function(c){if(dias.indexOf(c.fecha)<0)dias.push(c.fecha);});dias.sort();
-    R.push({id:'e'+E,D:E,Ls:[],cand:C,dep:0,cob:Math.round(cob*100)/100,est:(E>ult||E>=hoy)?'cam':'sin',dias:dias});});
+    R.push({id:'e'+E,D:E,Ls:[],cand:C,dep:0,cob:Math.round(cob*100)/100,est:cbEnCamino(E)?'cam':'sin',dias:dias});});
   return R.sort(function(a,b){var o={no:0,sin:1,ok:2,cam:3,val:4};return (o[a.est]-o[b.est])||b.D.localeCompare(a.D);});
 }
+// Llega "en camino" solo si el estado de cuenta subido todavía no alcanza ese día
+function cbEnCamino(E){var ult=cbUltimaLinea();return !ult||E>ult;}
+function cbDiasEntre(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
+// Cobros con tarjeta libres de otros días (±20) que podrían venir en este depósito
+function cbPool(d){var en={};d.cand.forEach(function(c){en[c.k]=1;});var AD={};Object.keys(CB.add||{}).forEach(function(id){Object.keys(CB.add[id]||{}).forEach(function(k){AD[k]=1;});});
+  return cbTarjeta().filter(function(c){return !en[c.k]&&!AD[c.k]&&!concilDe(c.k)&&Math.abs(cbDiasEntre(c.fecha,d.D))<=20;})
+    .sort(function(a,b){return Math.abs(cbDiasEntre(a.fecha,d.ini))-Math.abs(cbDiasEntre(b.fecha,d.ini))||b.monto-a.monto;});}
+function cbFalta(d){
+  if(d.est!=='no'||!d.Ls.length)return null;var s=cbChk(d),sel=d.cand.filter(function(c){return s[c.k];}).reduce(function(a,c){return a+c.monto;},0),f=Math.round((d.dep-sel)*100)/100;
+  if(f<0.01)return null;var P=cbPool(d);if(!P.length)return {f:f,C:null,Q:[]};
+  var C=czSubset(P,f);if(C)return {f:f,C:C,Q:[]};
+  // si no sale sumando, probar la combinación completa del depósito: lo que hay que agregar y lo que no viene
+  var T=czSubset(d.cand.concat(P.slice(0,60)),d.dep);if(!T)return {f:f,C:null,Q:[]};
+  var add=T.filter(function(c){return P.indexOf(c)>=0;}),quit=d.cand.filter(function(c){return s[c.k]&&T.indexOf(c)<0;});
+  return add.length?{f:f,C:add,Q:quit}:{f:f,C:null,Q:[]};}
+function cbAgregar(id,keys,quit){var D=cbDias().find(function(x){return x.id===id;});if(!D)return;var s=cbChk(D);CB.add[id]=CB.add[id]||{};keys.forEach(function(k){CB.add[id][k]=1;s[k]=1;});(quit||[]).forEach(function(k){delete s[k];});rCb();}
+function cbQuitarOtro(id,k){if(CB.add[id])delete CB.add[id][k];if(CB.chk[id])delete CB.chk[id][k];rCb();}
+function cbCobro(k){return czCobros().find(function(c){return c.k===k;})||cbTarjeta().find(function(c){return c.k===k;});}
+function cbAbonoDe(k){return (ABONOS||[]).find(function(a){return 'a'+(a.id||a.folio+'_'+a.fecha+'_'+a.monto)===k;});}
+function cbPedDe(k){return (pedidos||[]).find(function(p){return 'p'+(p.id||p.folio)===k;});}
+function cbPutAbono(a,camb){return fetch('/api/abonos/'+a.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(camb)}).then(function(r){return r.json();}).then(function(d){
+  if(d.error)throw new Error(d.error);var pe=d.pedido;delete d.pedido;Object.assign(a,d);if(pe){var q=(pedidos||[]).find(function(z){return z.id===pe.id;});if(q)syncPedido(q,pe);}});}
+function cbFechaAb(k,f){var a=cbAbonoDe(k);if(!a||!a.id)return;if(!confirm('¿Cambiar la fecha del cobro de la nota '+a.folio+' ('+fmt(+a.monto)+') del '+cbFL(String(a.fecha).slice(0,10))+' al '+cbFL(f)+'?'))return;
+  var viejo=String(a.fecha).slice(0,10);cbPutAbono(a,{fecha:f}).then(function(){logActivity('Corrigió fecha de cobro (Cobranza)','Nota '+a.folio+' · '+fmt(+a.monto)+' · '+viejo+' → '+f);rCb();}).catch(function(e){alert('⚠️ '+e.message);});}
+function cbFueMet(k,met){var c=cbCobro(k);if(!c)return;if(!confirm('¿El cobro de la nota '+c.folio+' por '+fmt(c.monto)+' fue '+met.toLowerCase()+'? Se cambia el método en la nota.'))return;
+  var a=k.charAt(0)==='a'?cbAbonoDe(k):null,p=k.charAt(0)==='p'?cbPedDe(k):null,pr;
+  if(a&&a.id)pr=cbPutAbono(a,{met:met});
+  else if(p&&p.id)pr=fetch('/api/pedidos/'+p.id,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({met:met})}).then(function(r){return r.json();}).then(function(d){if(d&&d.error)throw new Error(d.error);p.met=met;});
+  else{alert('No encontré ese cobro.');return;}
+  pr.then(function(){CONCIL.grupos=(CONCIL.grupos||[]).map(function(g){g.keys=g.keys.filter(function(x){return x!==k;});return g;}).filter(function(g){return g.keys.length;});Object.keys(CB.add).forEach(function(id){delete CB.add[id][k];});
+    return saveConcil();}).then(function(){logActivity('Cambió método de cobro (Cobranza)','Nota '+c.folio+' · '+fmt(c.monto)+' → '+met);CB.man=null;rCb();}).catch(function(e){alert('⚠️ '+e.message);});}
+function cbFueLinks(k,mg){return '<span class="cb-fue">'+(mg!=='Efectivo'?'<a onclick="event.stopPropagation();event.preventDefault();cbFueMet(\''+k+'\',\'Efectivo\')">fue efectivo</a>':'')+(mg!=='Transferencia'?'<a onclick="event.stopPropagation();event.preventDefault();cbFueMet(\''+k+'\',\'Transferencia\')">fue transferencia</a>':'')+(mg!=='Tarjeta'?'<a onclick="event.stopPropagation();event.preventDefault();cbFueMet(\''+k+'\',\'Tarjeta\')">fue tarjeta</a>':'')+'</span>';}
 function cbChk(d){
   if(!CB.chk[d.id]){var s={};
     if(d.est==='val'){d.Ls.forEach(function(l){var g=cbGrupoLinea(l.k);if(g)g.keys.forEach(function(k){s[k]=1;});});}
@@ -11080,8 +11119,23 @@ function cbDiaCard(d){
   if(!on)return h+'</div>';
   var s=d.Ls.length?cbChk(d):{},sum=d.cand.filter(function(c){return s[c.k];}).reduce(function(a,c){return a+c.monto;},0);
   h+='<div class="cb-body"><div><div class="cb-h4">'+(d.Ls.length?'Cobros con tarjeta (palomea los que vienen en el depósito)':'Cobros con tarjeta sin depósito')+'</div>';
-  h+=d.cand.map(function(c){return '<div class="cb-li"><label>'+(d.Ls.length&&d.est!=='val'?'<input type="checkbox" '+(s[c.k]?'checked':'')+' onchange="cbTog(\''+d.id+'\',\''+c.k.replace(/'/g,"\\'")+'\')">':'')+'<span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · '+cbFC(c.fecha)+' · '+ptEsc(c.tipo||'')+'</span></span></label><b>'+fmt(c.monto)+'</b></div>';}).join('');
-  if(d.est==='no'||d.est==='sin')h+='<div class="per-ps" style="margin-top:8px">Si un cobro no es de tarjeta (fue efectivo o transferencia) o tiene otra fecha, corrígelo en la nota y el día se acomoda solo.</div>';
+  h+=d.cand.map(function(c){var kq=c.k.replace(/'/g,"\\'"),abierto=d.est==='no'||d.est==='sin';
+    var ex=c._otro?'<div class="cb-otro">registrado el '+cbFC(c.fecha)+(d.est!=='val'&&c.k.charAt(0)==='a'&&c.fecha!==d.ini?' · <a onclick="event.preventDefault();cbFechaAb(\''+kq+'\',\''+d.ini+'\')">corregir fecha al '+cbFC(d.ini)+'</a>':'')+(d.est!=='val'&&CB.add[d.id]&&CB.add[d.id][c.k]?' · <a onclick="event.preventDefault();cbQuitarOtro(\''+d.id+'\',\''+kq+'\')">quitar</a>':'')+'</div>':'';
+    var fue=abierto&&(!d.Ls.length||!s[c.k])?cbFueLinks(kq,'Tarjeta'):'';
+    return '<div class="cb-li"><label>'+(d.Ls.length&&d.est!=='val'?'<input type="checkbox" '+(s[c.k]?'checked':'')+' onchange="cbTog(\''+d.id+'\',\''+kq+'\')">':'')+'<span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · '+cbFC(c.fecha)+' · '+ptEsc(c.tipo||'')+'</span>'+ex+fue+'</span></label><b>'+fmt(c.monto)+'</b></div>';}).join('');
+  if(d.est==='no'&&d.Ls.length){var F=cbFalta(d);
+    if(F&&F.C&&F.C.length){var tf=F.C.reduce(function(a,c){return a+c.monto;},0);
+      h+='<div class="cb-sug"><div class="cb-h4" style="margin:0 0 4px">Encontré lo que falta ('+fmt(tf)+') en cobros registrados en otro día</div>'+
+        F.C.map(function(c){return '<div class="cb-li" style="border-top:0;padding:4px 0"><span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · registrado el '+cbFC(c.fecha)+'</span></span><b>'+fmt(c.monto)+'</b></div>';}).join('')+
+        (F.Q.length?'<div class="per-ps" style="margin-top:4px">Y no vendría en este depósito: '+F.Q.map(function(c){return 'nota '+ptEsc(c.folio)+' ('+fmt(c.monto)+')';}).join(', ')+'. Revisa si fue con otro método.</div>':'')+
+        '<div class="fx-act" style="margin-top:6px"><button class="per-btn p" onclick="cbAgregar(\''+d.id+'\','+JSON.stringify(F.C.map(function(c){return c.k;})).replace(/"/g,'&quot;')+','+JSON.stringify(F.Q.map(function(c){return c.k;})).replace(/"/g,'&quot;')+')">'+(F.Q.length?'Agregar y quitar':'Agregar al depósito')+'</button></div></div>';}
+    else if(F)h+='<div class="per-ps" style="margin-top:10px">No encontré una combinación exacta de '+fmt(F.f)+' con los cobros de otros días. Búscalo a mano abajo.</div>';}
+  if(d.Ls.length&&d.est!=='val'){var bo=!!CB.busq[d.id];
+    h+='<div style="margin-top:10px"><a href="#" class="cb-lk" onclick="CB.busq[\''+d.id+'\']=!CB.busq[\''+d.id+'\'];rCb();return false">'+(bo?'▴ Cerrar búsqueda':'＋ Agregar un cobro de otro día')+'</a></div>';
+    if(bo){var q=normNom(CB.bq||''),P=cbPool(d).filter(function(c){return !q||normNom([c.folio,c.cli,c.monto.toFixed(2)].join(' ')).indexOf(q)>=0;}).slice(0,40);
+      h+='<input id="cb-bq" class="cb-q" style="margin:8px 0;width:100%" value="'+ptEsc(CB.bq||'')+'" placeholder="Nota, cliente o monto" oninput="CB.bq=this.value;clearTimeout(window._cbbq);window._cbbq=setTimeout(function(){rCb();var e=document.getElementById(\'cb-bq\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)">'+
+        (P.length?P.map(function(c){return '<div class="cb-li"><span>'+ptEsc(c.folio)+' · '+ptEsc(c.cli||'')+' <span class="per-ps">· '+ptEsc(c.suc||'')+' · registrado el '+cbFC(c.fecha)+'</span></span><span style="display:flex;gap:10px;align-items:center"><b>'+fmt(c.monto)+'</b><button class="per-btn s" style="padding:3px 10px" onclick="cbAgregar(\''+d.id+'\',[\''+c.k.replace(/'/g,"\\'")+'\'])">Agregar</button></span></div>';}).join(''):'<div class="per-ps">No hay cobros con tarjeta libres cerca de esa fecha.</div>');}}
+  if(d.est==='no'||d.est==='sin')h+='<div class="per-ps" style="margin-top:8px">Si un cobro no fue con tarjeta, usa "fue efectivo" o "fue transferencia" y se corrige en la nota.</div>';
   h+='</div><div><div class="cb-h4">Lo que depositó el banco</div>';
   if(d.Ls.length){h+=d.Ls.map(function(l){return '<div class="cb-li"><span>'+cbFC(l.fecha)+' · '+ptEsc(l.tipo)+'</span><b>'+fmt(l.monto)+'</b></div>';}).join('');
     var dif=Math.round((d.dep-sum)*100)/100;
@@ -11092,7 +11146,7 @@ function cbDiaCard(d){
 }
 function cbKpis(){
   var M=cbMes(),T=cbTarjeta().filter(function(c){return c.fecha.slice(0,7)===M;}),ult=cbUltimaLinea(),hoy=todayStr();
-  var tot=0,ok=0,cam=0;T.forEach(function(c){tot+=c.monto;if(concilDe(c.k))ok+=c.monto;else{var E=cbSigHabil(c.fecha);if(E>ult||E>=hoy)cam+=c.monto;}});
+  var tot=0,ok=0,cam=0;T.forEach(function(c){tot+=c.monto;if(concilDe(c.k))ok+=c.monto;else{var E=cbSigHabil(c.fecha);if(cbEnCamino(E))cam+=c.monto;}});
   var no=Math.max(0,tot-ok-cam),D=cbDias(),nr=D.filter(function(d){return d.est==='no'||d.est==='sin';}).length,nv=D.filter(function(d){return d.est==='ok';}).length;
   var pc=function(x){return tot?(x/tot*100).toFixed(1):0;};
   return '<div class="cb-kp"><div><div class="k">Cobrado con tarjeta en '+fzMesTxt(M).split(' ')[0]+'</div><div class="cb-big">'+fmt(tot)+'</div>'+
@@ -11180,10 +11234,11 @@ function cbBancoEstado(r){
   var cc=concilDe(r.k);if(cc)return {t:'✓ '+cbFC(cc.g.depF||cc.g.fecha),c:'ok'};
   var E=g==='Tarjeta'?cbSigHabil(r.fecha):r.fecha,ult=cbUltimaLinea();
   if(g==='Transferencia'&&/hsbc/i.test(r.met))return {t:'HSBC',c:'txt'};
-  return (E>ult||E>=todayStr())?{t:'en camino',c:'lib'}:{t:'no aparece',c:'f'};
+  if(g==='Tarjeta'&&CB._dm&&CB._dm[r.k])return CB._dm[r.k]==='ok'?{t:'cuadra · validar',c:'lib'}:{t:'no cuadra su día',c:'f'};
+  return cbEnCamino(E)?{t:'en camino',c:'lib'}:{t:'no aparece',c:'f'};
 }
 function cbSabanaFiltrada(){
-  var q=normNom(CB.q);
+  var q=normNom(CB.q);CB._dm={};try{cbDias().forEach(function(d){if(d.Ls.length&&d.est!=='val')d.cand.forEach(function(c){CB._dm[c.k]=d.est;});});}catch(e){}
   return cbCobrosMes().map(function(r){r.fe=cbFacEstado(r);r.be=cbBancoEstado(r);r.mg=metGrupoCob(r.met);return r;}).filter(function(r){
     if(CB.fm&&r.mg!==CB.fm)return false;if(CB.fs&&!new RegExp(CB.fs,'i').test(r.suc||''))return false;
     if(CB.ff.fac&&!(r.p&&r.p.tipo_venta==='factura'))return false;
@@ -11213,11 +11268,42 @@ function cbSabanaHtml(){
       h+='<tr class="cb-dh"><td colspan="6" class="l">'+new Date(dia+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+' <span class="per-ps" style="font-weight:400">· efectivo '+fmt(sm('Efectivo'))+' · tarjeta '+fmt(sm('Tarjeta'))+' · transferencia '+fmt(sm('Transferencia'))+'</span></td><td style="text-align:right">'+fmt(Dd.reduce(function(a,x){return a+x.monto;},0))+'</td></tr>';}
     var mc={Efectivo:'per-lib',Tarjeta:'per-vac',Transferencia:'cb-tr'}[r.mg]||'per-inc';
     var be=r.be.c==='txt'?'<span class="per-ps">'+ptEsc(r.be.t)+'</span>':'<span class="per-pill '+({ok:'fx-ok',lib:'per-lib',f:'per-f'}[r.be.c])+'">'+ptEsc(r.be.t)+'</span>';
+    var man=r.mg==='Tarjeta'||r.mg==='Transferencia'||r.mg==='Efectivo';
+    if(man&&!(r.mg==='Efectivo'))be='<span class="cb-man" onclick="event.stopPropagation();CB.man=CB.man===\''+r.k+'\'?null:\''+r.k+'\';rCb()" title="Casar a mano">'+be+' <i>✎</i></span>';
+    else if(man)be='<span class="cb-man" onclick="event.stopPropagation();CB.man=CB.man===\''+r.k+'\'?null:\''+r.k+'\';rCb()" title="Cambiar método">'+be+' <i>✎</i></span>';
     var fe=r.fe.c==='folio'?'<b>'+ptEsc(r.fe.t)+'</b>':r.fe.c==='fuera'?'<span class="per-pill per-inc" style="text-decoration:line-through;color:#98A2B3">fuera de tiempo</span>':r.fe.c?'<span class="per-pill '+({f:'per-f',lib:'per-lib',inc:'per-inc'}[r.fe.c])+'">'+ptEsc(r.fe.t)+'</span>':'—';
     h+='<tr class="cb-tr2" onclick="cbIr('+i+')"><td class="l">'+ptEsc(r.folio)+'</td><td class="l">'+ptEsc(r.cli||'')+'<div class="per-ps">'+ptEsc(r.suc||'')+(r.vend?' · '+ptEsc(r.vend):'')+'</div></td><td class="l">'+r.tipo+'</td><td class="l"><span class="per-pill '+mc+'">'+ptEsc(r.mg)+'</span></td><td class="l">'+be+'</td><td class="l">'+fe+'</td><td style="text-align:right"><b>'+fmt(r.monto)+'</b></td></tr>';
+    if(CB.man===r.k)h+='<tr class="cb-manr"><td colspan="7">'+cbManHtml(r)+'</td></tr>';
   });
-  return h+'</table><div class="cb-note">Solo se ve, no se edita. Toca un renglón y te lleva a donde se resuelve: si es de factura, a Facturación; si no llegó al banco, a su día en Tarjeta.</div>';
+  return h+'</table><div class="cb-note">Toca el ✎ de “¿Llegó al banco?” para casar un cobro a mano con el depósito que tú digas, quitarlo de un depósito o cambiar su método. Toca el resto del renglón y te lleva a donde se resuelve.</div>';
 }
+// ── casar a mano desde la sábana ──
+function cbManLineas(r){var sp=r.mg==='Transferencia',d0=new Date(r.fecha+'T12:00:00');d0.setDate(d0.getDate()-(sp?3:0));var ini=dateStrLocal(d0),d1=new Date(r.fecha+'T12:00:00');d1.setDate(d1.getDate()+12);var fin=dateStrLocal(d1);
+  return cbLineas().filter(function(l){return (sp?l.tipo==='SPEI':l.tipo!=='SPEI')&&l.fecha>=ini&&l.fecha<=fin;}).sort(function(a,b){return a.fecha.localeCompare(b.fecha)||b.monto-a.monto;});}
+function cbManHtml(r){
+  var cc=concilDe(r.k),kq=r.k.replace(/'/g,"\\'"),h='<div class="cb-manp">';
+  if(r.mg!=='Efectivo'){
+    if(cc){var g=cc.g,lk=(g.deps||[g.dep]),L=cbLineas().filter(function(l){return lk.indexOf(l.k)>=0;});
+      h+='<div><b>Está casado con:</b> '+(L.length?L.map(function(l){return cbFC(l.fecha)+' · '+ptEsc(l.tipo)+' · '+fmt(l.monto);}).join(' + '):ptEsc(g.ref||'depósito'))+(g.keys.length>1?' <span class="per-ps">(junto con '+(g.keys.length-1)+' cobro'+(g.keys.length>2?'s':'')+' más)</span>':'')+'</div>'+
+        '<div class="fx-act" style="justify-content:flex-start;margin-top:8px"><button class="per-btn s" onclick="cbManQuitar(\''+kq+'\')">Quitar de ese depósito</button></div>';}
+    else{var L2=cbManLineas(r),def=r.mg==='Tarjeta'?cbSigHabil(r.fecha):r.fecha,pre=(L2.find(function(l){return l.fecha===def;})||L2[0]||{}).k;
+      h+=L2.length?'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>¿En qué depósito llegó?</span><select id="cb-mans" class="cb-sel" style="min-width:280px">'+L2.map(function(l){var g=cbGrupoLinea(l.k);return '<option value="'+ptEsc(l.k)+'"'+(l.k===pre?' selected':'')+'>'+cbFC(l.fecha)+' · '+ptEsc(l.tipo)+' · '+fmt(l.monto)+(g?' · ya trae '+g.keys.length+' cobro'+(g.keys.length>1?'s':''):'')+'</option>';}).join('')+'</select><button class="per-btn p" onclick="cbManCasar(\''+kq+'\')">Casar</button></div>'
+        :'<div class="per-ps">No hay depósitos '+(r.mg==='Tarjeta'?'de tarjeta':'SPEI')+' en los días siguientes. Sube el estado de cuenta que los traiga.</div>';}}
+  h+='<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="per-ps">¿Se registró con otro método?</span>'+cbFueLinks(kq,r.mg).replace('margin-top:2px','')+'</div>';
+  return h+'</div>';
+}
+function cbManCasar(k){
+  var sel=document.getElementById('cb-mans'),lk=sel&&sel.value,l=cbLineas().find(function(x){return x.k===lk;}),c=cbCobro(k);if(!l||!c)return;
+  CONCIL.grupos=(CONCIL.grupos||[]).map(function(g){g.keys=g.keys.filter(function(x){return x!==k;});return g;}).filter(function(g){return g.keys.length;});
+  var g=cbGrupoLinea(lk);
+  if(g){g.keys.push(k);g.monto=Math.round(((+g.monto||0)+c.monto)*100)/100;}
+  else CONCIL.grupos.push({ref:'A mano '+l.tipo+' '+cbFC(l.fecha)+' '+fmt(l.monto),monto:Math.round(c.monto*100)/100,keys:[k],fecha:todayStr(),dep:lk,deps:[lk],depMonto:l.monto,depF:l.fecha,manual:1});
+  Object.keys(CB.add).forEach(function(id){delete CB.add[id][k];});
+  saveConcil().then(function(){logActivity('Casó cobro a mano (Cobranza)','Nota '+c.folio+' · '+fmt(c.monto)+' → '+l.tipo+' '+l.fecha+' '+fmt(l.monto));CB.man=null;rCb();});
+}
+function cbManQuitar(k){var c=cbCobro(k);if(!confirm('¿Quitar este cobro del depósito? Queda libre para casarlo con otro.'))return;
+  CONCIL.grupos=(CONCIL.grupos||[]).map(function(g){if(g.keys.indexOf(k)>=0&&c)g.monto=Math.round(((+g.monto||0)-c.monto)*100)/100;g.keys=g.keys.filter(function(x){return x!==k;});return g;}).filter(function(g){return g.keys.length;});
+  saveConcil().then(function(){logActivity('Quitó cobro de depósito (Cobranza)','Nota '+(c?c.folio:k));CB.man=null;rCb();});}
 function cbExcel(){
   var R=CB._sab||cbSabanaFiltrada();
   var t='Fecha,Nota,Cliente,Sucursal,Cobro,Metodo,Banco,Factura,Monto\n'+R.map(function(r){return [r.fecha,r.folio,'"'+String(r.cli||'').replace(/"/g,'')+'"',r.suc,r.tipo,r.mg,r.be.t,'"'+r.fe.t+'"',r.monto.toFixed(2)].join(',');}).join('\n');
@@ -17805,7 +17891,7 @@ function perCorto(e){var A=perGente(),w=String(e.nombre||'').split(/\s+/);return
 function perSemTxt(sv){var a=perFecha(sv),b=perFecha(sv);b.setDate(b.getDate()+6);var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   return a.getMonth()===b.getMonth()?a.getDate()+' – '+b.getDate()+' de '+M[b.getMonth()]:a.getDate()+' de '+M[a.getMonth()]+' – '+b.getDate()+' de '+M[b.getMonth()];}
 function perNav(n){
-  if(PER.v==='sem'){var d=perFecha(PER.sv);d.setDate(d.getDate()+7*n);PER.sv=perIso(d);}
+  if(PER.v==='sem'||PER.v==='pag'){var d=perFecha(PER.sv);d.setDate(d.getDate()+7*n);PER.sv=perIso(d);}
   else{var p=PER.mes.split('-'),d2=new Date(+p[0],+p[1]-1+n,1);PER.mes=d2.getFullYear()+'-'+String(d2.getMonth()+1).padStart(2,'0');}
   perCerrarPop();rPer();
 }
