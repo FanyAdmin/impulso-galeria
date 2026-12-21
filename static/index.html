@@ -1909,7 +1909,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 19-dic · cobranza a mano + pagar cambia de semana</div>
+    <div class="sb-ver">versión 21-dic · festivos en el recibo</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -17794,7 +17794,8 @@ function reciboNomHTML(emp,sv,o){
       if(dow===0){filas+='<tr class="ds"><td>'+fech+'</td><td>Descanso semanal</td><td class="r">—</td><td class="r">—</td><td>Descanso</td></tr>';continue;}
       if(!diaAplica(emp,dd)){filas+='<tr class="ds"><td>'+fech+'</td><td colspan="4">No aplicaba — fuera de su relación laboral</td></tr>';continue;}
       apl++;var hor=(HORARIOS[pat]||HORARIOS.ventas).dias[dow],est=(ASISTENCIAS[emp.id+'_'+dd.getFullYear()+'_'+dd.getMonth()]||{})[dd.getDate()];
-      var hd=horasDia(pat,dow),hx=extraDe(emp.id,dd.getFullYear(),dd.getMonth(),dd.getDate());
+      var hd=horasDia(pat,dow),hx=extraDe(emp.id,dd.getFullYear(),dd.getMonth(),dd.getDate()),fes=(typeof vacFestivo==='function')?vacFestivo(new Date(dd)):null;
+      if(fes&&!hx){filas+='<tr class="ds"><td>'+fech+'</td><td>Descanso obligatorio · '+ptEsc(fes)+' <span class="g">(art. 74 LFT, se paga)</span></td><td class="r">—</td><td class="r">—</td><td>Festivo</td></tr>';continue;}
       if(est===false||est==='desc')hd=0;else totH+=hd;
       if(hx>0){hxTot+=hx;detExtra.push(fech+': '+hx+' h después de las '+(hor?hor[1]:''));}
       filas+='<tr><td>'+fech+'</td><td>'+(hor?hor[0]+' – '+hor[1]:'—')+(hor&&hor[2]?' <span class="g">(−'+hor[2]+' h comida)</span>':'')+'</td><td class="r">'+(hd?hd+' h':'—')+'</td><td class="r">'+(hx?'+'+hx+' h':'—')+'</td><td>'+(ETQ[est]!==undefined?ETQ[est]:(est===undefined?'Trabajó':''))+'</td></tr>';
