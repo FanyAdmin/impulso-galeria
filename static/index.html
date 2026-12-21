@@ -1909,7 +1909,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 21-dic · festivos en el recibo</div>
+    <div class="sb-ver">versión 21-dic · comisiones con pagos parciales</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -16798,6 +16798,13 @@ function delVend(i){if(!confirm('Eliminar?'))return;
 // === COMISIONES ===
 function initComMes(){var s=document.getElementById('com-mes');if(!s)return;var M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];var h='';for(var i=0;i<12;i++)h+='<option value="'+i+'">'+M[i]+' 2026</option>';s.innerHTML=h;s.value=new Date().getMonth();}
 function comPagadas(){return COM_PAGADAS;}
+// Pagos parciales: cada pago queda en rec.pagos; rec.monto es la suma pagada
+function comPagosDe(rec){if(!rec)return [];return rec.pagos&&rec.pagos.length?rec.pagos:[{fecha:rec.fecha,monto:+rec.monto||0,sel:rec.sel}];}
+function comPagadoDe(key){return Math.round(comPagosDe(COM_PAGADAS[key]).reduce(function(a,p){return a+(+p.monto||0);},0)*100)/100;}
+function comAgregarPago(key,fecha,monto,sel){var P=comPagosDe(COM_PAGADAS[key]).slice();var n={fecha:fecha,monto:Math.round(monto*100)/100};if(sel)n.sel=sel;P.push(n);
+  COM_PAGADAS[key]={fecha:fecha,monto:Math.round(P.reduce(function(a,p){return a+(+p.monto||0);},0)*100)/100,pagos:P};if(sel)COM_PAGADAS[key].sel=sel;}
+function comQuitarPagoSel(key,sel){var r=COM_PAGADAS[key];if(!r)return;var P=comPagosDe(r).filter(function(p){return p.sel!==sel;});
+  if(!P.length){delete COM_PAGADAS[key];return;}var u=P[P.length-1];COM_PAGADAS[key]={fecha:u.fecha,monto:Math.round(P.reduce(function(a,p){return a+(+p.monto||0);},0)*100)/100,pagos:P};}
 var comSucFil='Todas';
 function setComSuc(s,el){comSucFil=s;document.querySelectorAll('#page-com .chip').forEach(function(c){c.classList.remove('active');});if(el)el.classList.add('active');rCom();}
 function comDesglose(v,mes){
@@ -16991,20 +16998,23 @@ function rCom(){
     h+='<tr><td style="font-weight:500">'+v.nombre+'</td><td>'+v.suc+'</td>';
     h+='<td style="white-space:nowrap"><span class="badge" style="background:#EDE9FE;color:#5B21B6">🖼️ '+v.comision+'%</span> <span class="badge" style="background:var(--red-l);color:#9D174D">🎨 '+pctArteDe(v)+'%</span> <span class="badge" style="background:#EDE9FE;color:#5B21B6">🟪 '+pctTqDe(v)+'%</span></td>';
     h+='<td class="mono">'+fmt(cob)+((dsg.cobArte>0||dsg.cobTq>0)?'<div style="font-size:10px;color:var(--text3)">🖼️ '+fmt(dsg.cobMarcos)+' · 🎨 '+fmt(dsg.cobArte)+' · 🟪 '+fmt(dsg.cobTq)+'</div>':'')+'</td><td class="mono" style="font-weight:700;color:var(--green)">'+fmt(com)+'</td>';
-    h+='<td style="white-space:nowrap"><button class="btn btn-s btn-xs" onclick="detalleCom('+i+','+mes+')">🔍 Detalle</button> <button class="btn btn-s btn-xs" onclick="genReciboCom('+i+',\''+v.comision+'% marcos / '+pctArteDe(v)+'% arte\','+cob.toFixed(2)+','+com.toFixed(2)+','+mes+')">Recibo</button> '+(pInfo?'<span class="badge bg">✓ Pagada '+pInfo.fecha+'</span>':(com>0?'<button class="btn btn-xs" style="background:var(--green);color:#fff;border:none" onclick="pagarCom('+i+','+mes+','+com.toFixed(2)+')">💸 Pagar</button>':''))+'</td></tr>';
+    h+='<td style="white-space:nowrap"><button class="btn btn-s btn-xs" onclick="detalleCom('+i+','+mes+')">🔍 Detalle</button> <button class="btn btn-s btn-xs" onclick="genReciboCom('+i+',\''+v.comision+'% marcos / '+pctArteDe(v)+'% arte\','+cob.toFixed(2)+','+com.toFixed(2)+','+mes+')">Recibo</button> '+(function(){var pg=comPagadoDe(v.nombre+'_'+mes),falta=Math.round((com-pg)*100)/100,tip=comPagosDe(pInfo).map(function(p){return fmt(p.monto)+' el '+p.fecha;}).join(' · ');
+      if(pInfo&&falta<=0.5)return '<span class="badge bg" title="'+tip+'">✓ Pagada '+(comPagosDe(pInfo).length>1?'en '+comPagosDe(pInfo).length+' partes':pInfo.fecha)+'</span>';
+      if(pInfo)return '<span class="badge" style="background:#FFF8DF;color:#8A6A10" title="'+tip+'">Pagado '+fmt(pg)+' · falta '+fmt(falta)+'</span> <button class="btn btn-xs" style="background:var(--green);color:#fff;border:none" onclick="pagarCom('+i+','+mes+','+falta.toFixed(2)+',1)">💸 Pagar lo que falta</button>';
+      return com>0?'<button class="btn btn-xs" style="background:var(--green);color:#fff;border:none" onclick="pagarCom('+i+','+mes+','+com.toFixed(2)+')">💸 Pagar</button>':'';})()+'</td></tr>';
   }
   document.getElementById('com-tot').textContent=fmtK(totCob);document.getElementById('com-sum').textContent=fmtK(totCom);document.getElementById('com-nv').textContent=nv;
   document.getElementById('com-body').innerHTML=h||'<tr><td colspan="6" class="tbl-empty">Sin datos</td></tr>';
 }
-function pagarCom(vidx,mes,com){
+function pagarCom(vidx,mes,com,resto){
   var v=VENDEDORES[vidx];com=parseFloat(com)||0;
   if(!v||com<=0){alert('No hay comisión que pagar');return;}
   var M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  if(!confirm('¿Registrar el pago de comisión?\n\n'+v.nombre+' — '+M[mes]+' 2026 — '+fmt(com)+'\n\nSe registrará como Salida (Comisiones) en Movimientos.'))return;
-  var mv={tipo:'Salida',concepto:'Comisiones',desc:'COMISION '+v.nombre+' — '+M[mes].toUpperCase()+' 2026',monto:com,fecha:todayStr(),mes:new Date().getMonth(),cuenta:'Efectivo',cta_destino:'',socio:''};
+  if(!confirm('¿Registrar el pago de comisión'+(resto?' (lo que falta)':'')+'?\n\n'+v.nombre+' — '+M[mes]+' 2026 — '+fmt(com)+(resto?'\nYa le habías pagado '+fmt(comPagadoDe(v.nombre+'_'+mes))+'.':'')+'\n\nSe registrará como Salida (Comisiones) en Movimientos.'))return;
+  var mv={tipo:'Salida',concepto:'Comisiones',desc:'COMISION '+v.nombre+' — '+M[mes].toUpperCase()+' 2026'+(resto?' (RESTO)':''),monto:com,fecha:todayStr(),mes:new Date().getMonth(),cuenta:'Efectivo',cta_destino:'',socio:''};
   fetch('/api/movimientos',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(mv)})
   .then(function(r){return r.json();}).then(function(d){movs.unshift(d&&d.id?d:mv);}).catch(function(){movs.unshift(mv);});
-  var pag=COM_PAGADAS;pag[v.nombre+'_'+mes]={fecha:todayStr(),monto:com};localStorage.setItem('impulso_com_pagadas',JSON.stringify(pag));cfgSet('com_pagadas_v1',pag);
+  comAgregarPago(v.nombre+'_'+mes,todayStr(),com);var pag=COM_PAGADAS;localStorage.setItem('impulso_com_pagadas',JSON.stringify(pag));cfgSet('com_pagadas_v1',pag);
   logActivity('Pagó comisión',v.nombre+' — '+M[mes]+' 2026 — '+fmt(com));
   rCom();
 }
@@ -18184,7 +18194,8 @@ function pgVals(e,sv){
   if(ya&&ya.pagada)o.agu={pag:true};else{var v=lftVals(e);o.agu=v.aguDic>0?{m:pgR2(v.aguDic)}:null;}
   var vd=pgVend(e),mes=pgComMes(sv);
   if(vd){var c=pgR2(comisionDe(vd,comDesglose(vd,mes)));
-    o.com=(COM_PAGADAS||{})[vd.nombre+'_'+mes]?{pag:true}:(c>0?{m:c,vend:vd.nombre,mes:mes}:null);}else o.com=null;
+    var cpg=comPagadoDe(vd.nombre+'_'+mes),cf=pgR2(c-cpg);
+    o.com=(COM_PAGADAS||{})[vd.nombre+'_'+mes]&&cf<=0.5?{pag:true}:(cf>0?{m:cf,vend:vd.nombre,mes:mes,sub:cpg>0?'falta · ya se pagó '+fmt(cpg):''}:null);}else o.com=null;
   var ot=PG.otro[e.id];o.otr=ot?{m:pgR2(ot.m),sub:ot.t}:{m:0,vacio:true};
   return o;
 }
@@ -18334,7 +18345,7 @@ function pgPagar(){
         NOM_PAGOS[sv][String(e.id)]={fecha:fecha,monto:nom,cuenta:cta,concepto:'Nómina',desc:desc,mov_id:ent.mov_ids[0]||null,prima:it.pri||0,vac:it.pri!=null?V.pri.ids:[],agu:it.agu!=null?'dic':'',sel:id};
       }
       if(it.pri!=null){ent.vacIds=V.pri.ids;(vacEmp(e.id).salidas||[]).forEach(function(x){if(V.pri.ids.indexOf(x.id)>=0){x.pagada=true;x.fpago=fecha;x.cuenta=cta;x.mov_id=ent.mov_ids[0]||null;x.nom=it.sem!=null?sv:'sel';x.sel=id;}});}
-      if(it.com!=null){ent.comKey=V.com.vend+'_'+V.com.mes;COM_PAGADAS[ent.comKey]={fecha:fecha,monto:com,sel:id};}
+      if(it.com!=null){ent.comKey=V.com.vend+'_'+V.com.mes;comAgregarPago(ent.comKey,fecha,com,id);}
       PAGOS_SEL[id]=ent;hechos.push(ent);
     }).catch(function(er){errs.push(nm+': '+er.message);}).then(function(){return uno(i+1);});
   };
@@ -18358,7 +18369,7 @@ function pgDeshacer(pid){
     if(p.items.sem!=null){var cur=pagoDe(p.sv,p.emp);if(cur&&cur.sel===pid)delete NOM_PAGOS[p.sv][String(p.emp)];
       if(!NOM_AGU[p.sv])NOM_AGU[p.sv]={};if(p.prevAgu)NOM_AGU[p.sv][String(p.emp)]=p.prevAgu;else delete NOM_AGU[p.sv][String(p.emp)];}
     (vacEmp(p.emp).salidas||[]).forEach(function(x){if(x.sel===pid){x.pagada=false;x.fpago='';x.cuenta='';x.mov_id=null;delete x.nom;delete x.sel;}});
-    if(p.comKey&&COM_PAGADAS[p.comKey]&&COM_PAGADAS[p.comKey].sel===pid){delete COM_PAGADAS[p.comKey];try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}}
+    if(p.comKey&&COM_PAGADAS[p.comKey]){comQuitarPagoSel(p.comKey,pid);try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}}
     delete PAGOS_SEL[pid];
     return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL)]);
   }).then(function(){if(typeof logActivity==='function')logActivity('Deshizo pago desde Personal',p.nombre+' — '+fmt(p.total));PG.sv=null;rPer();})
