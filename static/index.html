@@ -1217,6 +1217,11 @@ body{background:#fff;color:var(--text)}
 .fx-search input{width:100%;padding:12px 16px;border:1.5px solid #E8EFF8;border-radius:14px;font-size:15px;margin-top:24px}
 .fx-tot{display:flex;gap:30px;flex-wrap:wrap;margin:14px 0 14px}.fx-tot .k{font:600 12px 'Outfit',var(--ui);color:#667085}.fx-tot .v{font:800 26px 'Outfit',var(--ui)}
 .fx-t td{padding:13px 4px}.fx-tr{cursor:pointer}.fx-tr:hover td,.fx-tr.on td{background:#F7F9FC}
+.fx-st{width:100%;table-layout:fixed}.fx-st td{vertical-align:top;padding:10px 8px;font-size:13px}.fx-st .md-tag{white-space:normal;display:inline-block;line-height:1.4}.fx-st .fx-a{display:inline-block;margin-top:4px}.fx-st th{padding:8px}.fx-a{color:#1F3A5F;text-decoration:underline;font-size:12px;white-space:nowrap}.fx-rf td{background:#F7F9FC}
+.fx-sech{font:700 15px 'Outfit',var(--ui);color:#1E2430;margin:22px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fx-sech span{font:400 12px var(--ui);color:#7A8494}
+.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:800px){.fx-two{grid-template-columns:1fr}}
+.fx-box{border:1px solid #E8EFF8;border-radius:12px;padding:10px 12px}.fx-bh{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7A8494;margin-bottom:4px}
+.fx-li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
 .fx-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EEF1F5;font-size:13px}
 @media(max-width:900px){.fx-money,.fx-form,.fx-opts{grid-template-columns:1fr 1fr}}
 /* ── COBRANZA nueva (estilo de Personal y Facturación) ── */
@@ -1909,7 +1914,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 21-dic · comisiones con pagos parciales</div>
+    <div class="sb-ver">versión 22-dic · facturación: segundos pagos y buscador</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -18482,7 +18487,8 @@ function cxEdoHTML(g,id){
   var tag=function(p){var e=cxEtapa(p);if(cxVieja(p))return '<span class="md-tag md-az">más de un año</span>';
     return e.k==='ent'?'<span class="md-tag md-cor">se la llevó '+cxF(e.f)+'</span>':e.k==='lis'?'<span class="md-tag md-man">lista</span>':'<span class="md-tag md-az">en taller'+(e.f?' · entrega '+cxF(e.f):'')+'</span>';};
   var h='<div class="cx-edo"><div class="cx-bx"><div class="cx-bh"><span>Lo que debe</span><span>'+fmt(g.saldo)+'</span></div>'+
-    debe.map(function(p){return '<div class="cx-li"><span><b>'+cxE(p.folio)+'</b> · '+cxF(p.fecha)+' · '+cxE(descPed(p)).slice(0,60)+' '+tag(p)+'</span><b>'+fmt(pzDebe(p))+'</b></div>';}).join('')+'</div>'+
+    debe.map(function(p){var ft='';try{var FF=fzFacsDe(p);if(FF.length)ft=' <span class="md-tag md-az" style="background:#1F3A5F;color:#fff">facturada · F. '+cxE(FF.map(function(f){return f.num+' '+facMetodo(f);}).join(', '))+'</span>';}catch(e){}
+      return '<div class="cx-li"><span><b>'+cxE(p.folio)+'</b> · '+cxF(p.fecha)+' · '+cxE(descPed(p)).slice(0,60)+' '+tag(p)+ft+'</span><b>'+fmt(pzDebe(p))+'</b></div>';}).join('')+'</div>'+
     '<div class="cx-bx"><div class="cx-bh"><span>Lo pagado</span><span>'+fmt(tp)+'</span></div>'+
     (P.length?P.map(function(x){return '<div class="cx-li"><span class="cx-g">'+cxF(x.f)+' · '+x.t+(x.met?' · '+cxE(String(x.met).replace(/^\w/,function(c){return c.toUpperCase();})):'')+' · '+cxE(x.fol)+'</span><span>'+fmt(x.m)+'</span></div>';}).join(''):'<div class="cx-li cx-g">Todavía no hay pagos.</div>')+
     (pagos.length>6?'<div class="cx-li"><a href="#" onclick="cxTog(\'pg'+id+'\');return false" class="cx-a">'+(CX.open['pg'+id]?'ver menos':'ver los '+pagos.length+' pagos')+'</a></div>':'')+'</div></div>';
@@ -18524,6 +18530,7 @@ function rCx(){
       R.slice(0,40).map(function(p){var deb=pzDebe(p),canc=cxcCancelada(p),e=cxEtapa(p);
         var est=canc?'<span class="md-tag md-az">cancelada</span>':deb<=0.5?'<span class="md-tag md-ok">pagada ✓'+(pzEntregado(p)?' · entregada':'')+'</span>':
           cxVieja(p)?'<span class="md-tag md-az">más de un año</span>':e.k==='ent'?'<span class="md-tag md-cor">se la llevó hace '+e.d+' día'+(e.d===1?'':'s')+'</span>':e.k==='lis'?'<span class="md-tag md-man">lista</span>':'<span class="md-tag md-az">en taller'+(e.f?' · entrega '+cxF(e.f):'')+'</span>';
+        try{var FF=fzFacsDe(p);if(FF.length)est+=' <span class="md-tag" style="background:#1F3A5F;color:#fff">facturada · F. '+cxE(FF.map(function(f){return f.num+' '+facMetodo(f);}).join(', '))+'</span>';}catch(x){}
         return '<tr style="cursor:pointer" onclick="cxIr(\''+kzK(normNom(p.cli))+'\')"><td class="l"><b>'+cxE(p.folio)+'</b></td><td class="l">'+cxE(p.cli)+' <span class="cx-g">· '+cxE(p.suc||'')+'</span></td><td class="l">'+cxF(p.fecha)+'</td><td class="l">'+est+'</td><td class="r">'+fmt(+p.total||0)+'</td><td class="r">'+(deb>0.5&&!canc?'<b>'+fmt(deb)+'</b>':'—')+'</td></tr>';}).join('')+'</tbody></table></div>';}
   }
   // ── A quién cobrarle hoy
@@ -18716,7 +18723,7 @@ function rPer(){
 // Vista de Jardines/Zibata: "Datos para facturar" (escribirle al cliente,
 // capturar sus datos y avisarte). Usa la misma lógica de siempre: FACTURAS,
 // fzCuenta, fgPorFacturar, fzComps, facGuardar. Datos fiscales en config fac_datos.
-var FX={v:'pf',f:'listos',mes:null,q:'',abierta:null,modo:{},ok:false},FX_D={};
+var FX={v:'pf',f:'listos',mes:null,q:'',bq:'',abierta:null,modo:{},ok:false},FX_D={};
 function fxEsAdm(){var u=_u&&_u();return !!u&&(u.role==='owner'||u.role==='admin');}
 function fxN(cli){return normNom(cli);}
 function fxDatos(cli){return FX_D[fxN(cli)]||null;}
@@ -18858,11 +18865,68 @@ function fxComp(idx,k){
   if(!f.comp)f.comp={};f.comp[r.it.key]={folio:folio,fecha:fecha};facGuardar(f,{comp:f.comp});
   logActivity('Registró complemento',folio+' — factura '+(f.num||''));fzToast('✓ Complemento '+folio+' guardado');setTimeout(rFx,300);
 }
+// ── ya facturado, falta que pague ──
+function fxDebeCard(x){
+  var p=x.p,F=fzFacsDe(p),tot=+p.total||0,debe=+p.rest||0,pag=Math.max(0,tot-debe),ppd=F.some(function(f){return facMetodo(f)==='PPD';});
+  var P=fgPagos(p),ult=P.length?P[P.length-1].f:'',hace=ult?fxDiasDesde(ult):null,yaFac=0;
+  F.forEach(function(f){var c=f.comp&&f.comp._cubre;yaFac+=c&&c[p.folio]!=null?(+c[p.folio]||0):((f.folios||[]).length===1?(+f.total||0):0);});
+  var cubierta=!ppd&&yaFac>=tot-0.5;
+  var et=null;try{et=cxEtapa(p);}catch(e){}
+  var etT=et?(et.k==='ent'?'se la llevó el '+vacFC(et.f):et.k==='lis'?'<b style="color:#8A6A10">ya está lista</b>, viene por ella':'en taller'+(et.f?', entrega '+vacFC(et.f):'')):'';
+  var k='f'+pzK(p.folio);
+  var sub='Nota '+ptEsc(p.folio)+' · '+ptEsc(p.suc||'')+(etT?' · '+etT:'')+' · F. '+F.map(function(f){return ptEsc(f.num)+' '+facMetodo(f)+' del '+vacFC(String(f.fecha).slice(0,10));}).join(', ')+(ult?' · último pago '+vacFC(ult)+(hace>0?' (hace '+hace+' d)':''):' · todavía no paga nada');
+  var h=fxHead(k,ptEsc(p.cli||'—'),sub,fxMini(tot,pag,debe),'<span class="per-pill '+(ppd?'per-vac':'per-lib')+'">falta que pague · '+(ppd?'luego complemento':cubierta?'ya facturada':'luego otra factura')+'</span>');
+  if(FX.open!==k)return h+'</div>';
+  h+='<div class="fx-two"><div class="fx-box"><div class="fx-bh">Lo que ya le facturaste</div>'+F.map(function(f){var nc=Object.keys(f.comp||{}).filter(function(z){return z!=='_cubre'&&f.comp[z]&&f.comp[z].folio;}).length;
+      return '<div class="fx-li"><span><b>'+ptEsc(f.num)+'</b> · '+vacFC(String(f.fecha).slice(0,10))+' · '+facMetodo(f)+(nc?' · '+nc+' complemento'+(nc>1?'s':''):'')+'</span><b>'+fmt(+f.total||0)+'</b></div>';}).join('')+'</div>'+
+    '<div class="fx-box"><div class="fx-bh">Lo que ha pagado</div>'+(P.length?P.map(function(x){return '<div class="fx-li"><span>'+vacFC(x.f)+' · '+x.t+(x.met?' · '+ptEsc(x.met):'')+(x.fac?' · <span style="color:#2F6B4F">F. '+ptEsc(x.fac)+'</span>':x.est==='global'?' · <span style="color:#B4432B">se fue a la global</span>':'')+'</span><b>'+fmt(x.m)+'</b></div>';}).join(''):'<div class="fx-li per-ps">Todavía no paga nada.</div>')+
+    '<div class="fx-li" style="border-top:1px solid #E8EFF8"><span><b>Debe</b></span><b style="color:#B4432B">'+fmt(debe)+'</b></div></div></div>'+
+    '<div class="fx-dec"><div class="q">'+(et&&et.k==='lis'&&!ppd&&!cubierta?'Ya está lista. Cuando venga por ella y pague los '+fmt(debe)+', le toca otra factura PUE por ese pago. Te aparece arriba en cuanto la sucursal registre el pago.':ppd?'Cuando pague, registra su complemento de pago (a más tardar el día 5 del mes siguiente al pago). Te aparece arriba solo.':cubierta?'La factura ya cubre todo. Cuando pague no hay que facturar nada más.':'Cuando pague, le haces otra factura PUE por lo que pague. Te aparece arriba sola.')+'</div>'+
+    '<div class="fx-act"><button class="per-btn s" onclick="cxWA(\''+kzK(normNom(p.cli))+'\')">Cobrar por WhatsApp</button><button class="per-btn s" onclick="CX.q=\''+ptEsc(String(p.folio)).replace(/'/g,'')+'\';go(\'cx\')">Ver en Cuentas por cobrar</button></div></div></div>';
+  return h;
+}
+function fxTardes(){var V=FG.vistos||{},lim=dateStrLocal(new Date(Date.now()-120*864e5)),R=[];
+  (pedidos||[]).forEach(function(p){if(p.tipo_venta!=='factura'||pzCanc(p))return;var F=fzFacsDe(p);if(!F.length||F.some(function(f){return facMetodo(f)==='PPD';}))return;if(V['g2|'+p.folio])return;
+    var f0=F.map(function(f){return String(f.fecha||'').slice(0,10);}).sort()[0]||'';
+    var G=fgPagos(p).filter(function(x){return x.est==='global'&&x.f>=f0&&x.f>=lim;});if(!G.length)return;
+    var m=Math.round(G.reduce(function(a,x){return a+x.m;},0)*100)/100;if(m<0.5)return;R.push({p:p,F:F,G:G,m:m});});
+  return R.sort(function(a,b){return a.G[0].f.localeCompare(b.G[0].f);});}
+function fxTardeCard(x){var p=x.p,k=fzK(p.folio),kk='t'+pzK(p.folio),meses=[];x.G.forEach(function(g){var t=fgMesTxt(g.f.slice(0,7));if(meses.indexOf(t)<0)meses.push(t);});
+  var h=fxHead(kk,ptEsc(p.cli||'—'),'Nota '+ptEsc(p.folio)+' · '+ptEsc(p.suc||'')+' · F. '+x.F.map(function(f){return ptEsc(f.num)+' '+facMetodo(f)+' del '+vacFC(String(f.fecha).slice(0,10));}).join(', ')+' · pagó '+x.G.map(function(g){return fmt(g.m)+' el '+vacFC(g.f);}).join(', '),
+    '<div class="fx-mini"><span>Sin factura <b style="color:#B4432B">'+fmt(x.m)+'</b></span></div>','<span class="per-pill per-f">pagó en '+meses.join(' y ')+' · no se facturó</span>');
+  if(FX.open!==kk)return h+'</div>';
+  return h+'<div class="fx-dec"><div class="q">Ya le habías facturado una parte y después pagó '+fmt(x.m)+', pero el mes cerró sin su factura. Si todavía no hiciste la global de '+meses.join(' y ')+', hazle su factura y no lo incluyas en la global. Si ya entró en la global, coméntalo con tu contador antes de facturarle aparte.</div>'+
+    '<div class="fx-act" style="flex-wrap:wrap"><select id="fxet-'+k+'" style="width:90px"><option value="PUE">PUE</option><option value="PPD">PPD</option></select><input id="fxef-'+k+'" placeholder="Folio Aspel" style="width:120px"><input type="date" id="fxed-'+k+'" value="'+todayStr()+'" style="width:150px">'+
+    '<input id="fxem-'+k+'" value="'+x.m.toFixed(2)+'" style="width:120px" title="Monto de la factura"><button class="per-btn p" onclick="fxEspReg(\''+k+'\')">Registrar factura</button>'+
+    '<button class="per-btn s" onclick="fgVisto(\'g2|'+ptEsc(String(p.folio)).replace(/'/g,'')+'\');setTimeout(rFx,200)">Ya entró en la global</button></div></div></div>';}
+// ── tabla simple: a quién ya le facturé y qué sigue ──
+function fxSegFilas(){var V=FG.vistos||{},lim=dateStrLocal(new Date(Date.now()-150*864e5)),K=[];try{K=fzComps();}catch(e){}var R=[];
+  (pedidos||[]).forEach(function(p){if(p.tipo_venta!=='factura'||pzCanc(p))return;var F=fzFacsDe(p);if(!F.length)return;
+    var P=fgPagos(p),sf=V['g2|'+p.folio]?[]:P.filter(function(x){return !x.fac&&x.f>=lim;}),msf=Math.round(sf.reduce(function(a,x){return a+x.m;},0)*100)/100;
+    var kc=K.filter(function(r){return (r.f.folios||[]).indexOf(p.folio)>=0;}),debe=+p.rest||0;
+    if(msf<0.5&&!kc.length&&debe<=0.5)return;
+    var est=msf>=0.5?'fac':kc.length?'comp':'debe';
+    R.push({p:p,F:F,sf:sf,msf:msf,kc:kc,debe:debe,est:est,viejo:sf.some(function(x){return x.f.slice(0,7)<todayStr().slice(0,7);})});});
+  var o={fac:0,comp:1,debe:2};return R.sort(function(a,b){return (o[a.est]-o[b.est])||(b.viejo-a.viejo)||String((a.sf[0]||{}).f||'').localeCompare(String((b.sf[0]||{}).f||''))||b.debe-a.debe;});}
+function fxSegTabla(R){
+  if(!R.length)return '<div class="per-sub" style="padding:30px 0">Nadie con factura y algo pendiente. ✓</div>';
+  var h='<div class="md-tw"><table class="per-t fx-st"><thead><tr><th class="l" style="width:20%">Cliente</th><th class="l" style="width:7%">Nota</th><th class="l" style="width:27%">Ya le facturé</th><th class="r" style="width:11%">Saldo</th><th class="l" style="width:35%">¿Qué sigue?</th></tr></thead><tbody>';
+  R.forEach(function(x){var p=x.p,k=fzK(p.folio),ab=FX.reg===k,est;
+    if(x.est==='fac')est='<span class="md-tag '+(x.viejo?'md-cor':'md-man')+'">pagó '+x.sf.map(function(z){return fmt(z.m)+' el '+vacFC(z.f);}).join(', ')+' · falta facturar</span> <a href="#" class="fx-a" onclick="FX.reg=FX.reg===\''+k+'\'?null:\''+k+'\';rFx();return false">'+(ab?'cerrar':'registrar factura')+'</a>';
+    else if(x.est==='comp')est='<span class="md-tag md-man">pagó '+x.kc.map(function(r){return fmt(+r.it.ab.monto||0)+' el '+vacFC(r.it.ab.fecha);}).join(', ')+' · falta complemento (vence '+vacFC(x.kc[0].lim)+')</span> <a href="#" class="fx-a" onclick="FX.reg=FX.reg===\''+k+'\'?null:\''+k+'\';rFx();return false">'+(ab?'cerrar':'registrar complemento')+'</a>';
+    else est='<span class="md-tag md-az">sigue debiendo</span>';
+    h+='<tr><td class="l"><b>'+ptEsc(p.cli||'—')+'</b></td><td class="l">'+ptEsc(p.folio)+'</td><td class="l">'+x.F.map(function(f){return ptEsc(f.num)+' · '+vacFC(String(f.fecha).slice(0,10))+' · '+fmt(+f.total||0)+' <span class="cx-g">'+facMetodo(f)+'</span>';}).join('<br>')+'</td><td class="r">'+(x.debe>0.5?'<b style="color:#B4432B">'+fmt(x.debe)+'</b>':'<span style="color:#2F6B4F">pagado</span>')+'</td><td class="l">'+est+'</td></tr>';
+    if(ab&&x.est==='fac')h+='<tr class="fx-rf"><td colspan="5"><div class="fx-act" style="justify-content:flex-start;flex-wrap:wrap;margin:0"><select id="fxet-'+k+'" style="width:80px"><option value="PUE">PUE</option><option value="PPD">PPD</option></select><input id="fxef-'+k+'" placeholder="Folio Aspel" style="width:120px"><input type="date" id="fxed-'+k+'" value="'+todayStr()+'" style="width:150px"><input id="fxem-'+k+'" value="'+x.msf.toFixed(2)+'" style="width:110px"><button class="per-btn p" onclick="fxEspReg(\''+k+'\')">Guardar factura</button>'+(x.viejo?'<a href="#" class="fx-a" onclick="fgVisto(\'g2|'+ptEsc(String(p.folio)).replace(/'/g,'')+'\');FX.reg=null;setTimeout(rFx,200);return false">ya va en la global</a>':'')+'</div></td></tr>';
+    if(ab&&x.est==='comp'){var r=x.kc[0],ck=fzK(r.it.key);h+='<tr class="fx-rf"><td colspan="5"><div class="fx-act" style="justify-content:flex-start;margin:0"><input id="fxcf-'+ck+'" placeholder="Folio complemento" style="width:150px"><input type="date" id="fxcd-'+ck+'" value="'+todayStr()+'" style="width:150px"><button class="per-btn p" onclick="fxComp('+r.idx+',\''+ck+'\')">Guardar complemento</button></div></td></tr>';}
+  });
+  return h+'</tbody></table></div>';
+}
+function fxBuscaOk(cli,folios,nums){var q=normNom(FX.bq||'');if(!q)return true;return normNom([cli].concat(folios||[],nums||[]).join(' ')).indexOf(q)>=0;}
 // notas que todavía deben (para saber qué viene)
 function fxEsperaHtml(){
-  var E=[];try{E=fgEspera(fgPorFacturar());}catch(e){}if(!E.length)return '';
-  return '<div class="per-sec" style="font-size:18px">Todavía deben</div><div class="per-sub" style="margin:0 0 6px">Cuando paguen, regresan solas a tu lista.</div>'+
-    E.slice(0,15).map(function(x){var fo=x.p.folio,k=fzK(fo),ab=FX.esp&&FX.esp[fo],cub=!x.ppd&&fzFacsDe(x.p).length&&fxEspMonto(x.p)<=0.5;
+  var E=[];try{E=fgEspera(fgPorFacturar()).filter(function(x){return !fzFacsDe(x.p).length&&fxBuscaOk(x.p.cli,[x.p.folio]);});}catch(e){}if(!E.length)return '';
+  return '<div class="per-sec" style="font-size:18px">Piden factura y todavía no pagan</div><div class="per-sub" style="margin:0 0 6px">Sin factura todavía. Cuando paguen, regresan solas a tu lista. Si el cliente te pidió la factura para poder pagar, usa "Ya le facturé".</div>'+
+    E.map(function(x){var fo=x.p.folio,k=fzK(fo),ab=FX.esp&&FX.esp[fo],cub=!x.ppd&&fzFacsDe(x.p).length&&fxEspMonto(x.p)<=0.5;
       if(cub)x={p:x.p,debe:x.debe,ppd:true,t:'F. '+fgNumsDe(fzFacsDe(x.p))+' PUE · ya facturada completa · falta que pague'};
       return '<div class="fx-row"><span><b>'+ptEsc(x.p.cli||'')+'</b> <span class="per-ps">· nota '+ptEsc(fo)+'</span></span><span class="per-ps">'+ptEsc(x.ppd?x.t.replace('al pagar va complemento','falta que pague · luego va complemento'):x.t)+'</span>'+
         '<span style="display:flex;align-items:center;gap:10px"><b>'+fmt(x.debe)+'</b>'+(x.ppd?'':'<button class="per-btn s" style="padding:5px 10px;font-size:12px" onclick="fxEspTog(\''+k+'\')">Ya le facturé</button>')+'</span></div>'+
@@ -18896,19 +18960,30 @@ function fxEspReg(k){
     .catch(function(e){alert('⚠️ No se guardó ('+e.message+')');});
 }
 function fxPorFacturarHtml(){
-  var X=fxPorFacturar(),K=fzComps(),PD=fxPidenDatos();
+  var X=fxPorFacturar(),K=fzComps(),PD=fxPidenDatos(),EF=[],TD=[];try{TD=fxTardes();}catch(e){}
+  try{EF=fgEspera(fgPorFacturar()).filter(function(x){return fzFacsDe(x.p).length;}).sort(function(a,b){return b.debe-a.debe;});}catch(e){}
+  var bq=!!normNom(FX.bq||'');
+  if(bq){X=X.filter(function(x){return fxBuscaOk(x.p.cli,[x.p.folio],fzFacsDe(x.p).map(function(f){return f.num;}));});
+    K=K.filter(function(r){return fxBuscaOk(facCliente(r.f).replace(/<[^>]+>/g,''),r.f.folios,[r.f.num]);});
+    PD=PD.filter(function(g){return fxBuscaOk(g.cli,g.peds.map(function(p){return p.folio;}));});
+    EF=EF.filter(function(x){return fxBuscaOk(x.p.cli,[x.p.folio],fzFacsDe(x.p).map(function(f){return f.num;}));});
+    TD=TD.filter(function(x){return fxBuscaOk(x.p.cli,[x.p.folio],x.F.map(function(f){return f.num;}));});}
+  try{var ordE={lis:0,tal:1,ent:2};EF.sort(function(a,b){return (ordE[cxEtapa(a.p).k]-ordE[cxEtapa(b.p).k])||b.debe-a.debe;});}catch(e){}
   var L=X.filter(function(x){return x.listo&&!x.seg;}),W=X.filter(function(x){return !x.listo;}),S=X.filter(function(x){return x.seg&&x.listo;});
   var sinCobro=PD.filter(function(g){return !W.some(function(x){return fxN(x.p.cli)===g.n;});});
-  var n={listos:L.length,datos:W.length+sinCobro.length,seg:S.length+K.length};
-  var f=FX.f;
-  var h='<div class="per-chips" style="margin:22px 0 8px">'+[['listos','Datos listos',n.listos],['datos','Esperando datos',n.datos],['seg','2º pago pendiente',n.seg],['todo','Todo',X.length+K.length+sinCobro.length]].map(function(t){return '<span class="'+(f===t[0]?'on':'')+'" onclick="FX.f=\''+t[0]+'\';rFx()">'+t[1]+' <b style="opacity:.7">'+t[2]+'</b></span>';}).join('')+'</div>';
-  var cards='';
-  if(f==='listos'||f==='todo')cards+=L.map(fxCard).join('');
-  if(f==='datos'||f==='todo'){cards+=W.map(fxCard).join('');cards+=sinCobro.map(fxSinCobroCard).join('');}
-  if(f==='seg'||f==='todo'){cards+=S.map(fxCard).join('');cards+=K.map(fxCompCard).join('');}
-  if(!cards)cards='<div class="per-sub" style="padding:30px 0">'+({listos:'Nadie con datos listos esperando factura. ✓',datos:'Nadie esperando datos. ✓',seg:'Ningún segundo pago pendiente. ✓',todo:'Todo al día. ✓'}[f])+'</div>';
+  var SG=fxSegFilas();if(bq)SG=SG.filter(function(x){return fxBuscaOk(x.p.cli,[x.p.folio],x.F.map(function(f){return f.num;}));});
+  var n={listos:L.length,datos:W.length+sinCobro.length,seg:SG.filter(function(x){return x.est!=='debe';}).length};
+  var f=bq?'todo':FX.f;
+  var h='<div class="fx-search" style="margin-top:18px"><input id="fx-bq" value="'+ptEsc(FX.bq||'')+'" placeholder="¿Dónde está? Busca por cliente, nota o factura" oninput="FX.bq=this.value;clearTimeout(window._fxbq);window._fxbq=setTimeout(function(){rFx();var e=document.getElementById(\'fx-bq\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>';
+  h+=bq?'<div class="per-sub" style="margin:10px 0 8px">Resultados en todas las pestañas</div>':'<div class="per-chips" style="margin:14px 0 8px">'+[['listos','Datos listos',n.listos],['datos','Esperando datos',n.datos],['seg','Ya facturados',n.seg],['todo','Todo',n.listos+n.datos+n.seg]].map(function(t){return '<span class="'+(f===t[0]?'on':'')+'" onclick="FX.f=\''+t[0]+'\';rFx()">'+t[1]+' <b style="opacity:.7">'+t[2]+'</b></span>';}).join('')+'</div>';
+  var cards='',sec=function(t,sub,c){return c?'<div class="fx-sech">'+t+(sub?'<span>'+sub+'</span>':'')+'</div>'+c:'';};
+  if(f==='listos'||f==='todo')cards+=sec(f==='todo'?'Datos listos · le toca factura':'','',L.map(fxCard).join(''));
+  if(f==='datos'||f==='todo')cards+=sec(f==='todo'?'Esperando datos fiscales':'','',W.map(fxCard).join('')+sinCobro.map(fxSinCobroCard).join(''));
+  if(f==='seg'||f==='todo'){var nf=SG.filter(function(x){return x.est!=='debe';}).length;
+    cards+=(f==='todo'?'<div class="fx-sech">Ya facturados</div>':'<div class="per-sub" style="margin:4px 0 10px">A quién ya le facturaste, cuánto debe y qué sigue'+(nf?' · <b style="color:#B4432B">'+nf+' con algo por facturar</b>':'')+'.</div>')+fxSegTabla(SG);}
+  if(!cards&&f!=='seg')cards='<div class="per-sub" style="padding:30px 0">'+(bq?'No encontré a nadie con "'+ptEsc(FX.bq)+'" en Por facturar. Búscalo en la pestaña Facturas.':({listos:'Nadie con datos listos esperando factura. ✓',datos:'Nadie esperando datos. ✓',seg:'Ningún segundo pago pendiente. ✓',todo:'Todo al día. ✓'}[f]))+'</div>';
   h+=cards;
-  if(f==='seg'||f==='todo')h+=fxEsperaHtml();
+  if(f==='todo')h+=fxEsperaHtml();
   return h;
 }
 function fxSinCobroCard(g){
