@@ -19087,7 +19087,7 @@ function fxSucHtml(){
 // Cada nota que pidió factura, con su estado: faltan datos → por facturar → facturada (→ debe → por facturar otra vez / complemento)
 function fxNotas(){
   var V=FG.vistos||{},lim=dateStrLocal(new Date(Date.now()-150*864e5)),mes=todayStr().slice(0,7),K=[];try{K=fzComps();}catch(e){}var R=[];
-  (misP()||[]).forEach(function(p){if(p.tipo_venta!=='factura'||pzCanc(p))return;if(String(p.cli||'').trim().toUpperCase()==='CANCELADA')return;
+  (misP()||[]).forEach(function(p){if(pzCanc(p))return;if(p.tipo_venta!=='factura'&&!fzFacsDe(p).length)return;if(String(p.cli||'').trim().toUpperCase()==='CANCELADA')return;
     var F=fzFacsDe(p),P=fgPagos(p),tot=+p.total||0,debe=+p.rest||0,pag=Math.max(0,tot-debe);
     var sf=V['g2|'+p.folio]?[]:P.filter(function(x){return !x.fac&&x.f>=lim;}),pf=Math.round(sf.reduce(function(a,x){return a+x.m;},0)*100)/100;
     var tf=Math.round(F.reduce(function(a,f){var c=f.comp&&f.comp._cubre;return a+(c&&c[p.folio]!=null?(+c[p.folio]||0):(+f.total||0));},0)*100)/100;
