@@ -1164,6 +1164,7 @@ body{background:#fff;color:var(--text)}
 .per-leg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px;font-size:12px;color:#667085}
 .exp-res{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;background:#F4F7FB;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#5A6474;margin-bottom:8px}.exp-res b{font:800 18px 'Outfit',var(--ui);color:#1E2430;margin-right:4px}.exp-res i{font-style:normal;font-size:12px;margin-left:auto}
 .exp-r{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid #EEF1F5;font-size:14px}.exp-r i{display:block;font-style:normal;font-size:12.5px;color:#7A8494;margin-top:3px}.exp-a{display:flex;gap:12px;white-space:nowrap;font-size:12.5px}.exp-a a{color:#1F3A5F}
+.cie-ras{background:#FFF8DF;border-radius:10px;padding:10px 12px;margin:6px 0 10px}.cie-rt{font-weight:700;font-size:13.5px;margin-bottom:4px;color:#1E2430}
 .acta-av{background:#FCE6E0;border-radius:14px;padding:14px 18px;margin:16px 0}.acta-t{font:700 15px 'Outfit',var(--ui);color:#B4432B;margin-bottom:6px}
 .acta-r{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(180,67,43,.15);font-size:13.5px;color:#5A2416}.acta-r:first-of-type{border-top:0}.acta-r i{display:block;font-style:normal;font-size:12px;margin-top:2px}
 .hnt-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.hnt-g label,.hnt-m{display:flex;flex-direction:column;font-size:12px;color:#5A6474;gap:4px}.hnt-m{margin-top:12px}
@@ -1964,7 +1965,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 22-dic · horas no trabajadas, actas y expediente</div>
+    <div class="sb-ver">versión 23-dic · de qué notas es la diferencia de caja</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -5395,7 +5396,38 @@ function rMd(){
     }).join('')+'</div>';
   }
 
-  // ── Para cerrar
+  // ── ¿De qué notas es la diferencia de caja? ──
+// Sobró: busca efectivo de esa sucursal registrado DESPUÉS (con otra fecha) o cobros de ese día marcados con otro método.
+// Faltó: enseña el efectivo de ese día para revisar si alguno no fue en efectivo o se registró en otro día.
+function cieCobrosTodos(){var R=[];
+  (pedidos||[]).forEach(function(p){if(pzCanc(p))return;var ao=antIni(p);if(ao>0)R.push({k:'p'+(p.id||p.folio),fecha:String(p.fecha||'').slice(0,10),folio:p.folio,cli:p.cli,suc:p.suc,met:p.met||'',monto:ao,tipo:'Anticipo'});});
+  (ABONOS||[]).forEach(function(a){var ped=(pedidos||[]).find(function(p){return p.folio===a.folio;});if(!(+a.monto>0))return;
+    R.push({k:'a'+(a.id||a.folio+'_'+a.fecha+'_'+a.monto),fecha:String(a.fecha||'').slice(0,10),folio:a.folio,cli:a.cli||(ped?ped.cli:''),suc:a.suc||(ped?ped.suc:''),met:a.met||'',monto:+a.monto,tipo:a.tipo||'Abono'});});
+  return R;}
+function cieRastro(sc,dia){
+  var c=(typeof CIERRES==='object'&&CIERRES)?CIERRES[sc+'|'+dia]:null;if(!c||c.noab)return '';var dif=Math.round((+c.dif||0)*100)/100;if(Math.abs(dif)<1)return '';
+  var C=cieCobrosTodos().filter(function(x){return (x.suc||'')===sc;}),ef=function(x){return metGrupoCob(x.met)==='Efectivo';};
+  var d10=new Date(dia+'T12:00:00');d10.setDate(d10.getDate()+10);var fin=dateStrLocal(d10);
+  var lin=function(x,nota){return '<div class="cb-li" style="padding:4px 0"><span><b>'+mdEsc(x.folio)+'</b> · '+mdEsc(x.cli||'')+' <span class="md-ks">· '+mdEsc(x.tipo||'')+' · '+mdEsc(x.met||'')+(nota?' · '+nota:'')+'</span></span><b>'+fmt(x.monto)+'</b></div>';};
+  var h='<div class="cie-ras"><div class="cie-rt">'+(dif>0?'¿De qué notas son los '+fmt(dif)+' que sobraron en '+mdEsc(sc)+'?':'¿Por qué faltaron '+fmt(-dif)+' en '+mdEsc(sc)+'?')+'</div>';
+  if(dif>0){
+    var A=C.filter(function(x){return ef(x)&&x.fecha>dia&&x.fecha<=fin;}).sort(function(a,b){return a.fecha.localeCompare(b.fecha);});
+    var B=C.filter(function(x){return !ef(x)&&x.fecha===dia;});
+    var sub=czSubset(A.concat(B),dif);
+    if(sub){h+='<div class="md-ks" style="margin-bottom:4px">Estos cobros suman exactamente '+fmt(dif)+':</div>'+sub.map(function(x){return lin(x,A.indexOf(x)>=0?'<b style="color:#B4432B">registrado el '+vacFC(x.fecha)+'</b>':'<b style="color:#B4432B">¿fue en efectivo?</b>');}).join('')+
+      '<div class="md-ks" style="margin-top:4px">'+(sub.some(function(x){return A.indexOf(x)>=0;})?'Si los cobraron el '+vacFC(dia)+', corrige la fecha en la nota y el cierre cuadra solo.':'')+(sub.some(function(x){return B.indexOf(x)>=0;})?' Si se pagó en efectivo, cambia el método en la nota.':'')+'</div>';}
+    else if(A.length){h+='<div class="md-ks" style="margin-bottom:4px">No encontré una combinación exacta. Efectivo de '+mdEsc(sc)+' registrado en los días siguientes:</div>'+A.slice(0,10).map(function(x){return lin(x,'registrado el '+vacFC(x.fecha));}).join('');}
+    else h+='<div class="md-ks">No hay cobros en efectivo de '+mdEsc(sc)+' registrados después del '+vacFC(dia)+'. Esas notas todavía no se capturan: pregunta en la sucursal qué cobraron en efectivo ese día.</div>';
+  }else{
+    var E=C.filter(function(x){return ef(x)&&x.fecha===dia;});
+    var sub2=E.length?czSubset(E,-dif):null;
+    if(sub2)h+='<div class="md-ks" style="margin-bottom:4px">Estos cobros en efectivo suman exactamente '+fmt(-dif)+'. Revisa si en realidad fueron con tarjeta o transferencia, o si el dinero se entregó o se gastó:</div>'+sub2.map(function(x){return lin(x,'');}).join('');
+    else if(E.length)h+='<div class="md-ks" style="margin-bottom:4px">Efectivo registrado ese día; revisa si alguno no se cobró en efectivo:</div>'+E.map(function(x){return lin(x,'');}).join('');
+    else h+='<div class="md-ks">Ese día no hay cobros en efectivo registrados.</div>';
+  }
+  return h+'</div>';
+}
+// ── Para cerrar
   h+='<div class="md-sec">Para <u>cerrar</u></div>';
   var sucs=adm?(MD.suc==='Ambas'?['Jardines','Zibata']:[MD.suc]):[cieSucDe()||mdSucU()];
   var cieTx=function(s){var c=(typeof CIERRES==='object'&&CIERRES)?CIERRES[s+'|'+dia]:null;
@@ -5403,11 +5435,13 @@ function rMd(){
     if(c.noab)return {ok:true,t:s+': no abrió'+(c.com?' · '+c.com:'')};
     return {ok:true,dif:Math.abs(+c.dif||0)>=1,t:s+': ✓ '+c.hora+(Math.abs(+c.dif||0)>=1?' · '+(c.dif>0?'sobraron ':'faltaron ')+fmt(Math.abs(c.dif)):' · cuadró')+(c.com?' · "'+c.com+'"':'')};};
   var cx=sucs.map(cieTx),pendC=cx.filter(function(x){return !x.ok;}).length,difC=cx.filter(function(x){return x.dif;}).length;
+  var rastro=sucs.map(function(sc){try{return cieRastro(sc,dia);}catch(e){return '';}}).join('');
   var body='';
   if(adm){body=cx.map(function(x){return '<div class="cb-li"><span>'+mdEsc(x.t)+'</span></div>';}).join('')+sucs.map(function(s){try{return cajaHTMLDueña(s);}catch(e){return '';}}).join('');}
   else{var s0=sucs[0],c0=CIERRES&&CIERRES[s0+'|'+dia];
     body='<div class="cb-li"><span>'+mdEsc(cx[0].t)+'</span>'+(!c0&&dia===hoy&&s0?'<button class="per-btn p" onclick="cieAbrir(\''+s0+'\',todayStr(),false)">🌙 Cerrar mi día</button>':'')+'</div>'+
       '<div class="md-ks" style="margin-top:6px">Primero cuentas tu efectivo; después la plataforma te dice cuánto marcan las notas.</div>'+(function(){try{return cajaHTMLSuc(s0);}catch(e){return '';}})();}
+  body=rastro+body;
   h+=mdCard('cie','🌙','Cierre de caja',cx.map(function(x){return x.t;}).join(' · '),pendC?'<span class="md-tag md-man">'+pendC+' pendiente'+(pendC===1?'':'s')+'</span>':difC?'<span class="md-tag md-cor">con diferencia</span>':'<span class="md-tag md-ok">cerrado ✓</span>',body);
   if(adm){
     var R=cobrosDelDia(dia,MD.suc),P=R.filter(function(c){return !yaRegistrado(c);}),pt=P.reduce(function(s,c){return s+c.monto;},0);
