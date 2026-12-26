@@ -1356,7 +1356,8 @@ body{background:#fff;color:var(--text)}
 @media(max-width:600px){#page-hoy .hoy-h1{font-size:40px}#page-hoy .hoy-wrap{padding:22px 16px 30px}}
 
 /* ── MENÚ IZQUIERDO · blanco con pincelada (16-dic) ── */
-.sidebar{background:#fff!important;border-right:1px solid #EEF1F5!important;position:relative}
+.sidebar{background:#fff!important;border-right:1px solid #EEF1F5!important}
+@media(min-width:821px){.sidebar{position:relative}}
 .sidebar .sb-logo{border-bottom:none;padding-bottom:.4rem;position:relative}
 #activity-badge-wrap{position:absolute;top:18px;right:16px;z-index:2}
 .sb-bell{position:relative;font-size:16px;cursor:pointer;padding:4px}
@@ -1965,7 +1966,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 23-dic · de qué notas es la diferencia de caja</div>
+    <div class="sb-ver">versión 26-dic · arreglo del celular</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
