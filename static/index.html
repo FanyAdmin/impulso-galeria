@@ -1972,7 +1972,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 28-dic · tocar la raya de un día</div>
+    <div class="sb-ver">versión 28-dic · vacaciones pagadas por adelantado</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -17981,6 +17981,7 @@ function reciboNomHTML(emp,sv,o){
     P.push({t:'Sueldo de la semana',det:(apl<6?'Proporcional: '+apl+' de 6 días de su relación laboral':'6 días + día de descanso')+(o.faltas?'':' · sin faltas')+(nvac?' · incluye '+nvac+' día'+(nvac!==1?'s':'')+' de vacaciones pagados como día normal':''),m:sueldo});
     var hnL=[],hnT=0,dd2=new Date(si);for(var j2=0;j2<7;j2++,dd2.setDate(dd2.getDate()+1)){var r2=hntDe(emp.id,dateStrLocal(dd2));if(r2){hnT+=r2.h;hnL.push(DN[dd2.getDay()]+' '+dd2.getDate()+': '+r2.h+' h'+(r2.ll?' (llegó '+r2.ll+')':'')+(r2.se?' (salió '+r2.se+')':'')+(r2.perm?' con permiso':' sin permiso'));}}
     if(hnT>0)Dd.push({t:'Horas no trabajadas',art:'pago por tiempo laborado',det:hnL.join(' · ')+'. Valor de la hora: '+fmt(emp.salario)+' ÷ '+hs+' h de jornada = '+fmt(vh)+'.',calc:hnT+' h × '+fmt(vh),m:Math.round(hnT*vh*100)/100});
+    var adR=(NOM_ADEL[sv]||{})[String(emp.id)];if(adR&&o.semana!==false)Dd.push({t:'Vacaciones ya pagadas',art:'adelanto',det:adR.dias+' día'+(adR.dias!==1?'s':'')+' de vacaciones de esta semana que se le pagaron por adelantado el '+vacFC(adR.fecha)+', con la semana del '+vacFC(adR.de)+'.',calc:adR.dias+' × '+fmt(emp.salario/6),m:adR.m});
     if(o.faltas>0)Dd.push({t:'Faltas',det:o.faltas+' falta'+(o.faltas!==1?'s':'')+' × '+fmt(emp.salario/6)+' (salario semanal ÷ 6 días)',m:+o.desc||0});
     if(hxTot>0){var px=pagoExtras(hxTot,vh);
       P.push({t:'Horas extra',art:'arts. 67 y 68 LFT',det:detExtra.join(' · ')+'. Valor de la hora: '+fmt(emp.salario)+' ÷ '+hs+' h de jornada = '+fmt(vh)+'.',calc:px.dobles+' h × '+fmt(vh)+' × 2'+(px.triples?' + '+px.triples+' h × '+fmt(vh)+' × 3':'')+' = <b>'+fmt(px.monto)+'</b>',m:px.monto});}
@@ -18056,6 +18057,7 @@ function perCargar(){
     cfgGet('extras_v1',null).then(function(v){if(v&&typeof v==='object'&&Object.keys(v).length){EXTRAS=v;try{localStorage.setItem('impulso_extras',JSON.stringify(v));}catch(e){}}}),
     cfgGet('rh_dias',{}).then(function(v){PER_DIAS=(v&&typeof v==='object')?v:{};}),
     cfgGet('nom_hnt',{}).then(function(v){HNT=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};}),
+    cfgGet('nom_adel',{}).then(function(v){NOM_ADEL=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};}),
     cfgGet('actas_f',{}).then(function(v){ACTAS_F=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};}),
     cfgGet('rh_actas',[]).then(function(v){RH_ACTAS=Array.isArray(v)?v:[];}),
     cfgGet('fotos_emp',{}).then(function(v){FOTOS_EMP=(v&&typeof v==='object')?v:{};}),
@@ -18463,11 +18465,20 @@ function pgMes(n){PG.cm=((pgComMes()+n)%12+12)%12;Object.keys(PG.sel).forEach(fu
 function pgVend(e){var n=normNom(e.nombre||'');if(!n)return null;
   return (VENDEDORES||[]).find(function(v){var m=normNom(v.nombre||'');return m&&(m===n||n.indexOf(m)===0||m.indexOf(n)===0||m.split(' ')[0]===n.split(' ')[0]&&(m.split(' ').length===1||n.split(' ').length===1));})||null;}
 // Lo que le toca a una persona en la semana sv, concepto por concepto
+var NOM_ADEL={};
 function pgVals(e,sv){
   var r=nomFila(e,sv),diario=(+e.salario||0)/6,pg=pagoDe(sv,e.id),o={};
   var vacM=pgR2(r.nvac*diario);
   o.sem=pg?{pag:true}:{m:pgR2(r.base-r.desc-(r.dh||0)-vacM),sub:[r.f?r.f+' falta'+(r.f!==1?'s':''):(r.apl<6?r.apl+' de 6 días':''),r.hn?'−'+r.hn+' h no trabajadas':''].filter(Boolean).join(' · ')};
-  o.vac=r.nvac?(pg?{pag:true}:{m:vacM,sub:r.nvac+' día'+(r.nvac!==1?'s':'')}):null;
+  // vacaciones que siguen la próxima semana: se pagan por adelantado con esta (la otra semana no viene)
+  var sv2=dateStrLocal(new Date(perFecha(sv).getTime()+7*864e5)),ad=(NOM_ADEL[sv]||{})[String(e.id)],r2=null,n2=0;
+  try{r2=nomFila(e,sv2);n2=r2.nvac||0;}catch(x){}
+  var ya2=(NOM_ADEL[sv2]||{})[String(e.id)];
+  if(ad)o.vac={pag:true,sub:ad.dias+' día'+(ad.dias!==1?'s':'')+' pagados por adelantado'};
+  else if(pg)o.vac=r.nvac||ya2?{pag:true}:null;
+  else if(r.nvac||(n2&&!ya2)){var m2=(n2&&!ya2)?pgR2(n2*diario):0;
+    o.vac={m:pgR2(vacM+m2),sub:(r.nvac?r.nvac+' día'+(r.nvac!==1?'s':''):'')+(m2?(r.nvac?' + ':'')+n2+' de la próxima semana (adelanto)':''),adel:m2?{sv:sv2,dias:n2,m:m2}:null};}
+  else o.vac=null;
   o.ext=r.px.monto>0?(pg?{pag:true}:{m:pgR2(r.px.monto),sub:r.hx+' h'}):null;
   var y0=sv.slice(0,4)+'-01-01',SA=(typeof VAC_OK!=='undefined'&&VAC_OK?(vacEmp(e.id).salidas||[]):[]).filter(function(x){return x.del&&x.del>=y0&&(+x.prima||0)>0;});
   var pl=SA.filter(function(x){return !x.pagada;}).sort(function(a,b){return String(a.del).localeCompare(String(b.del));});
@@ -18629,12 +18640,13 @@ function pgPagar(){
       }
       if(it.pri!=null){ent.vacIds=V.pri.ids;(vacEmp(e.id).salidas||[]).forEach(function(x){if(V.pri.ids.indexOf(x.id)>=0){x.pagada=true;x.fpago=fecha;x.cuenta=cta;x.mov_id=ent.mov_ids[0]||null;x.nom=it.sem!=null?sv:'sel';x.sel=id;}});}
       if(it.com!=null){ent.comKey=V.com.vend+'_'+V.com.mes;comAgregarPago(ent.comKey,fecha,com,id);}
+      if(it.vac!=null&&V.vac&&V.vac.adel){var A=V.vac.adel;if(!NOM_ADEL[A.sv])NOM_ADEL[A.sv]={};NOM_ADEL[A.sv][String(e.id)]={dias:A.dias,m:A.m,de:sv,fecha:fecha,sel:id};ent.adel=A;}
       PAGOS_SEL[id]=ent;hechos.push(ent);
     }).catch(function(er){errs.push(nm+': '+er.message);}).then(function(){return uno(i+1);});
   };
   uno(0).then(function(){
     try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}
-    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL)]);
+    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL),cfgSet('nom_adel',NOM_ADEL)]);
   }).then(function(){
     var m=document.getElementById('pg-modal');if(m)m.remove();
     hechos.forEach(function(p){if(typeof logActivity==='function')logActivity('Pagó desde Personal',p.nombre+' — '+fmt(p.total)+' desde '+p.cuenta);});
@@ -18653,8 +18665,9 @@ function pgDeshacer(pid){
       if(!NOM_AGU[p.sv])NOM_AGU[p.sv]={};if(p.prevAgu)NOM_AGU[p.sv][String(p.emp)]=p.prevAgu;else delete NOM_AGU[p.sv][String(p.emp)];}
     (vacEmp(p.emp).salidas||[]).forEach(function(x){if(x.sel===pid){x.pagada=false;x.fpago='';x.cuenta='';x.mov_id=null;delete x.nom;delete x.sel;}});
     if(p.comKey&&COM_PAGADAS[p.comKey]){comQuitarPagoSel(p.comKey,pid);try{localStorage.setItem('impulso_com_pagadas',JSON.stringify(COM_PAGADAS));}catch(e){}}
+    if(p.adel&&NOM_ADEL[p.adel.sv]){var q=NOM_ADEL[p.adel.sv][String(p.emp)];if(q&&q.sel===pid)delete NOM_ADEL[p.adel.sv][String(p.emp)];}
     delete PAGOS_SEL[pid];
-    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL)]);
+    return Promise.all([guardarNomPagos(),cfgSet('nom_agu',NOM_AGU),guardarVac(),cfgSet('com_pagadas_v1',COM_PAGADAS),cfgSet('pagos_sel',PAGOS_SEL),cfgSet('nom_adel',NOM_ADEL)]);
   }).then(function(){if(typeof logActivity==='function')logActivity('Deshizo pago desde Personal',p.nombre+' — '+fmt(p.total));PG.sv=null;rPer();})
   .catch(function(er){alert('No se pudo deshacer: '+er.message);});
 }
@@ -18669,6 +18682,7 @@ function pgReciboHTML(p){
   var it=p.items,sv=p.sv,r=nomFila(e,sv),o={total:p.total,fecha:p.fecha,cuenta:p.cuenta,semana:it.sem!=null,faltas:it.sem!=null?r.f:0,desc:it.sem!=null?r.desc:0,extras:[]};
   if(it.pri!=null){var L=(vacEmp(e.id).salidas||[]).filter(function(x){return x.sel===p.id||(p.vacIds||[]).indexOf(x.id)>=0;});o.prima={monto:it.pri,lista:L};}else o.prima='none';
   o.agu=it.agu!=null?{monto:it.agu,tipo:'dic'}:'none';
+  if(p.adel)o.extras.push({t:'Vacaciones adelantadas',det:p.adel.dias+' día'+(p.adel.dias!==1?'s':'')+' de vacaciones de la semana del '+vacFC(p.adel.sv)+', que se pagan con esta semana porque no viene a cobrar.',m:p.adel.m});
   if(it.com!=null){var mm=p.comKey?+p.comKey.split('_').pop():pgComMes(sv);o.extras.push({t:'Comisiones de '+PG_MES[mm],det:'De las notas con su nombre',m:it.com});}
   if(it.otr!=null)o.extras.push({t:ptEsc(p.otrTxt||'Otro'),det:'',m:it.otr});
   return Promise.resolve(reciboNomHTML(e,sv,o));
