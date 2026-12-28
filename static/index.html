@@ -1300,6 +1300,12 @@ body{background:#fff;color:var(--text)}
 #page-cob [style*="background:#B98AA0"],#page-fac [style*="background:#B98AA0"]{background:#B9CCE4!important}
 #page-cob [style*="background:#8A5F73"],#page-fac [style*="background:#8A5F73"]{background:#1F3A5F!important}
 #page-cob thead th,#page-cob thead tr{background:#E8EFF8!important;color:#1F3A5F!important}
+
+@media(max-width:820px){.mob-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.mob-w1{min-width:700px}.mob-w1 col:first-child{width:150px!important}.mob-x .mob-w1 th:first-child,.mob-x .mob-w1 td:first-child,.mob-x .mob-w2 th:first-child,.mob-x .mob-w2 td:first-child{position:sticky;left:0;background:#fff;z-index:2}.mob-w2{min-width:1100px}
+ .pg-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #page-md .per-hd,#page-cx .per-hd,#page-per .per-hd,#page-fx .per-hd,#page-cb .per-hd{flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+ .per-hd .per-chips,.per-hd .per-vs,.per-hd>div:last-child{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .fx-r4{grid-template-columns:1fr 1fr}.cb-body{grid-template-columns:1fr!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1966,7 +1972,7 @@ body{background:#fff;color:var(--text)}
       <div id="sb-wm"><div class="sb-imp">IMPULSO</div><div class="sb-gal">galería</div></div>
     </div>
     <div class="sb-sub" id="sb-suc">—</div>
-    <div class="sb-ver">versión 26-dic · arreglo del celular</div>
+    <div class="sb-ver">versión 28-dic · tocar la raya de un día</div>
     <div id="sb-pez" onclick="go('tab')" title="La pecera: toca para ir al tablero"></div>
   </div>
   <div id="activity-badge-wrap" class="owner-only" style="display:none"><span class="sb-bell" onclick="go('activity');clearActivityBadge()" title="Cambios recientes">🔔<span id="activity-badge" style="display:none"></span></span></div>
@@ -11411,7 +11417,7 @@ function cbSabanaHtml(){
   if(!R.length)return h+'<div class="per-sub" style="padding:24px 0">Sin cobros con esos filtros.</div>';
   var tot=R.reduce(function(a,r){return a+r.monto;},0);
   h+='<div class="per-sub" style="margin:0 0 8px">'+R.length+' cobro'+(R.length===1?'':'s')+' · '+fmt(tot)+'</div>';
-  h+='<table class="per-t cb-t"><colgroup><col style="width:80px"><col><col style="width:95px"><col style="width:120px"><col style="width:130px"><col style="width:200px"><col style="width:110px"></colgroup><tr><th class="l">Nota</th><th class="l">Cliente</th><th class="l">Cobro</th><th class="l">Método</th><th class="l">¿Llegó al banco?</th><th class="l">Factura</th><th class="r">Monto</th></tr>';
+  h+='<div class="md-tw mob-x"><table class="per-t cb-t mob-w1"><colgroup><col style="width:80px"><col><col style="width:95px"><col style="width:120px"><col style="width:130px"><col style="width:200px"><col style="width:110px"></colgroup><tr><th class="l">Nota</th><th class="l">Cliente</th><th class="l">Cobro</th><th class="l">Método</th><th class="l">¿Llegó al banco?</th><th class="l">Factura</th><th class="r">Monto</th></tr>';
   var dia='';
   R.forEach(function(r,i){
     if(r.fecha!==dia){dia=r.fecha;var Dd=R.filter(function(x){return x.fecha===dia;}),sm=function(g){return Dd.filter(function(x){return x.mg===g;}).reduce(function(a,x){return a+x.monto;},0);};
@@ -11425,7 +11431,7 @@ function cbSabanaHtml(){
     h+='<tr class="cb-tr2" onclick="cbIr('+i+')"><td class="l">'+ptEsc(r.folio)+'</td><td class="l">'+ptEsc(r.cli||'')+'<div class="per-ps">'+ptEsc(r.suc||'')+(r.vend?' · '+ptEsc(r.vend):'')+'</div></td><td class="l">'+r.tipo+'</td><td class="l"><span class="per-pill '+mc+'">'+ptEsc(r.mg)+'</span></td><td class="l">'+be+'</td><td class="l">'+fe+'</td><td style="text-align:right"><b>'+fmt(r.monto)+'</b></td></tr>';
     if(CB.man===r.k)h+='<tr class="cb-manr"><td colspan="7">'+cbManHtml(r)+'</td></tr>';
   });
-  return h+'</table><div class="cb-note">Toca el ✎ de “¿Llegó al banco?” para casar un cobro a mano con el depósito que tú digas, quitarlo de un depósito o cambiar su método. Toca el resto del renglón y te lleva a donde se resuelve.</div>';
+  return h+'</table></div><div class="cb-note">Toca el ✎ de “¿Llegó al banco?” para casar un cobro a mano con el depósito que tú digas, quitarlo de un depósito o cambiar su método. Toca el resto del renglón y te lleva a donde se resuelve.</div>';
 }
 // ── casar a mano desde la sábana ──
 function cbManLineas(r){var sp=r.mg==='Transferencia',d0=new Date(r.fecha+'T12:00:00');d0.setDate(d0.getDate()-(sp?3:0));var ini=dateStrLocal(d0),d1=new Date(r.fecha+'T12:00:00');d1.setDate(d1.getDate()+12);var fin=dateStrLocal(d1);
@@ -18078,7 +18084,7 @@ function perVerPersona(id){PER.sel=id;PER.v='per';perCerrarPop();rPer();}
 function perCelda(e,f,chico){
   var iso=perIso(f),fes=vacFestivo(f);
   if(f.getDay()===0)return '';
-  if(!diaAplica(e,f)||!perViene(e,f))return '<span class="per-x">–</span>';
+  if(!diaAplica(e,f)||!perViene(e,f))return '<span class="per-x" style="cursor:pointer" title="¿Por qué no puedo marcar este día?" onclick="perPorQue('+e.id+',\''+iso+'\')">–</span>';
   var m=perMarca(e,f),hx=extraDe(e.id,f.getFullYear(),f.getMonth(),f.getDate()),h;
   var on='onclick="perPop(event,'+e.id+',\''+iso+'\')"';
   if(m===false)h='<span class="per-pill per-f">'+(chico?'F':'falta')+'</span>';
@@ -18090,6 +18096,15 @@ function perCelda(e,f,chico){
   if(hx>0&&!chico)h+='<div class="per-ex">+'+hx+' h</div>';
   var rn=hntDe(e.id,iso);if(rn&&!chico)h+='<div class="per-ex" style="color:#B4432B">−'+rn.h+' h'+(rn.ll?' · llegó '+rn.ll:'')+'</div>';
   return '<span class="per-cel" '+on+'>'+h+(chico&&!h?'<span class="per-ok" style="opacity:.0"></span>':'')+'</span>';
+}
+// ── raya: explicar por qué no se puede marcar y dejar arreglarlo ──
+function perPorQue(id,iso){
+  var e=EMPLEADOS.find(function(x){return x.id===id;});if(!e)return;var f=perFecha(iso),N=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ix=EMPLEADOS.indexOf(e);
+  if(e.ingreso&&iso<String(e.ingreso).slice(0,10)){alert(perCorto(e)+' entró el '+vacFF(String(e.ingreso).slice(0,10))+'. Antes de esa fecha no se marca nada. Si su fecha de ingreso está mal, corrígela en su ficha.');return;}
+  if(e.fecha_baja&&iso>String(e.fecha_baja).slice(0,10)){
+    if(confirm(perCorto(e)+' tiene fecha de baja el '+vacFF(String(e.fecha_baja).slice(0,10))+', por eso los días después salen con raya.\n\n¿Sigue trabajando? Presiona Aceptar para quitarle la baja.'))reactivarEmp(ix);return;}
+  if(!perViene(e,f)){
+    if(confirm('En "Días que viene" de '+perCorto(e)+' no está marcado el '+N[f.getDay()]+'.\n\n¿Sí le toca venir los '+N[f.getDay()]+(f.getDay()===6?'':'s')+'? Presiona Aceptar para marcarlo y después podrás poner falta, vacaciones u horas.'))perDiaTog(id,f.getDay());return;}
 }
 // ── menú de un día ──
 function perCerrarPop(){var p=document.getElementById('per-pop');if(p)p.remove();}
@@ -18325,7 +18340,7 @@ function perSemana(){
   var hoy=todayStr(),tot=0,pag=0;
   var h=perHead('La','semana','Solo marca lo que salió distinto. Lo demás ya está.');
   h+='<div class="per-wk"><i onclick="perNav(-1)">‹</i>'+perSemTxt(sv)+'<i onclick="perNav(1)">›</i>'+(sv!==nomLunes()?'<a href="#" onclick="PER.sv=nomLunes();rPer();return false" class="per-hoy">volver a esta semana</a>':'')+'</div>';
-  h+='<table class="per-t"><colgroup><col style="width:240px">'+dias.map(function(){return '<col>';}).join('')+'<col style="width:150px"></colgroup><tr><th class="l"></th>'+
+  h+='<div class="md-tw mob-x"><table class="per-t mob-w1"><colgroup><col style="width:240px">'+dias.map(function(){return '<col>';}).join('')+'<col style="width:150px"></colgroup><tr><th class="l"></th>'+
     dias.map(function(d){var f=vacFestivo(d);return '<th'+(perIso(d)===hoy?' class="hoy"':'')+'>'+PER_DN[d.getDay()]+' '+d.getDate()+(f?'<div class="per-fes">festivo</div>':'')+'</th>';}).join('')+'<th class="r">A pagar</th></tr>';
   G.forEach(function(e){
     var r=nomFila(e,sv),pg=pagoDe(sv,e.id),nota=[];tot+=r.total;if(pg)pag++;
@@ -18334,7 +18349,7 @@ function perSemana(){
       dias.map(function(d){return '<td>'+perCelda(e,d,false)+'</td>';}).join('')+
       '<td class="per-pay" onclick="perPay(event,'+e.id+')">'+fmt(r.total)+'<small>'+(pg?'<span class="per-pg">✓ pagado</span>':nota.join(' · '))+'</small></td></tr>';
   });
-  h+='</table>';
+  h+='</table></div>';
   h+='<div class="per-foot"><div><div class="per-sub" style="margin:0">Total de la semana · '+pag+' de '+G.length+' pagados</div><div class="per-tot"><span>'+fmt(tot)+'</span></div></div>'+
     '<div><button class="per-btn s" onclick="go(\'nom\');var s=document.getElementById(\'nom-sem\');if(s){s.value=\''+sv+'\';rNom();}">Ver nómina detallada</button><button class="per-btn p" onclick="perRecibos()">Imprimir recibos</button></div></div>';
   h+='<div class="per-leg"><span class="per-pill per-f">falta</span><span class="per-pill per-inc">justificada</span><span class="per-pill per-vac">vacaciones</span><span class="per-pill per-lib">libre</span><span>· el puntito es que vino normal · toca un día para cambiarlo · toca el monto para pagar o ver el recibo</span></div>';
@@ -18343,14 +18358,14 @@ function perSemana(){
 function perMesHTML(mes,soloVer){
   var p=mes.split('-'),y=+p[0],m=+p[1]-1,n=new Date(y,m+1,0).getDate(),G=perGente(),D=[];
   for(var i=1;i<=n;i++)D.push(new Date(y,m,i,12));
-  var h='<table class="per-t per-mes"><colgroup><col style="width:150px">'+D.map(function(){return '<col>';}).join('')+'</colgroup><tr><th class="l"></th>'+D.map(function(d){return '<th class="'+(d.getDay()===0?'dom':'')+'">'+'DLMMJVS'[d.getDay()]+'<br>'+d.getDate()+'</th>';}).join('')+'</tr>';
+  var h='<div class="md-tw mob-x"><table class="per-t per-mes mob-w2"><colgroup><col style="width:150px">'+D.map(function(){return '<col>';}).join('')+'</colgroup><tr><th class="l"></th>'+D.map(function(d){return '<th class="'+(d.getDay()===0?'dom':'')+'">'+'DLMMJVS'[d.getDay()]+'<br>'+d.getDate()+'</th>';}).join('')+'</tr>';
   G.forEach(function(e){h+='<tr><td class="l"><div class="per-pn" '+(soloVer?'':'onclick="perVerPersona('+e.id+')"')+'>'+ptEsc(perCorto(e))+'</div></td>'+D.map(function(d){return '<td class="'+(d.getDay()===0?'dom':'')+'">'+(soloVer?perCelda(e,d,true).replace(/onclick="[^"]*"/,''):perCelda(e,d,true))+'</td>';}).join('')+'</tr>';});
   var A=[['Taller',function(e){return patronDe(e)==='taller';}],['Mostrador Jardines',function(e){return patronDe(e)!=='taller'&&/jard/i.test(e.suc||'');}],['Zibata',function(e){return /zib/i.test(e.suc||'');}]];
   A.forEach(function(a,ai){var gs=G.filter(a[1]);if(!gs.length)return;
     h+='<tr class="per-cov'+(ai===0?' first':'')+'"><td class="l">'+a[0]+'</td>'+D.map(function(d){if(d.getDay()===0||vacFestivo(d))return '<td class="dom"></td>';
       var c=gs.filter(function(e){if(!diaAplica(e,d)||!perViene(e,d))return false;var mk=perMarca(e,d);return mk!==false&&mk!=='vac'&&mk!=='inc'&&mk!=='desc';}).length;
       return '<td class="'+(c===0?'cero':'')+'">'+c+'</td>';}).join('')+'</tr>';});
-  return h+'</table>';
+  return h+'</table></div>';
 }
 function perMes(){
   var M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],p=PER.mes.split('-');
@@ -19275,12 +19290,12 @@ function fxFacturasHtml(){
   }
   L=L.slice().sort(function(a,b){return String(b.fecha||'').localeCompare(String(a.fecha||''));});
   if(!L.length)return h+'<div class="per-sub" style="padding:24px 0">'+(q?'No encontré nada con eso.':'Sin facturas registradas en '+MN+'.')+'</div>'+(q?'':fxCierreHtml(M));
-  h+='<table class="per-t fx-t"><colgroup><col style="width:110px"><col style="width:90px"><col><col style="width:150px"><col style="width:120px"><col style="width:120px"></colgroup><tr><th class="l">Folio</th><th class="l">Fecha</th><th class="l">Cliente</th><th class="l">Notas</th><th class="l">Tipo</th><th class="r">Monto</th></tr>';
+  h+='<div class="md-tw mob-x"><table class="per-t fx-t mob-w1"><colgroup><col style="width:110px"><col style="width:90px"><col><col style="width:150px"><col style="width:120px"><col style="width:120px"></colgroup><tr><th class="l">Folio</th><th class="l">Fecha</th><th class="l">Cliente</th><th class="l">Notas</th><th class="l">Tipo</th><th class="r">Monto</th></tr>';
   L.forEach(function(f){var i=FACTURAS.indexOf(f),on=FX.abierta===i,ppd=facMetodo(f)==='PPD';
     h+='<tr class="fx-tr'+(on?' on':'')+'" onclick="FX.abierta=FX.abierta==='+i+'?null:'+i+';rFx()"><td class="l"><b>'+ptEsc(f.num)+'</b></td><td class="l">'+vacFC(String(f.fecha).slice(0,10))+(q?' '+String(f.fecha).slice(0,4):'')+'</td><td class="l">'+facCliente(f)+'</td><td class="l">'+(f.folios||[]).map(ptEsc).join(' · ')+'</td><td class="l"><span class="per-pill '+(ppd?'per-lib':'per-vac')+'">'+(ppd?'PPD · todo':'PUE')+'</span></td><td style="text-align:right"><b>'+fmt(+f.total||0)+'</b></td></tr>';
     if(on)h+='<tr><td colspan="6" class="l" style="background:#FAFBFC;padding:14px 16px">'+fxDetalle(f)+'</td></tr>';
   });
-  h+='</table>';
+  h+='</table></div>';
   if(!q)h+=fxCierreHtml(M);
   return h;
 }
